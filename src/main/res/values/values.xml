@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app">Nhịp ngày</string>
+    <string name="card">What to do next</string>
+    <string name="shop">Shopping list</string>
+    <string name="done">Done</string>
+    <color name="ground">#F8D568</color>
+    <color name="card">#14594F</color>
+    <color name="ink">#FFF6DA</color>
+    <color name="soft">#C9DDD2</color>
+    <color name="pill">#F8D568</color>
+    <color name="onpill">#14231F</color>
+    <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/ground</item>
+        <item name="android:navigationBarColor">@color/ground</item>
+    </style>
+</resources>
