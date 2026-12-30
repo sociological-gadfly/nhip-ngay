@@ -24,7 +24,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Keeps the page fresh without a new install. The only code that uses the network, and only to read from HOME.
+ * Keeps the page fresh without a new install. Reads from HOME and nowhere else.
  * A page is taken only if it is signed with the key that signed this app, and is newer than the one on show.
  */
 final class Fresh {

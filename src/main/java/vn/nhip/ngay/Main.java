@@ -201,6 +201,23 @@ public class Main extends Activity {
             });
         }
 
+        @JavascriptInterface public boolean hasKey() { return Sync.key(c) != null; }
+
+        @JavascriptInterface public void setKey(String repo, String key) { Sync.keep(c, repo, key); }
+
+        @JavascriptInterface public void http(final String id, final String path, final String body) {
+            new Thread() {
+                @Override public void run() {
+                    final String[] a = Sync.call(c, path, body);
+                    runOnUiThread(new Runnable() {
+                        @Override public void run() {
+                            if (web != null) web.evaluateJavascript("window.__http(" + JSONObject.quote(id) + "," + a[0] + "," + JSONObject.quote(a[1]) + ")", null);
+                        }
+                    });
+                }
+            }.start();
+        }
+
         @JavascriptInterface public void downloads() {
             runOnUiThread(new Runnable() {
                 @Override public void run() {

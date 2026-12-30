@@ -1,7 +1,7 @@
 {
-  "build": 4,
-  "note": "Short tasks no longer overlap on the timeline.",
-  "app": 3,
-  "appNote": "",
-  "needs": 3
+  "build": 5,
+  "note": "Sync between phone and PC.",
+  "app": 4,
+  "appNote": "It adds sync between phone and PC.",
+  "needs": 4
 }

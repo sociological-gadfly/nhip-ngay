@@ -28,7 +28,9 @@ The creature on the ledge is a *thạch sùng*, the house gecko that lives on ne
 
 ## Privacy
 
-Tasks, lists and habits stay on the phone. There is no account, no tracking and no server. The app goes online for one thing only: to read this repository and see whether there's an update. Calendar entries travel through the phone's own calendar account, as they always do.
+Tasks, lists and habits stay on the device. There is no tracking and no server of its own. The app goes online to read this repository and see whether there's an update.
+
+Sync is off until you turn it on. It then keeps one file in a private GitHub repository that belongs to you, and refuses a public one. The file isn't encrypted, so anyone you let into that repository can read it. If you allow it, the phone adds the titles and times of the next seven days of your calendar, so that the PC can plan around them. Calendar entries themselves travel through the phone's own calendar account, as they always do.
 
 ## Installing
 
@@ -36,15 +38,28 @@ Download [`Nhip-ngay.apk`](download/Nhip-ngay.apk) on an Android phone (Android 
 
 After that, most updates arrive inside the app: it shows "Update ready", and one tap takes it. Every update is signed, and the app refuses one that isn't.
 
+## On a PC
+
+The same page lives at [sociological-gadfly.github.io/nhip-ngay](https://sociological-gadfly.github.io/nhip-ngay/). Chrome and Edge can install it as an app. It keeps its own list until you connect it.
+
+To share one list between phone and PC:
+
+1. Create a **private** repository, for example `nhip-ngay-data`.
+2. Create a [fine-grained access token](https://github.com/settings/personal-access-tokens/new) for that repository only, with **Contents: Read and write** and nothing else.
+3. On each device, open More > **Sync between phone and PC** and enter both.
+
+The page syncs while it's open. If both devices change things while offline, both sets of changes are kept. If they change the same entry, the later one wins.
+
 ## For whoever opens the bonnet
 
 | Where | What |
 |---|---|
 | `page/` | Everything you see: one HTML file, its signature, and a note on the latest version |
-| `src/main/` | The Android side: reminders, widgets, calendar, updates |
-| `tests/` | A simulated day, run in Chrome with a stand-in phone |
+| `index.html`, `sw.js`, `manifest.webmanifest` | The website, made from the page by `sign.sh` |
+| `src/main/` | The Android side: reminders, widgets, calendar, updates, sync |
+| `tests/` | A simulated day, and two devices out of touch, run in Chrome with a stand-in phone |
 | `build.sh` | Builds the app with plain tools, without Gradle or Android Studio |
-| `sign.sh` | Signs a new page |
+| `sign.sh` | Signs a new page and refreshes the website |
 
 To build it on Ubuntu:
 
