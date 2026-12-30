@@ -12,6 +12,7 @@ It was made for one person and one phone. It isn't for sale and it isn't trying 
 
 ## What it does
 
+- **Three questions in the morning.** How you're arriving, what the day should make room for, how much of it is yours. Then a few suggestions to add or turn down.
 - **One line is enough.** Type `Plan lesson 1h tomorrow 9am #teaching` or `Walk 20m every day`. It understands some Vietnamese too, such as `ngày mai`, `lúc 9h` and `30p`.
 - **One suggestion, with its reason.** After about ten finished tasks it learns which hours suit which work, and when your guesses about time run short.
 - **Routines, one at a time.** It offers them from what you say matters and from what you already repeat.
@@ -21,6 +22,16 @@ It was made for one person and one phone. It isn't for sale and it isn't trying 
 - **Widgets.** The focus timer and the water counter work from the Home screen.
 
 A timeline, charts, a shopping list with a payday, and a calendar tidy-up are there too, switched off. More > **Hidden extras** brings them back.
+
+## The morning questions
+
+The first time you open the app on a day, it asks three short questions, each with choices and an **Other** for your own words. Suggestions follow at once. **Not today** closes them, and they stay away in the evening and while you're working.
+
+The suggestions come from your own lists first: what was left open, what waits without a date, and what you keep coming back to. Only then come small ideas. A tired day gets fewer and smaller ones, and a day that is already full is told so.
+
+What you add or turn down is noted, along with what became of it. On the first opening of a new week, the app looks back in a sentence, and the next suggestions start from there. What you turn down stays away for two weeks. What stays open more than once comes back smaller. There are no scores, because the point is to choose on purpose. More > **What you chose** shows the notes.
+
+All of this is worked out on the device, by rules you can read in `page/index.html`. No AI is involved unless you tap **Ask my AI instead**.
 
 ## The house
 
@@ -43,7 +54,7 @@ It needs two permissions that Android makes you switch on by hand, to see which 
 
 ## Robo friends
 
-These are the AI assistants you already talk to. The app has no chat of its own and no key to one. It keeps sixteen prompts under four goals: research and writing, teaching and work, the body, and home, errands and money. Pick one, fill in the brackets, and send it to the AI you like. Most of them ask for the answer as task lines, which you can paste back.
+These are the AI assistants you already talk to. The app has no chat of its own and no key to one. It keeps eighteen prompts at the foot of the Home page: two for the day and the week, and four each for research and writing, teaching and work, the body, and home, errands and money. Pick one, fill in the brackets, and send it to the AI you like. Most of them ask for the answer as task lines, which you can paste back.
 
 It never brings them up by itself.
 
@@ -84,7 +95,7 @@ The page syncs while it's open. If both devices change things while offline, bot
 | `page/` | Everything you see: one HTML file, its signature, and a note on the latest version |
 | `index.html`, `sw.js`, `manifest.webmanifest` | The website, made from the page by `sign.sh` |
 | `src/main/` | The Android side: reminders, the gate, widgets, calendar, updates, sync |
-| `tests/` | A simulated day, a growing house, and two devices out of touch, run in Chrome with a stand-in phone |
+| `tests/` | A simulated day, a morning's questions, a growing house, and two devices out of touch, run in Chrome with a stand-in phone |
 | `build.sh` | Builds the app with plain tools, without Gradle or Android Studio |
 | `sign.sh` | Signs a new page and refreshes the website |
 

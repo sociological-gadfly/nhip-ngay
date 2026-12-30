@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Nhịp ngày</title>
-<meta name="nhip" content="7" data-needs="4">
+<meta name="nhip" content="8" data-needs="4">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -72,8 +72,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div><div class="hd"><h2>Water</h2><span class="sm" id="waN"></span></div><div id="cups" role="img"></div><button class="go1" id="waGo">Add a glass</button>
 <div class="len"><label for="waG">Aim for</label><input id="waG" type="number" inputmode="numeric" min="1" max="20"><span>glasses.</span><label for="waI">Remind me</label><select id="waI"><option value="0">never</option><option value="60">every hour</option><option value="90">every 1½ hours</option><option value="120">every 2 hours</option><option value="180">every 3 hours</option></select></div></div></div>
 <div id="gate" hidden><div class="hd" style="margin-top:22px"><h2>The gate</h2></div><p id="gateS" style="max-width:62ch"></p><div class="acts2" id="gateP"></div><label class="chk"><input type="checkbox" id="gateOn">Cover distracting apps while I focus</label><details id="dApps"><summary>Which apps are distracting</summary><div id="appL"></div></details></div></section>
-<section class="ai"><h2 style="margin-top:22px">Robo friends</h2><p style="margin:6px 0 0;max-width:62ch">Ready-written prompts for whichever AI you use. Pick a goal, send one, then bring the answer back as tasks.</p><div id="goals"></div><ul id="prs"></ul>
-<div class="hd" style="margin-top:26px"><h2>Bring it back</h2></div><label for="ans" class="sm" style="display:block;margin:10px 0 6px">Paste the answer. Only lines that look like tasks are taken.</label><textarea id="ans"></textarea><p><button class="btn" id="ansGo">Add as tasks</button></p></section>
+<section id="ask" class="day" hidden aria-label="Today's questions"></section><p id="askL" class="day" hidden></p>
 <section id="now" class="day" aria-live="polite"><p class="k" id="nk">Opening your day</p><h2 id="nt">One moment</h2><p id="ny"></p><div class="acts" id="na"></div></section>
 <ul id="facts" class="day"></ul>
 <div id="upd" hidden><p id="updT"></p><div><button class="btn" id="updGo"></button><button class="txt" id="updNo">Later</button></div></div>
@@ -114,12 +113,16 @@ textarea{width:100%;min-height:120px;border:2px solid var(--ink);border-radius:4
 #said{white-space:pre-wrap;max-width:65ch}
 footer{height:96px}
 #nav{position:fixed;inset:auto 0 0;z-index:8;background:var(--card);color:var(--oncard);display:flex;justify-content:center;gap:4px;padding:4px 8px max(4px,env(safe-area-inset-bottom))}#nav button{flex:1;max-width:170px;min-height:52px;font-weight:500;padding:0 6px}#nav button[aria-current=page]{background:var(--oncard);color:var(--card);font-weight:700}
-body:not([data-tab=day]) .day,body:not([data-tab=focus]) .focus,body:not([data-tab=ai]) .ai,body:not([data-tab=shop]) .shop,body:not([data-tab=more]) .more{display:none!important}body:not([data-tab=day]) main>.sect:not([hidden]){margin-top:26px}
+body:not([data-tab=day]) .day,body:not([data-tab=focus]) .focus,body:not([data-tab=shop]) .shop,body:not([data-tab=more]) .more{display:none!important}body:not([data-tab=day]) main>.sect:not([hidden]){margin-top:26px}
 #house{overflow:hidden;background:#7cc4dd;border-bottom:5px solid var(--card)}#house{position:relative}#house p{position:absolute;z-index:1;margin:0;top:5px;left:max(16px,4vw);font-weight:500;font-size:14px}#house svg{display:block;width:100%;max-width:min(640px,62vh);height:auto;margin:auto;overflow:visible}
 #prog{display:flex;align-items:center;gap:12px;margin:14px 0 0;font-size:15px}#prog i{flex:0 0 72px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}#prog i::before{content:"";display:block;height:100%;width:var(--w);background:var(--card)}
 #gift h2{margin-top:18px}#gift div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px;max-width:640px}#gift button{padding:0 0 8px;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--paper);font-weight:500;font-size:14px;line-height:1.25;display:flex;flex-direction:column;gap:7px}#gift svg{display:block;width:100%;pointer-events:none}#gift span{padding:0 6px;margin:auto;pointer-events:none}
 @media(min-width:761px){#house svg{max-width:46vh}}
 #ledge{position:relative;height:16px;border-top:5px solid var(--card)}#ledge div{position:absolute;inset:0 max(16px,4vw)}
+#ask{background:var(--card);color:var(--oncard);padding:18px 20px;border-radius:6px;margin-top:16px}#ask p{margin:0}#ask h2{font-size:clamp(24px,4.4vw,34px);margin:4px 0 12px}#ask .hd2{display:flex;justify-content:space-between;align-items:center;font-size:15px}#ask .txt{color:inherit}#ask .hd2 .txt{min-height:32px;padding:0}
+#ask .ch{display:flex;flex-wrap:wrap;gap:8px}#ask .ch button{border:1.5px solid var(--oncard);color:var(--oncard);border-radius:4px;padding:0 15px;min-height:46px}#ask .ch button[aria-pressed=true]{background:var(--oncard);color:var(--card);font-weight:700}#ask .go2{background:var(--oncard);color:var(--card);font-weight:700;border-radius:4px;padding:0 20px;min-height:46px}
+#ask form{display:flex;gap:8px;margin-top:10px}#ask input{flex:1;min-width:0;height:46px;border:0;border-radius:4px;background:var(--paper);color:var(--ink);padding:0 12px}#ask ul{list-style:none;margin:10px 0 0;padding:0}#ask li{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--oncard) 30%,transparent)}#ask li span{flex:1;min-width:0}#ask li b{display:block;font-weight:500;line-height:1.3;overflow-wrap:anywhere}#ask li small{color:inherit;opacity:.85}#ask li button{flex:none;min-width:56px;min-height:44px;padding:0 12px;border-radius:4px;border:1.5px solid var(--oncard);color:var(--oncard)}#ask li .y{background:var(--oncard);color:var(--card);font-weight:700}#ask .ft{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:8px;align-items:center}
+#askL{margin:14px 0 0;font-size:15px}#askL .txt{min-height:0;padding:0}#prog[hidden]{display:none}#dAI{margin-top:30px;border-top:3px solid var(--ink)}#dAI summary{font-weight:700;font-size:17px}#dGoals h3{font-size:16px;margin:10px 0 2px}#dGoals p{margin:0 0 6px}
 #goals{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}#prs{margin:0;padding:0;list-style:none}#prs li>button{width:100%;text-align:left;border-bottom:1px solid var(--line);border-radius:0;padding:11px 4px;font-weight:500}#prs small{display:block;font-weight:400}#prs li>button[aria-expanded=true]{border:0}#prBox{padding:4px 0 18px;border-bottom:1px solid var(--line)}#pr{min-height:230px;font-size:15px;line-height:1.45}
 #appL{max-height:340px;overflow:auto;margin:0 0 12px}#appL .chk{border-bottom:1px solid var(--line)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px;margin-top:14px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
@@ -135,6 +138,8 @@ body.mini #now{margin:0;border-radius:0;height:100vh;padding:14px 16px;app-regio
 <ul class="l" id="shopL"></ul>
 <div class="pay"><label for="pay">Payday</label><select id="pay"></select><label for="payT">at</label><input type="time" id="payT"></div>
 <p id="paySay" style="margin:0 0 10px"></p><div class="acts2" id="payA"></div></section>
+<details id="dAI" class="day"><summary>Robo friends: prompts for your AI</summary><p style="margin:0;max-width:62ch">Ready-written prompts for whichever AI you use. Pick a goal, send one, then bring the answer back as tasks.</p><div id="goals"></div><ul id="prs"></ul>
+<div class="hd" style="margin-top:26px"><h2>Bring it back</h2></div><label for="ans" class="sm" style="display:block;margin:10px 0 6px">Paste the answer. Only lines that look like tasks are taken.</label><textarea id="ans"></textarea><p><button class="btn" id="ansGo">Add as tasks</button></p></details>
 <section id="idea" class="day" hidden><div class="hd"><h2>A routine to try</h2></div><div id="ideaBox"></div></section>
 
 <section class="sect more" id="rhy" hidden><div class="hd"><h2>Your rhythm</h2></div>
@@ -142,6 +147,7 @@ body.mini #now{margin:0;border-radius:0;height:100vh;padding:14px 16px;app-regio
 
 <section class="sect more"><div class="hd"><h2>More</h2></div>
 <details id="dDone"><summary><span id="doneN">Finished today</span></summary><ul class="l" id="done"></ul></details>
+<details id="dGoals"><summary>What you chose</summary><div id="goalL"></div></details>
 <details id="dSet"><summary>Settings</summary><div class="set">
 <label>Day starts<input type="time" id="wake"></label><label>Wind down<input type="time" id="wind"></label>
 <label>Suggest a pause after<select id="brk"><option value="25">25 minutes</option><option value="50">50 minutes</option><option value="90">90 minutes</option></select></label></div>
@@ -161,7 +167,7 @@ body.mini #now{margin:0;border-radius:0;height:100vh;padding:14px 16px;app-regio
 <details id="dUp"><summary>Updates</summary><p id="upSay"></p><p><button class="btn" id="upLook">Look for an update</button></p></details>
 </section><footer></footer>
 </main>
-<nav id="nav" aria-label="Pages"><button data-t="day" id="n-day">Home</button><button data-t="focus" id="n-focus">Focus</button><button data-t="ai" id="n-ai">Friends</button><button data-t="shop" id="n-shop" hidden>Shopping</button><button data-t="more" id="n-more">More</button></nav>
+<nav id="nav" aria-label="Pages"><button data-t="day" id="n-day">Home</button><button data-t="focus" id="n-focus">Focus</button><button data-t="shop" id="n-shop" hidden>Shopping</button><button data-t="more" id="n-more">More</button></nav>
 <div id="toast" role="status" hidden><span id="tmsg"></span><button id="undo">Undo</button></div>
 
 <script>
@@ -202,7 +208,7 @@ const TIMES="~m",DAY=864e5;
 /* two copies into one: for each entry the later change wins, and finished tasks of a day are joined */
 function merge2(a,b){const o={},ta=a[TIMES]||{},tb=b[TIMES]||{},t={},old=Date.now()-120*DAY,same=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
   for(const k of new Set([...Object.keys(a),...Object.keys(b),...Object.keys(ta),...Object.keys(tb)])){if(k==TIMES)continue;const x=a[k],y=b[k],m=ta[k]||0,n=tb[k]||0;let v;
-    if(/^(days|water)\//.test(k)&&x&&y){const i={...x.i};for(const q in y.i)i[q]=q in i&&(i[q]===null||y.i[q]===null)?null:y.i[q];v=same(i,x.i)?x:{...y,i}}
+    if(/^(days|water|goals)\//.test(k)&&x&&y){const i={...x.i};for(const q in y.i)i[q]=q in i&&(i[q]===null||y.i[q]===null)?null:y.i[q];v=same(i,x.i)?x:{...y,i}}
     else v=m==n?(x===undefined||y===undefined?(m?undefined:x??y):JSON.stringify(x)>=JSON.stringify(y)?x:y):m>n?x:y;
     const w=Math.max(m,n);if(v!==undefined){o[k]=v;if(w)t[k]=w}else if(w>old)t[k]=w}
   o[TIMES]=t;return o}
@@ -218,12 +224,12 @@ const store=(()=>{let d={};try{d=JSON.parse((N?N.load():ls("nhip"))||"{}")}catch
 const phone=()=>{try{return N?JSON.parse(N.state()):{bell:false,cal:false}}catch{return{bell:false,cal:false}}};
 
 /* state and saving */
-const S={home:new Map,h2:{g:0,b:0},water:new Map,pom:{at:0,f:25,b:5},shop:new Map,tasks:new Map,days:new Map,now:{},set:{wake:"06:00",wind:"22:00",brk:50,cal:true,rTask:true,rRest:true,rWind:true,care:null,no:[],hush:"",pay:0,payT:"18:00",pomF:25,pomB:5,glasses:8,wInt:120,shop:null,calW:""}};let E=[],rawE=[],hid=[],openEv="";const skip=new Map,pend={},chain={};let db=null,base="",ready=false,editing=null,undoFn=null;
+const S={ask:{},goals:new Map,home:new Map,h2:{g:0,b:0},water:new Map,pom:{at:0,f:25,b:5},shop:new Map,tasks:new Map,days:new Map,now:{},set:{wake:"06:00",wind:"22:00",brk:50,cal:true,rTask:true,rRest:true,rWind:true,care:null,no:[],hush:"",pay:0,payT:"18:00",pomF:25,pomB:5,glasses:8,wInt:120,shop:null,calW:""}};let E=[],rawE=[],hid=[],openEv="";const skip=new Map,pend={},chain={};let db=null,base="",ready=false,editing=null,undoFn=null;
 const say=m=>{$("note").hidden=!m;$("note").textContent=m||""};
 function write(k,f){if(!db)return;pend[k]=(pend[k]||0)+1;chain[k]=(chain[k]||Promise.resolve()).then(f).catch(e=>say(e?.code=="quota_exceeded"?"Storage is full, so the last change wasn't saved.":"The last change wasn't saved. Check your connection, then try again.")).then(()=>{pend[k]--})}
 const col=n=>db.collection(base+n),putT=t=>{S.tasks.set(t.id,t);const c=JSON.parse(JSON.stringify(t));write("t"+t.id,()=>col("tasks").doc(t.id).set(c))},delT=id=>{S.tasks.delete(id);write("t"+id,()=>col("tasks").doc(id).delete())};
 const putM=(n,v)=>{S[n]=v;const c=JSON.parse(JSON.stringify(v));write("m"+n,()=>col("meta").doc(n).set(c))};
-function log(id,v,d=key(),n="days"){const o={...(S[n].get(d)||{})};o[id]=v;S[n].set(d,o);write((n=="days"?"d":"v")+d,async()=>{const r=col(n).doc(d);try{await r.update({i:{[id]:v}})}catch(e){if(e?.code!="invalid_argument")throw e;await r.set({d,i:o})}})}
+function log(id,v,d=key(),n="days"){const o={...(S[n].get(d)||{})};o[id]=v;S[n].set(d,o);write(({days:"d",water:"v",goals:"g"})[n]+d,async()=>{const r=col(n).doc(d);try{await r.update({i:{[id]:v}})}catch(e){if(e?.code!="invalid_argument")throw e;await r.set({d,i:o})}})}
 function toast(m,f){undoFn=f;$("tmsg").textContent=m;$("undo").hidden=!f;$("toast").hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{$("toast").hidden=true},7000)}
 
 /* patterns */
@@ -259,7 +265,7 @@ function rest(){const b=S.now.task||S.now.back||null;bank();putM("now",{task:nul
 function done(id){const t=S.tasks.get(id);if(!t)return;const was=S.now,d=key(),lid=uid(),ms=spent(t),a=ms>144e5?0:Math.round(ms/6e4);
   if(S.now.task==id)putM("now",{task:null,since:S.now.since,last:nw(),rest:0});
   if(t.rep)putT({...t,last:d,spent:0});else delT(id);
-  const had=gifts().ready;log(lid,{t:t.title,g:t.tag||"",e:t.mins||0,a,at:nw(),...(t.rep?{r:1}:{})},d);if(editing==id)editing=null;render();
+  const had=gifts().ready;log(lid,{t:t.title,o:id,g:t.tag||"",e:t.mins||0,a,at:nw(),...(t.rep?{r:1}:{})},d);if(editing==id)editing=null;render();
   toast("Done: "+t.title+news(had),()=>{putT(t);log(lid,null,d);if(was.task==id)putM("now",was);render()})}
 function move(ids,m){const old=ids.map(i=>S.tasks.get(i)).filter(Boolean);for(const t of old)putT(t.rep?{...t,last:key()}:{...t,due:plus(1)});editing=null;render();toast(m,()=>{old.forEach(putT);render()})}
 
@@ -416,9 +422,62 @@ function drawHome(){const h=homeNow(),d=nd(),hr=d.getHours()+d.getMinutes()/60,i
   const t=Object.values(S.days.get(key())||{}).filter(x=>x?.p).length;$("pomN").textContent=t?`${t} today`:"";$("waN").textContent=`${g} of ${aim} today`;$("cups").setAttribute("aria-label",`${g} of ${aim} glasses`);put("cups",Array.from({length:Math.max(aim,Math.min(g,20))},(_,i)=>`<i${i<g?' class="on"':""}></i>`).join(""));
   for(const[i,v]of[["pomF",lens().f],["pomB",lens().b],["waG",aim],["waI",S.set.wInt??120]])if(document.activeElement!=$(i))$(i).value=v;N?.water?.(JSON.stringify({day:key(),n:g,goal:aim,f:lens().f,b:lens().b,done:t}));pomTick()}
 
+/* the day's three questions, and what they lead to. Everything here is worked out on this device */
+const AREA=["Research and writing","Teaching and work","Body","Home, errands and money"],ATAG=["research","teaching","moving","home"],
+  TAGS={research:0,writing:0,reading:0,phd:0,language:0,teaching:1,work:1,admin:1,moving:2,sleep:2,rest:2,quiet:2,health:2,home:3,shopping:3,money:3,errands:3},
+  WORDS=[[2,"walk|run|stretch|sleep|water|yoga|exercise|nap|gym|swim|cycle|lunch|screens|đi bộ|ngủ|tập"],[3,"clean|tidy|laundry|cook|buy|pay|bills?|bank|grocer(?:y|ies)|errands?|wash|plants|dọn|nấu|mua|giặt|đi chợ|trả tiền"],[1,"lessons?|class|students?|teach|meeting|emails?|reply|reports?|school|trainers?|call|handout|feedback|dạy|lớp|họp|giáo án|báo cáo"],[0,"read|papers?|chapters?|write|draft|essay|notes?|articles?|abstract|sources?|outline|đọc|viết|bài báo|nghiên cứu"]].map(([a,w])=>[a,new RegExp("(?<![\\p{L}])(?:"+w+")(?![\\p{L}])","iu")]),
+  areaOf=(t,g)=>TAGS[g]??WORDS.find(w=>w[1].test(t))?.[0]??-1;
+/* title, minutes, 1 if it suits a tired day, the hour after which it makes no sense */
+const LIB=[[["Read one paper with one question in mind",30],["Write 200 rough words",30],["Fix one thing in yesterday's paragraph",15,1],["Write down the one claim I'm making",10,1],["File three sources",15,1],["Outline the next section in five lines",20],["Turn reading notes into one paragraph",30],["Read five pages without taking notes",15,1]],
+  [["Prepare the next lesson",30],["Answer the one message I'm avoiding",10,1],["Write down what worked last time",10,1],["Give feedback on two pieces of work",30],["Make one handout simpler",20],["Clear the inbox for fifteen minutes",15,1],["Prepare three points for the next meeting",15],["Decide what can wait until next week",10,1]],
+  [["Walk around the block",15,1],["Walk somewhere green",30],["Stretch by the window",10,1],["Have lunch away from the desk",30,1,12],["Put screens away early",15,1],["Sit quietly and do nothing",10,1],["Move to three songs",10]],
+  [["Tidy one surface",10,1],["Do one load of laundry",20,1],["Run the nearest errand",30],["Look over this week's spending",15],["Cook something simple",40],["Throw out five things",10,1],["Book the appointment I've put off",10],["Water the plants",5,1]]];
+const QS=[["How are you arriving today?",["Tired","Steady","Full of energy"],"Something else, in your words"],["What should today make room for?",AREA,"Name anything"],["How much of today is your own?",["About an hour","Half the day","Most of it"],"For example 2h, or after 16:00"]];
+const weekOf=k=>{const d=dt(k);d.setDate(d.getDate()-(d.getDay()+6)%7);return key(d)},lastWeek=()=>{const d=dt(weekOf(key()));d.setDate(d.getDate()-7);return key(d)};
+/* what was chosen in a week, and what became of it. Nothing is stored as failed: it follows from the lists */
+function wkLook(w){const fin=new Set,seen={},R={f:[],o:[],n:[],often:[]};for(const[d,o]of S.days)for(const x of Object.values(o||{})){if(!x?.at||x.p)continue;if(x.o)fin.add(x.o);if(weekOf(d)==w){const q=seen[norm(x.t||"")]??={t:x.t,d:new Set};q.d.add(d)}}
+  for(const[d,o]of S.goals)if(weekOf(d)==w)for(const g of Object.values(o||{})){if(!g?.t)continue;const l=g.x?R.n:fin.has(g.o)?R.f:R.o;if(!l.some(t=>norm(t)==norm(g.t)))l.push(g.t)}
+  R.o=R.o.filter(t=>!R.f.some(u=>norm(u)==norm(t)));R.often=Object.values(seen).filter(q=>q.d.size>1).sort((a,b)=>b.d.size-a.d.size).slice(0,4).map(q=>q.t);return R}
+const weekSay=()=>{let R=wkLook(weekOf(key())),w="This week";if(R.f.length+R.o.length+R.often.length<3){const L=wkLook(lastWeek());if(L.f.length+L.o.length+L.often.length){R=L;w="Last week"}}const l=[];if(R.f.length)l.push("I chose and finished: "+R.f.slice(0,8).join("; ")+".");if(R.o.length)l.push("I chose these and left them open: "+R.o.slice(0,8).join("; ")+".");if(R.often.length)l.push("I came back more than once to: "+R.often.join("; ")+".");return l.length?w+":\n"+l.join("\n"):"I've only just started keeping track, so there's no past week to look at yet. This is how it went: [a few words]"};
+const askNow=()=>S.ask.d==key()?S.ask:null,said=a=>[a.eo||QS[0][1][a.e]?.toLowerCase(),[...(a.g||[]).map(i=>AREA[i].toLowerCase()),a.go].filter(Boolean).join(", "),a.mo||QS[2][1][a.m]?.toLowerCase()];
+const answers=()=>{const a=askNow(),[e,g,m]=a?said(a):[];return`I'm arriving ${e||"[how you feel]"} today. I'd like the day to make room for ${g||"[what matters]"}. The part of it that is my own: ${m||"[time]"}.`};
+/* leftovers first, then for each chosen area: what waits on the list, what keeps coming back, then a small idea */
+function recs(a,skipT=[]){const low=a.e===0||/tired|sick|ill|slow|low|exhaust|sleepy|mệt|ốm|buồn ngủ/i.test(a.eo||""),dur=/(\d+(?:[.,]\d+)?) ?(h|hours?|m|min|p|phút|giờ|tiếng)(?![\p{L}])/iu.exec(a.mo||""),from=/(?:after|from|sau) (\d{1,2})(?::(\d\d))? ?(pm)?/i.exec(a.mo||""),clock=from?+from[1]*60+(+from[2]||0)+(+from[1]<12&&(from[3]||+from[1]*60<mm(S.set.wake))?720:0):-1,room=from?Math.max(20,mm(S.set.wind)-Math.max(clock,nowM())):dur?Math.round(parseFloat(dur[1].replace(",","."))*(/^(h|g|t)/i.test(dur[2])?60:1)):[60,180,360][a.m]??180;
+  const have=todays().filter(t=>t.rep||t.due==key()),late=todays().filter(t=>!t.rep&&t.due<key()).sort((x,y)=>(y.big?1:0)-(x.big?1:0)||(y.due>x.due?1:-1)),m0=Math.max(1,Math.min(low?2:a.e===2?4:3,room<90?2:4)-Math.max(0,have.length-1)),old=Math.min(late.length,m0>2?2:1),n=Math.max(m0,old+1),out=[],used=new Set([...skipT.map(norm),...have.map(t=>norm(t.title))]);let left=Math.max(15,room*(low?.5:.7)-have.reduce((x,t)=>x+len(t),0));
+  const no={},open={},fin=new Set,seen={},reps=new Set([...S.tasks.values()].filter(t=>t.rep).map(t=>norm(t.title)));
+  for(const[d,o]of S.days)if(gap(d)>=-28)for(const x of Object.values(o||{}))if(x?.at&&x.t&&!x.p){if(x.o)fin.add(x.o);const q=seen[norm(x.t)]??={t:x.t,g:x.g,d:new Set,l:[],w:0};q.d.add(d);if(x.a||x.e)q.l.push(x.a||x.e);if(dt(d).getDay()==nd().getDay())q.w=1;if(d==key())used.add(norm(x.t))}
+  for(const[d,o]of S.goals)if(gap(d)>=-14)for(const g of Object.values(o||{}))if(g?.t){const k=norm(g.t);if(g.x)no[k]=(no[k]||0)+1;else if(!fin.has(g.o)&&d!=key())open[k]=(open[k]||0)+1}
+  const add=(x,force)=>{const k=norm(x.t);if(used.has(k)||out.length>=n||!force&&x.e>left+5)return false;if(open[k]>=2&&x.e>10){x.e=Math.max(10,Math.round(x.e/10)*5);x.w=`Left open ${open[k]==2?"twice":open[k]+" times"}, so this one is smaller.`}used.add(k);left-=x.e;out.push(x);return true};
+  if(a.go){const p=parse(a.go);if(p?.title)add({t:p.title,e:p.mins||(low?15:30),a:areaOf(p.title,p.tag),w:"You named this.",tag:p.tag||""},1)}
+  for(const t of late.filter(t=>!used.has(norm(t.title))).slice(0,old))add({t:t.title,e:t.mins||30,a:areaOf(t.title,t.tag),w:gap(t.due)==-1?"Left from yesterday.":`Left from ${gap(t.due)>-7?DL[dt(t.due).getDay()]:dt(t.due).getDate()+"/"+(dt(t.due).getMonth()+1)}.`,id:t.id},1);
+  const L=(a.g?.length?a.g:a.go?[]:[0,1,2,3]).map(i=>[
+    ...[...S.tasks.values()].filter(t=>!t.rep&&!t.due&&areaOf(t.title,t.tag)==i).sort((x,y)=>(y.big?1:0)-(x.big?1:0)||(x.at||0)-(y.at||0)).slice(0,2).map(t=>({t:t.title,e:t.mins||30,a:i,w:"Waiting on your list.",id:t.id})),
+    ...Object.values(seen).filter(q=>q.d.size>=2&&!reps.has(norm(q.t))&&areaOf(q.t,q.g)==i).sort((x,y)=>y.w-x.w||y.d.size-x.d.size).slice(0,2).map(q=>({t:q.t,e:q.l.length?Math.max(5,mid(q.l)):30,a:i,w:`Finished on ${q.d.size} days lately.`,tag:q.g||""})),
+    ...LIB[i].filter(x=>(!low||x[2])&&!(nd().getHours()>=x[3])).sort((x,y)=>roll(x[0],key())-roll(y[0],key())).map(x=>({t:x[0],e:x[1],a:i,w:low?"Small enough for a slow day.":seen[norm(x[0])]?"You've done this before.":"An idea.",tag:ATAG[i]}))].filter(x=>!no[norm(x.t)]));
+  let first=true;for(let go=true;go&&out.length<n;){go=false;for(const l of L){while(l.length){if(add(l.shift(),first)){first=false;go=true;break}}}}
+  return out}
+const putAsk=o=>{putM("ask",{...o});render()},evening=()=>nowM()>mm(S.set.wind)-120;
+let other=false;
+function drawAsk(){const a=askNow(),busy=S.now.task&&S.tasks.has(S.now.task)||pomNow().on,on=a?a.st=="q"||a.st=="s":!busy&&!evening()&&ready;$("ask").hidden=!on;$("now").hidden=on&&!busy;if(on)$("idea").hidden=true;$("gift").hidden=$("prog").hidden=on;
+  const w=a&&a.st=="done"?[...(a.g||[]).map(i=>AREA[i].toLowerCase()),a.go].filter(Boolean).join(", "):"";$("askL").hidden=on||evening();put("askL",(w?`Today makes room for ${esc(w)}. `:"")+`<button class="txt" id="askGo">${w?"Change":"Choose what today is for"}</button>`);if(!on)return;
+  const q=a?.q||0;if(a?.st!="s"){const L=!a?wkLook(lastWeek()):0,[t,o,h]=QS[q],new1=L&&weekOf(S.ask.d||"2000-01-03")!=weekOf(key())&&(L.f.length||L.o.length);
+    put("ask",`<div class="hd2"><span>${q+1} of 3</span><button class="txt" id="askNo">Not today</button></div>${new1?`<p style="margin:6px 0 8px">Last week you finished ${L.f.length} of the things you chose${L.o.length?`, and ${L.o.length} stayed open`:""}.${L.often.length?` You kept coming back to “${esc(L.often[0])}”.`:""}</p>`:""}<h2>${t}</h2><div class="ch">${o.map((x,i)=>`<button id="q-${i}" data-q="${i}"${q==1?` aria-pressed="${!!a?.g?.includes(i)}"`:""}>${x}</button>`).join("")}<button id="q-o" data-q="o" aria-expanded="${other}">Other</button>${q==1&&a?.g?.length&&!other?`<button class="go2" id="askNext">Next</button>`:""}</div>${other?`<form id="askF"><input id="askT" maxlength="120" enterkeyhint="done" aria-label="Your own answer" placeholder="${h}"><button class="go2">OK</button></form>`:""}`);return}
+  const l=(a.s||[]).map((x,i)=>[x,i]).filter(([x])=>!x.k),k=todays().filter(t=>t.rep||t.due==key()).length;
+  put("ask",`<div class="hd2"><span>Take what fits, leave the rest</span><button class="txt" id="askDone">Close</button></div>${k>=4?`<p style="margin-top:6px">Today already holds ${k} things. That may be plenty.</p>`:""}<ul>${l.map(([x,i])=>`<li><span><b>${esc(x.t)}</b><small>${long(x.e)}. ${esc(x.w)}</small></span><button class="y" id="y-${i}" data-y="${i}" aria-label="Add: ${esc(x.t)}">${x.id?"Keep":"Add"}</button><button id="x-${i}" data-n="${i}" aria-label="Not today: ${esc(x.t)}">No</button></li>`).join("")}</ul><div class="ft"><button class="txt" id="askMore">Show others</button><button class="txt" id="askAI">Ask my AI instead</button></div>`)}
+function answer(v,text){const a={d:key(),st:"q",q:0,...(askNow()||{})},q=a.q;if(text!==undefined)a[["eo","go","mo"][q]]=text;else if(q==1){a.g=a.g?.includes(v)?a.g.filter(x=>x!=v):[...(a.g||[]),v];return putAsk(a)}else{a[["e",,"m"][q]]=v;delete a[["eo",,"mo"][q]]}
+  if(text!==undefined&&q!=1)delete a[["e",,"m"][q]];other=false;next(a)}
+function next(a){if(a.q>=2){a.st="s";a.s=recs(a);if(!a.s.length)a.st="done"}else a.q++;putAsk(a)}
+function pick(i,yes){const a=askNow(),x=a?.s?.[i];if(!x||x.k)return;const was=x.id&&S.tasks.get(x.id),gid=uid(),t=was?{...was,mins:x.e,due:yes?key():null}:yes?{...make({title:x.t,tag:x.tag||null,mins:x.e,due:key(),time:null,rep:null,big:false})}:null;
+  if(t)putT(t);log(gid,yes?{t:x.t,a:x.a,e:x.e,at:nw(),o:t.id}:{t:x.t,a:x.a,x:1,at:nw()},key(),"goals");const s=a.s.map((y,j)=>j==i?{...y,k:yes?1:2}:y),end=s.every(y=>y.k);putAsk({...a,s,st:end?"done":"s"});
+  toast(yes?`For today: ${x.t}`:was?`Moved to Later: ${x.t}`:"Left out",()=>{if(was)putT(was);else if(t)delT(t.id);log(gid,null,key(),"goals");putAsk({...askNow(),s:a.s,st:"s"})})}
+function drawGoals(){const b=(n,w)=>{const R=wkLook(w),p=(h,l)=>l.length?`<p><b>${h}:</b> ${l.map(esc).join("; ")}</p>`:"";const x=p("Finished",R.f)+p("Still open",R.o)+p("Said no to",R.n)+p("Kept coming back",R.often);return x?`<h3>${n}</h3>${x}`:""};put("goalL",(b("This week",weekOf(key()))+b("Last week",lastWeek())||"<p>Nothing yet. It fills in when you add or turn down suggestions on the Home page.</p>")+`<p class="sm">Next week's suggestions start from this. What you turn down stays away for two weeks, and what stays open more than once comes back smaller.</p>`)}
+
 /* prompts to send to any AI. {tasks}, {wind} and [brackets] are filled in: the first two by the app, the last by you */
 const BACK="\n\nEnd with at most five tasks for my planner, one per line, written exactly like this:\nRead one paper 30m today #research",FAIR=" Be honest rather than encouraging, and ask me one question first if something important is missing.";
-const GOALS=[["Research and writing",[
+const GOALS=[["Today",[
+  ["Plan my day with me","Takes your answers and last week along","Help me choose what today is for.\n\n{answers}\n\nAlready on my list for today:\n{tasks}\n\n{week}\n\nSuggest at most three things that suit a day like this, with one line on why each. If the day is already full, say so and tell me what could wait. I want to choose on purpose, not to fill the day."+FAIR+BACK],
+  ["Look back at my week","For a quiet moment at the weekend","{week}\n\nWhat do you notice? Don't score me or praise me. Tell me what I seem to return to, what I keep choosing and then leaving, and one question worth asking myself before next week."]]],
+ ["Research and writing",[
   ["Find my next small step","When a project feels too big to start","I'm working on [topic or project]. So far I have [what exists]. I'm stuck because [reason].\n\nSuggest the smallest next step I could finish today, and the two after it."+FAIR+BACK],
   ["Read with a question in mind","Before opening a paper or chapter","I'm about to read [title and author] for [purpose].\n\nDon't summarise it. Give me three questions to hold in mind while I read, and one thing a sceptical reader would look for. When I come back with notes, help me test them against those questions."],
   ["Test my argument","Before someone else does","Here is my argument:\n[a few lines]\n\nGive the two strongest objections a careful reviewer would raise. For each, say what evidence would answer it, and where I claim more than I show."+FAIR],
@@ -441,7 +500,7 @@ const GOALS=[["Research and writing",[
 const listed=()=>{const l=todays().slice(0,12).map(t=>"- "+toLine(t));return l.length?l.join("\n"):"[my list]"};
 let goal=0,prN=-1;function drawAI(){put("goals",GOALS.map(([n],i)=>`<button class="chip" id="go-${i}" data-n="${i}" aria-pressed="${i==goal}">${n}</button>`).join(""));if(document.activeElement?.id=="pr")return;
   put("prs",GOALS[goal][1].map(([n,w],i)=>`<li><button id="p-${i}" data-n="${i}" aria-expanded="${i==prN}">${n}<small>${w}</small></button>${i==prN?`<div id="prBox"><label for="pr" class="sm">Fill in the [brackets], and take out anything private.</label><textarea id="pr"></textarea><div class="acts2" style="margin-top:8px"><button class="go1" id="prGo">${N?.share?"Send to an AI":"Copy"}</button>${N?.share?`<button class="btn" id="prCp">Copy</button>`:""}</div></div>`:""}</li>`).join(""))}
-const openPr=i=>{prN=prN==i?-1:i;drawAI();if(prN>=0)$("pr").value=GOALS[goal][1][i][2].replace("{tasks}",listed()).replace("{wind}",S.set.wind)};
+const openPr=i=>{prN=prN==i?-1:i;drawAI();if(prN>=0)$("pr").value=GOALS[goal][1][i][2].replace("{tasks}",listed()).replace("{wind}",S.set.wind).replace("{answers}",answers()).replace("{week}",weekSay())};
 const fromAI=t=>t.split(/\n/).map(l=>l.replace(/^\s*(?:[-*•–]|\d+[.)])\s+/,"").replace(/^\[[ x]?\]\s*/i,"").replace(/[*_`]{1,3}/g,"").trim()).filter(l=>l&&l.length<140&&!/[:?]$/.test(l)&&(/\s\d+ ?(?:m|min|mins|minutes|h|hours?)(?=\s|$)/i.test(l)||/(?:^|\s)#[\p{L}\p{N}]/u.test(l)||/\b(?:today|tomorrow)\b/i.test(l))).slice(-10);
 
 /* routines to try: from what you repeat, then from what you said matters */
@@ -505,10 +564,10 @@ function reminders(){const out=[],now=Date.now(),st=S.set,at=(k,m)=>{const d=dt(
   const wi=+(st.wInt??120),wa=Math.max(1,+st.glasses||8);if(wi)for(let i=0;i<14;i++){if(!i&&glasses()>=wa)continue;for(let m=mm(st.wake)+wi;m<=mm(st.wind)-60;m+=wi){const a=at(plus(i),m);if(a>now)out.push({at:a,ch:"water",title:"A glass of water?",text:i?`Aim for ${wa} today.`:`${glasses()} of ${wa} so far.`,id:"~w"})}}
   if(st.rRest!==false){const T=S.tasks.get(S.now.task);if(T&&S.now.since){const a=S.now.since+st.brk*6e4;if(a>now)out.push({at:a,ch:"rest",title:"Time for a short pause",text:`You've been working for ${long(st.brk)}.`})}if(S.now.rest>now)out.push({at:S.now.rest,ch:"rest",title:"The pause is over",text:"Whenever you're ready."})}
   return out.sort((a,b)=>a.at-b.at).slice(0,320)}
-function ahead(){const t0=Date.now(),pts=new Set([t0]),out=[];for(let t=Math.ceil(t0/18e5)*18e5;t<t0+30*36e5;t+=18e5)pts.add(t);if(S.now.rest>t0)pts.add(S.now.rest+1e3);if(S.now.task&&S.now.since)pts.add(S.now.since+S.set.brk*6e4+1e3);
+function ahead(){const t0=Date.now(),pts=new Set([t0]),out=[];for(let t=Math.ceil(t0/18e5)*18e5;t<t0+30*36e5;t+=18e5)pts.add(t);if(S.now.rest>t0)pts.add(S.now.rest+1e3);const F=pomNow(S.pom,t0),fe=(S.pom.at||0)+S.pom.f*6e4,be=fe+S.pom.b*6e4;if(F.end)for(const q of[fe+500,be+500])if(q>t0)pts.add(q);if(S.now.task&&S.now.since)pts.add(S.now.since+S.set.brk*6e4+1e3);
   for(const v of E)if(!v.all){const a=dt(v.d).getTime()+v.s*6e4;for(const q of[a-9e5,a,dt(v.d).getTime()+v.e*6e4])if(q>t0)pts.add(q)}
-  try{for(const t of[...pts].sort((a,b)=>a-b)){CLK=t;const n=nowM();if(t>t0&&n<mm(S.set.wake))continue;const g=suggest(plan()),task=g.id&&S.tasks.has(g.id),e={k:g.k,t:g.t,y:g.run&&worked()/6e4>=S.set.brk?"A pause is due.":g.y,id:task?g.id:""};
-    if(task&&!g.run){const had=skip.has(g.id),o=skip.get(g.id);skip.set(g.id,t);const a=suggest(plan());had?skip.set(g.id,o):skip.delete(g.id);e.alt={k:a.k,t:a.t,y:a.y,id:a.id&&S.tasks.has(a.id)?a.id:""}}
+  try{for(const t of[...pts].sort((a,b)=>a-b)){CLK=t;const n=nowM();if(t>t0&&n<mm(S.set.wake))continue;const g=suggest(plan()),task=g.id&&S.tasks.has(g.id),e={k:g.k,t:g.t,y:g.run&&worked()/6e4>=S.set.brk?"A pause is due.":g.y,id:task?g.id:""};const m=pomNow(S.pom,t);if(m.end){Object.assign(e,{k:m.on?"Focus":"Break",t:"Until "+hm(new Date(m.end).getHours()*60+new Date(m.end).getMinutes()),y:m.on?"The garden grows when it ends.":"Stand up and look outside.",id:""})}
+    if(task&&!g.run&&!m.end){const had=skip.has(g.id),o=skip.get(g.id);skip.set(g.id,t);const a=suggest(plan());had?skip.set(g.id,o):skip.delete(g.id);e.alt={k:a.k,t:a.t,y:a.y,id:a.id&&S.tasks.has(a.id)?a.id:""}}
     const l=out[out.length-1];if(l&&JSON.stringify({...e})==l.s)continue;out.push({at:t,s:JSON.stringify(e),e})}}finally{CLK=0}
   return out.map(o=>({at:o.at,...o.e}))}
 function feed(){clearTimeout(feed.t);if(!ready)return;const r=JSON.stringify(reminders()),w=JSON.stringify(ahead());if(N){N.pom?.(JSON.stringify(S.pom));N.remind(r);N.widget(w)}window.__feed={r,w}}
@@ -520,7 +579,7 @@ if(!N){for(const i of["dPhone","dUp"])$(i).hidden=true;const bell=()=>window.Not
   setInterval(()=>{if(!document.hidden)sync()},3e4);addEventListener("visibilitychange",()=>sync());addEventListener("focus",()=>sync());addEventListener("online",()=>sync());
   if(location.protocol=="https:"&&document.querySelector("link[rel=manifest]"))navigator.serviceWorker?.register("sw.js").catch(()=>{})}
 else setInterval(()=>{if(!document.hidden)sync()},3e4);
-window.__resume=()=>{sync();N?.check?.(false);perms();took();render();calRun?.()};window.__pause=()=>{for(const h of hid)endDel(h);shopSync();feed();clearTimeout(sync.t);sync()};window.__perm=()=>{perms();drawGate();calRun?.();later();const f=waitW;waitW=null;if(f){if(phone().calw)f();else toast("Without calendar access this can't be done")}render()};
+window.__resume=()=>{sync();N?.check?.(false);perms();took();render();calRun?.()};window.__pause=()=>{for(const h of hid)endDel(h);shopSync();feed();N?.pom?.(JSON.stringify({...S.pom,seen:Date.now()}));clearTimeout(sync.t);sync()};window.__perm=()=>{perms();drawGate();calRun?.();later();const f=waitW;waitW=null;if(f){if(phone().calw)f();else toast("Without calendar access this can't be done")}render()};
 
 /* drawing */
 const put=(id,h)=>{const e=$(id);if(e._h===h)return;const f=document.activeElement?.id;e._h=h;e.innerHTML=h;if(f&&document.activeElement?.id!=f&&e.querySelector("#"+CSS.escape(f)))$(f).focus()};
@@ -552,7 +611,7 @@ function render(){
   const L=[];if(P.n<10)L.push(`Until ten tasks are finished, suggestions use dates, length and importance only. ${P.n} so far.`);else{const pk=P.h.map((v,i)=>win(P.h,i)+v/2),i=pk.indexOf(Math.max(...pk));L.push(`You finish most between ${pad(Math.max(0,i-1))}:00 and ${pad(Math.min(24,i+2))}:00.`)}
   for(const[g,q]of Object.entries(P.tag)){if(!g)continue;if(q.n>=5){const pk=q.h.map((v,i)=>win(q.h,i)+v/2),i=pk.indexOf(Math.max(...pk));L.push(`${g}: usually finished around ${pad(i)}:00.`)}if(q.r.length>=4&&Math.abs(q.k-1)>.15)L.push(`${g}: takes ${q.k.toFixed(1)} times your guess, so plans allow for that.`)}
   put("learn",L.slice(0,7).map(s=>`<li>${esc(s)}</li>`).join(""));$("hrs").style.height=P.n?"":"44px";$("hcap").textContent=P.n?"When you finish things, by hour. This hour is in red.":"When you finish things, by hour. It fills in as you go.";
-  $("cal").checked=S.set.cal!==false;for(const k of["rTask","rRest","rWind"])$(k).checked=S.set[k]!==false;drawIdea();drawShop();drawSync();drawHome();drawAI();drawGate();later();for(const k of["wake","wind","brk"])if(document.activeElement!=$(k))$(k).value=S.set[k];sky()}
+  $("cal").checked=S.set.cal!==false;for(const k of["rTask","rRest","rWind"])$(k).checked=S.set[k]!==false;drawIdea();drawShop();drawSync();drawHome();drawAI();drawGate();drawAsk();drawGoals();later();for(const k of["wake","wind","brk"])if(document.activeElement!=$(k))$(k).value=S.set[k];sky()}
 function tick(){pomTick();const t=sug.run;if(t&&$("tick")){const s=Math.floor(spent(S.tasks.get(t.id)||t)/1e3);$("tick").textContent=(s>=3600?Math.floor(s/3600)+":":"")+pad(Math.floor(s/60)%60)+":"+pad(s%60)}}
 
 /* the town */
@@ -616,9 +675,14 @@ const clip=(t,m)=>{if(N){N.copy(t);toast(m)}else navigator.clipboard.writeText(t
 $("copy").onclick=()=>clip(store.dump(),"Backup copied. Paste it somewhere safe.");$("copyT").onclick=()=>clip([...S.tasks.values()].map(toLine).join("\n"),"Open tasks copied");
 $("restore").onclick=()=>{let o;try{o=JSON.parse($("mess").value.trim())}catch{}if(o?.nhip!==1||!o.d||typeof o.d!="object"||Array.isArray(o.d))return toast("That isn't a Nhịp ngày backup");const before=JSON.parse(store.dump()).d;store.put(o.d);$("mess").value="";render();toast("Backup restored",()=>{store.put(before);render()})};
 const setS=o=>{putM("set",{...S.set,...o});render()};
+$("ask").onclick=e=>{const b=e.target.closest("button");if(!b||!ready)return;const a=askNow(),q=b.dataset.q;if(q=="o"){other=!other;render();if(other)$("askT").focus()}else if(q)answer(+q);else if(b.dataset.y)pick(+b.dataset.y,true);else if(b.dataset.n)pick(+b.dataset.n,false);
+  else if(b.id=="askNext")next({...a});else if(b.id=="askNo"){other=false;putAsk({...(a||{}),d:key(),st:"no"})}else if(b.id=="askDone")putAsk({...a,st:"done"});else if(b.id=="askMore"){const had=a.s.map(x=>x.t),s=recs(a,had);if(!s.length)return toast("That's all I can think of");putAsk({...a,s:[...a.s.filter(x=>x.k),...s]})}
+  else if(b.id=="askAI"){goal=0;prN=-1;$("dAI").open=true;openPr(0);$("dAI").scrollIntoView({behavior:"smooth"})}};
+$("ask").onsubmit=e=>{e.preventDefault();const t=$("askT").value.trim();if(t)answer(null,t)};
+$("askL").onclick=e=>{if(e.target.id=="askGo"){other=false;putAsk({d:key(),st:"q",q:0});scrollTo({top:0})}};
 $("goals").onclick=e=>{const n=e.target.dataset.n;if(n){goal=+n;prN=-1;drawAI()}};
 $("prs").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.n)return openPr(+b.dataset.n);const t=$("pr").value.trim();if(b.id=="prGo"&&N?.share)N.share(t);else clip(t,"Copied. Paste it into your AI.")};
-$("ansGo").onclick=()=>{const l=fromAI($("ans").value);if(!l.length)return toast("No line there looks like a task");addLines(l.join("\n"));$("ans").value=""};
+$("ansGo").onclick=()=>{const l=fromAI($("ans").value);if(!l.length)return toast("No line there looks like a task");const had=new Set(S.tasks.keys());addLines(l.join("\n"));for(const t of S.tasks.values())if(!had.has(t.id))log(uid(),{t:t.title,a:areaOf(t.title,t.tag),e:t.mins||0,at:nw(),o:t.id},key(),"goals");$("ans").value="";if(askNow()?.st=="s")putAsk({...askNow(),st:"done"})};
 $("gift").onclick=e=>{const k=e.target.closest("[data-g]")?.dataset.g;if(!k||!gifts().ready||S.home.has(k))return;putH(k,{at:nw()});render();scrollTo({top:0});toast(`${thing(k)[0].toUpperCase()+thing(k).slice(1)} is home`,()=>{putH(k,null);render()})};
 $("dX").onchange=e=>{const x=e.target.dataset.x;if(x)setS({x:{...S.set.x,[x]:e.target.checked}})};
 $("gateOn").onchange=()=>{N.gate($("gateOn").checked);drawGate()};$("dApps").ontoggle=drawApps;$("appL").onchange=e=>N.block(e.target.dataset.p,e.target.checked);$("gateP").onclick=e=>{if(e.target.id=="gU")N.askUse();if(e.target.id=="gO")N.askOver();if(e.target.id=="gI")N.info()};
@@ -659,7 +723,8 @@ async function boot(){sky();setInterval(tick,1e3);let last="";setInterval(()=>{f
   col("days").orderBy("d","desc").limit(5000).onSnapshot(s=>{merge(S.days,s,"d",x=>x.i||{});ok("days",s)},bad);
   col("water").onSnapshot(s=>{merge(S.water,s,"v",x=>x.i||{});ok("water",s)},bad);
   col("home").onSnapshot(s=>{merge(S.home,s,"h",x=>x);ok("home",s)},bad);
-  for(const n of["now","set","pom","h2"])col("meta").doc(n).onSnapshot(s=>{if(s.exists&&!pend["m"+n])S[n]=n=="set"?{...S.set,...s.data()}:{...s.data()};ok(n,s)},bad)}
+  col("goals").onSnapshot(s=>{merge(S.goals,s,"g",x=>x.i||{});ok("goals",s)},bad);
+  for(const n of["now","set","pom","h2","ask"])col("meta").doc(n).onSnapshot(s=>{if(s.exists&&!pend["m"+n])S[n]=n=="set"?{...S.set,...s.data()}:{...s.data()};ok(n,s)},bad)}
 boot().then(()=>{moveIn();sync();N?.alive?.();N?.check?.(false);perms();took();calendar();render()});
 }
 </script>

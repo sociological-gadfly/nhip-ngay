@@ -13,7 +13,7 @@ async def main():
       c=await b.new_context(viewport={"width":412,"height":892},timezone_id="Asia/Ho_Chi_Minh",color_scheme="dark" if dark else "light")
       g=await c.new_page();g.on("pageerror",lambda e:print("ERR",e));await g.clock.install(time=datetime.datetime.fromisoformat(when+"+07:00"))
       if seed: await g.add_init_script("if(!sessionStorage.s)sessionStorage.s="+json.dumps(json.dumps({"store":json.dumps(seed),"taken":"[]","bell":True,"cal":True})))
-      await g.add_init_script(NAT);await g.goto("file://"+PAGE+"");await g.add_style_tag(content="".join(f"body:not(#z):not(#z) .{c}:not([hidden]){{display:revert!important}}" for c in("day","home","shop","more"))+"#nav{display:none}");await g.clock.run_for(1200);return g
+      await g.add_init_script(NAT);await g.goto("file://"+PAGE+"");await g.add_style_tag(content="".join(f"body:not(#z):not(#z) .{c}:not([hidden]){{display:revert!important}}" for c in("day","home","shop","more"))+"#nav{display:none}");await g.clock.run_for(1200);await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);return g
     g=await page("2026-12-30T08:50:00")
     print("first:",(await g.inner_text("#now")).split("\n")[2], "| setup",await g.is_visible("#setup"),"| idea",(await g.inner_text("#idea"))[:60].replace("\n"," "))
     

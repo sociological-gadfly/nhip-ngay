@@ -12,7 +12,7 @@ async def main():
     async def dev(seed=None,when=t0,dark=False,w=412):
       c=await b.new_context(viewport={"width":w,"height":892},timezone_id="Asia/Ho_Chi_Minh",color_scheme="dark" if dark else "light");g=await c.new_page();g.on("pageerror",lambda e:print("ERR",e));await g.clock.install(time=when)
       if seed: await g.add_init_script("if(!sessionStorage.s)sessionStorage.s="+json.dumps(json.dumps({"store":json.dumps(seed),"taken":"[]","bell":True,"cal":False})))
-      await g.add_init_script(NAT);await g.goto("file://"+PAGE);await g.clock.run_for(1200);return g
+      await g.add_init_script(NAT);await g.goto("file://"+PAGE);await g.clock.run_for(1200);await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);return g
     g=await dev();T=lambda i:g.inner_text(i);ok=lambda n,c:print("ok " if c else "BAD",n)
     async def finish(n):
       for i in range(n): await g.fill("#box",f"Thing {i} 5m today");await g.press("#box","Enter");await g.locator("#today .ck").first.click()
@@ -31,8 +31,8 @@ async def main():
     for i in range(8): await g.click("#waGo")
     ok("the water aim counts once",await I(g,'steps()')==n1+1);await g.click("#waGo");ok("and not more",await I(g,'steps()')==n1+1);await I(g,"(()=>{for(const k of Object.keys(S.water.get(key())))log(k,null,key(),'water');render()})()");await g.click("#waGo");await g.clock.run_for(800)
     rem=await g.evaluate("JSON.parse(__s.remind).filter(x=>x.ch=='water').map(x=>[new Date(x.at).toTimeString().slice(0,5),x.text])");print("remind:",rem[:3],len(rem))
-    await g.click("#n-ai");ok("four goals",await g.locator("#goals button").count()==4)
-    for q in range(4):
+    await g.click("#n-day");await g.click("#dAI summary");ok("prompts on the first page",await g.locator("#goals button").count()==5)
+    for q in range(5):
       await g.click(f"#go-{q}");m=await g.locator("#prs li").count()
       for i in range(m):
         await g.click(f"#p-{i}");t=await g.input_value("#pr");assert "{" not in t and "undefined" not in t and len(t)>120,t

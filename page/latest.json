@@ -1,6 +1,6 @@
 {
-  "build": 7,
-  "note": "You choose what comes into the house, the app is smaller, and there are prompts for your AI.",
+  "build": 8,
+  "note": "Three quick questions in the morning, with suggestions to add or turn down. Your AI prompts moved to Home.",
   "app": 6,
   "appNote": "It adds the gate, which covers distracting apps while you focus.",
   "needs": 4
