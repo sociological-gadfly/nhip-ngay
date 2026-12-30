@@ -1,6 +1,6 @@
 {
-  "build": 20,
-  "note": "Food: a pantry with use-by dates, suggestions that say why, three taps after cooking, and labels such as vegan.",
+  "build": 21,
+  "note": "Afterwards: say how a meal, purchase or outing was, only if you like. AI tools are now off, under More > External tools.",
   "app": 7,
   "appNote": "It opens links, and it takes places you share from Google Maps.",
   "needs": 4

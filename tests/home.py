@@ -12,7 +12,7 @@ async def main():
     async def dev(seed=None,when=t0,dark=False,w=412):
       c=await b.new_context(viewport={"width":w,"height":892},timezone_id="Asia/Ho_Chi_Minh",color_scheme="dark" if dark else "light");g=await c.new_page();g.on("pageerror",lambda e:print("ERR",e));await g.clock.install(time=when)
       if seed: await g.add_init_script("if(!sessionStorage.s)sessionStorage.s="+json.dumps(json.dumps({"store":json.dumps(seed),"taken":"[]","bell":True,"cal":False})))
-      await g.add_init_script(NAT);await g.goto("file://"+PAGE);await g.clock.run_for(1200);await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);await g.evaluate("document.querySelector('#cashNo')?.click()");await g.clock.run_for(300);return g
+      await g.add_init_script(NAT);await g.goto("file://"+PAGE);await g.clock.run_for(1200);await g.evaluate("""document.querySelector('#dExt').open=true;{const c=document.querySelector('[data-x=ext]');c.checked||c.click()}""");await g.clock.run_for(300);await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);await g.evaluate("document.querySelector('#cashNo')?.click()");await g.clock.run_for(300);return g
     g=await dev();T=lambda i:g.inner_text(i);ok=lambda n,c:print("ok " if c else "BAD",n)
     async def finish(n):
       for i in range(n): await g.fill("#box",f"Thing {i} 5m today");await g.press("#box","Enter");await g.locator("#today .ck").first.click()

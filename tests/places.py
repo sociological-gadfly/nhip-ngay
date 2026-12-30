@@ -25,7 +25,7 @@ async def main():
       else:
         if seed: await g.add_init_script("if(!sessionStorage.s)sessionStorage.s="+json.dumps(json.dumps({"store":json.dumps(seed),"taken":"[]","bell":True,"cal":False})))
         await g.add_init_script(NAT);await g.goto("file://"+PAGE)
-      await g.clock.run_for(1200);await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);await g.evaluate("document.querySelector('#cashNo')?.click()");await g.clock.run_for(300);await g.click("#n-shop");await g.click("#r-out");return g
+      await g.clock.run_for(1200);await g.evaluate("""document.querySelector('#dExt').open=true;{const c=document.querySelector('[data-x=ext]');c.checked||c.click()}""");await g.clock.run_for(300);await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);await g.evaluate("document.querySelector('#cashNo')?.click()");await g.clock.run_for(300);await g.click("#n-shop");await g.click("#r-out");return g
     async def ask(g,q): await g.fill("#outI",q);await g.click("#outF button");await g.wait_for_timeout(300)
     async def shot(g,n): await g.clock.run_for(8000);await g.screenshot(path=f"/tmp/{n}.png",full_page=True)
     L="https://www.google.com/maps/place/Sample+Coffee+%26+Bakery+Lab/@10.8400062,106.6669154,17z/data=!3m1!4b1!4m6!3m5!1s0x1111111111111111:0x2222222222222222!8m2!3d10.8400062!4d106.6669154!16s%2Fg%2F0?hl=en&entry=ttu"

@@ -34,7 +34,7 @@ The suggestions come from your own lists first: what was left open, what waits w
 
 What you add or turn down is noted, along with what became of it. On the first opening of a new week, the app looks back in a sentence, and the next suggestions start from there. What you turn down stays away for two weeks. What stays open more than once comes back smaller. There are no scores, because the point is to choose on purpose. More > **What you chose** shows the notes.
 
-All of this is worked out on the device, by rules you can read in `page/index.html`. No AI is involved unless you tap **Ask my robo-friend**, which hands your answers to the AI you like and takes its task lines back.
+All of this is worked out on the device, by rules you can read in `page/index.html`. No AI is involved unless you switch on **More > External tools** and tap **Ask my robo-friend**, which hands your answers to the AI you like and takes its task lines back.
 
 ## The house
 
@@ -106,6 +106,10 @@ It never brings them up by itself.
 The rooftops are Saigon tube houses, with their water tanks, tangled cables and faded yellow walls. The sky follows the clock, and windows light up in the evening.
 
 The creature on the ledge is a *thạch sùng*, the house gecko that lives on nearly every wall in Vietnam. It marks the time by walking from morning to night. It doesn't need feeding.
+
+## Afterwards
+
+Under Food, Things and Out, each finished meal, purchase or outing can be given a verdict, tags and a note. Nothing asks for it, and one tap still finishes a task. Money stays in one place: cooking from the pantry is shown as an estimate, never as a second expense.
 
 ## Privacy
 
