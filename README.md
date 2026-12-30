@@ -47,6 +47,7 @@ Every few finished things, you choose one of three pieces. A finished thing is a
 - The three on offer don't change until you choose, and they don't run out.
 - A piece you pass over comes back another time. All 26 can be had.
 - Plants grow a little with every focus session.
+- Now and then something turns up that you didn't choose. This page won't say what, or when. It follows from what has added up over time, so a bad week costs nothing and a frantic day gains nothing.
 - Whatever has arrived stays. There are no coins, no streaks, nothing to buy, and nobody to compare with.
 
 ## The terrace
@@ -133,7 +134,7 @@ The page syncs while it's open. If both devices change things while offline, bot
 | `page/` | Everything you see: one HTML file, its signature, and a note on the latest version |
 | `index.html`, `sw.js`, `manifest.webmanifest` | The website, made from the page by `sign.sh` |
 | `src/main/` | The Android side: reminders, the gate, widgets, calendar, updates, sync, Maps links |
-| `tests/` | A simulated day, a morning's questions, a week with its money, visitors and seasons, the shopping rooms, places on a map, stand-ins for Google, a growing house, and two devices out of touch, run in Chrome with a stand-in phone |
+| `tests/` | A simulated day, a morning's questions, a week with its money, visitors and seasons, the shopping rooms, places on a map, the surprises (spoilers), stand-ins for Google, a growing house, and two devices out of touch, run in Chrome with a stand-in phone |
 | `build.sh` | Builds the app with plain tools, without Gradle or Android Studio |
 | `sign.sh` | Signs a new page and refreshes the website |
 

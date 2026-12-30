@@ -1,6 +1,6 @@
 {
-  "build": 14,
-  "note": "A tidier Home: the prompts for your robo-friends moved to More, and the morning card asks one directly.",
+  "build": 15,
+  "note": "The house can surprise you now. It won't say how.",
   "app": 7,
   "appNote": "It opens links, and it takes places you share from Google Maps.",
   "needs": 4
