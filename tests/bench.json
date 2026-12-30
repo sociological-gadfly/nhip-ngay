@@ -1,0 +1,856 @@
+{
+ "tasks": {
+  "greens": 3,
+  "hardveg": 4,
+  "aromatic": 1.5,
+  "rawmeat": 4,
+  "marinate": 2,
+  "rice": 2,
+  "eggs": 2,
+  "tear": 2,
+  "tofu": 1,
+  "softveg": 2,
+  "herbs": 3,
+  "sauce": 1,
+  "soak": 2,
+  "mix": 2,
+  "shape": 3,
+  "peelegg": 5,
+  "shred": 6,
+  "prawns": 8,
+  "batter": 3,
+  "dip": 4,
+  "bones": 4,
+  "fish": 1,
+  "measure": 1,
+  "noodle": 1
+ },
+ "dishes": {
+  "Cơm gà nồi cơm điện": {
+   "c": {
+    "tasks": "rice rawmeat marinate tear hardveg aromatic sauce",
+    "prep": 16,
+    "tend": 0,
+    "stir": 0,
+    "alone": 40,
+    "wait": 0,
+    "ret": 0,
+    "tight": 0,
+    "wash": 6,
+    "late": 30,
+    "save": 1,
+    "gear": "rice",
+    "task": "crg",
+    "skill": "",
+    "days": 1,
+    "opt": {
+     "tend": 5,
+     "wash": 2,
+     "ret": 1
+    }
+   },
+   "s": {
+    "tasks": "rice sauce tear",
+    "prep": 5,
+    "tend": 0,
+    "stir": 0,
+    "alone": 40,
+    "wait": 0,
+    "ret": 0,
+    "tight": 0,
+    "wash": 3,
+    "late": 30,
+    "save": 1,
+    "gear": "rice",
+    "task": "rg",
+    "skill": "",
+    "days": 1,
+    "risk": "Thick pieces can stay pink: check the biggest reaches 74°C",
+    "loss": "No carrot, weaker seasoning"
+   }
+  },
+  "Cơm lạp xưởng nấm": {
+   "c": {
+    "tasks": "rice softveg tear aromatic sauce",
+    "prep": 8,
+    "tend": 0,
+    "stir": 0,
+    "alone": 40,
+    "wait": 0,
+    "ret": 0,
+    "tight": 0,
+    "wash": 5,
+    "late": 30,
+    "save": 1,
+    "gear": "rice",
+    "task": "cg",
+    "skill": "",
+    "days": 1
+   },
+   "s": {
+    "tasks": "rice tear",
+    "prep": 4,
+    "tend": 0,
+    "stir": 0,
+    "alone": 40,
+    "wait": 0,
+    "ret": 0,
+    "tight": 0,
+    "wash": 3,
+    "late": 30,
+    "save": 1,
+    "gear": "rice",
+    "task": "g",
+    "skill": "",
+    "days": 1,
+    "loss": "Sausage sliced after, less fat through the rice"
+   }
+  },
+  "Trứng hấp": {
+   "c": {
+    "tasks": "eggs measure mix",
+    "prep": 5,
+    "tend": 2,
+    "stir": 0,
+    "alone": 12,
+    "wait": 0,
+    "ret": 1,
+    "tight": 1,
+    "wash": 4,
+    "late": 3,
+    "save": 0,
+    "gear": "steam",
+    "task": "",
+    "skill": "",
+    "days": 1
+   },
+   "s": {
+    "tasks": "eggs measure",
+    "prep": 3,
+    "tend": 2,
+    "stir": 0,
+    "alone": 12,
+    "wait": 0,
+    "ret": 1,
+    "tight": 1,
+    "wash": 3,
+    "late": 3,
+    "save": 0,
+    "gear": "steam",
+    "task": "",
+    "skill": "",
+    "days": 1,
+    "loss": "A few bubbles without straining"
+   }
+  },
+  "Chả trứng hấp": {
+   "c": {
+    "tasks": "soak*2 softveg aromatic eggs mix",
+    "prep": 12,
+    "tend": 2,
+    "stir": 0,
+    "alone": 25,
+    "wait": 15,
+    "ret": 0,
+    "tight": 0,
+    "wash": 6,
+    "late": 8,
+    "save": 0,
+    "gear": "steam",
+    "task": "crg",
+    "skill": "",
+    "days": 2,
+    "opt": {
+     "tend": 2,
+     "ret": 1
+    }
+   },
+   "s": {
+    "tasks": "eggs mix",
+    "prep": 4,
+    "tend": 2,
+    "stir": 0,
+    "alone": 25,
+    "wait": 0,
+    "ret": 0,
+    "tight": 0,
+    "wash": 4,
+    "late": 8,
+    "save": 0,
+    "gear": "steam",
+    "task": "rg",
+    "skill": "",
+    "days": 2,
+    "risk": "Still minced pork: 71°C in the middle",
+    "loss": "No wood ear or noodles, so no chew"
+   }
+  },
+  "Thịt kho trứng": {
+   "c": {
+    "tasks": "eggs peelegg rawmeat marinate aromatic sauce",
+    "prep": 16,
+    "tend": 14,
+    "stir": 5,
+    "alone": 50,
+    "wait": 0,
+    "ret": 3,
+    "tight": 1,
+    "wash": 7,
+    "late": 20,
+    "save": 1,
+    "gear": "hob",
+    "task": "crog",
+    "skill": "caramel",
+    "days": 3
+   },
+   "s": {
+    "tasks": "eggs peelegg sauce",
+    "prep": 8,
+    "tend": 6,
+    "stir": 0,
+    "alone": 50,
+    "wait": 0,
+    "ret": 2,
+    "tight": 0,
+    "wash": 5,
+    "late": 20,
+    "save": 1,
+    "gear": "hob",
+    "task": "rg",
+    "skill": "",
+    "days": 3,
+    "loss": "Bottled caramel, paler sauce"
+   }
+  },
+  "Gà kho gừng": {
+   "c": {
+    "tasks": "rawmeat hardveg aromatic marinate sauce",
+    "prep": 12,
+    "tend": 10,
+    "stir": 5,
+    "alone": 20,
+    "wait": 0,
+    "ret": 1,
+    "tight": 1,
+    "wash": 6,
+    "late": 10,
+    "save": 1,
+    "gear": "hob",
+    "task": "crog",
+    "skill": "caramel",
+    "days": 3
+   },
+   "s": {
+    "tasks": "hardveg sauce",
+    "prep": 5,
+    "tend": 3,
+    "stir": 0,
+    "alone": 25,
+    "wait": 0,
+    "ret": 1,
+    "tight": 0,
+    "wash": 4,
+    "late": 10,
+    "save": 1,
+    "gear": "hob",
+    "task": "crg",
+    "skill": "",
+    "days": 3,
+    "risk": "Pieces stacked deep cook unevenly: turn once",
+    "loss": "No browning"
+   }
+  },
+  "Canh bí đao thịt bằm": {
+   "c": {
+    "tasks": "hardveg aromatic mix herbs",
+    "prep": 10,
+    "tend": 9,
+    "stir": 0,
+    "alone": 8,
+    "wait": 0,
+    "ret": 2,
+    "tight": 1,
+    "wash": 5,
+    "late": 8,
+    "save": 1,
+    "gear": "hob",
+    "task": "crog",
+    "skill": "",
+    "days": 1
+   },
+   "s": {
+    "tasks": "hardveg herbs",
+    "prep": 7,
+    "tend": 4,
+    "stir": 0,
+    "alone": 12,
+    "wait": 0,
+    "ret": 1,
+    "tight": 0,
+    "wash": 4,
+    "late": 8,
+    "save": 1,
+    "gear": "hob",
+    "task": "cr",
+    "skill": "",
+    "days": 1,
+    "loss": "Pork not fried first"
+   }
+  },
+  "Canh cải thịt bằm": {
+   "c": {
+    "tasks": "greens aromatic mix",
+    "prep": 6,
+    "tend": 8,
+    "stir": 0,
+    "alone": 0,
+    "wait": 0,
+    "ret": 2,
+    "tight": 1,
+    "wash": 4,
+    "late": 2,
+    "save": 1,
+    "gear": "hob",
+    "task": "cr",
+    "skill": "",
+    "days": 1
+   },
+   "s": {
+    "tasks": "greens aromatic",
+    "prep": 4,
+    "tend": 7,
+    "stir": 0,
+    "alone": 0,
+    "wait": 0,
+    "ret": 2,
+    "tight": 1,
+    "wash": 3,
+    "late": 2,
+    "save": 1,
+    "gear": "hob",
+    "task": "r",
+    "skill": "",
+    "days": 1,
+    "loss": "Pork unseasoned"
+   }
+  },
+  "Canh chua cá": {
+   "c": {
+    "tasks": "fish hardveg*2 softveg greens herbs sauce",
+    "prep": 18,
+    "tend": 10,
+    "stir": 0,
+    "alone": 8,
+    "wait": 0,
+    "ret": 3,
+    "tight": 2,
+    "wash": 7,
+    "late": 3,
+    "save": 1,
+    "gear": "hob",
+    "task": "cr",
+    "skill": "tamarind",
+    "days": 1
+   },
+   "s": {
+    "tasks": "fish hardveg softveg herbs",
+    "prep": 10,
+    "tend": 8,
+    "stir": 0,
+    "alone": 8,
+    "wait": 0,
+    "ret": 2,
+    "tight": 1,
+    "wash": 4,
+    "late": 3,
+    "save": 1,
+    "gear": "hob",
+    "task": "cr",
+    "skill": "",
+    "days": 1,
+    "loss": "No okra or taro stem"
+   }
+  },
+  "Đậu hũ sốt cà chua": {
+   "c": {
+    "tasks": "tofu softveg aromatic sauce",
+    "prep": 6,
+    "tend": 15,
+    "stir": 4,
+    "alone": 5,
+    "wait": 0,
+    "ret": 1,
+    "tight": 1,
+    "wash": 7,
+    "late": 5,
+    "save": 1,
+    "gear": "hob",
+    "task": "cog",
+    "skill": "",
+    "days": 2
+   },
+   "s": {
+    "tasks": "tofu softveg sauce",
+    "prep": 4,
+    "tend": 6,
+    "stir": 0,
+    "alone": 8,
+    "wait": 0,
+    "ret": 1,
+    "tight": 0,
+    "wash": 4,
+    "late": 5,
+    "save": 1,
+    "gear": "hob",
+    "task": "co",
+    "skill": "",
+    "days": 2,
+    "loss": "Tofu not browned, softer"
+   }
+  },
+  "Cháo gà": {
+   "c": {
+    "tasks": "rice rawmeat shred aromatic herbs",
+    "prep": 16,
+    "tend": 8,
+    "stir": 0,
+    "alone": 60,
+    "wait": 0,
+    "ret": 3,
+    "tight": 0,
+    "wash": 6,
+    "late": 20,
+    "save": 1,
+    "gear": "hob",
+    "task": "crg",
+    "skill": "",
+    "days": 1,
+    "opt": {
+     "tend": 5,
+     "ret": 1
+    }
+   },
+   "s": {
+    "tasks": "rice herbs",
+    "prep": 5,
+    "tend": 1,
+    "stir": 0,
+    "alone": 60,
+    "wait": 0,
+    "ret": 1,
+    "tight": 0,
+    "wash": 3,
+    "late": 20,
+    "save": 1,
+    "gear": "rice",
+    "task": "rg",
+    "skill": "",
+    "days": 1,
+    "risk": "Raw chicken in porridge mode must boil through; rice keeps 1 day",
+    "loss": "Meat eaten off the bone"
+   }
+  },
+  "Rau luộc chấm kho quẹt": {
+   "c": {
+    "tasks": "greens hardveg rawmeat aromatic soak sauce",
+    "prep": 16,
+    "tend": 15,
+    "stir": 8,
+    "alone": 5,
+    "wait": 10,
+    "ret": 3,
+    "tight": 2,
+    "wash": 8,
+    "late": 3,
+    "save": 1,
+    "gear": "hob",
+    "task": "crog",
+    "skill": "",
+    "days": 1
+   },
+   "s": {
+    "tasks": "greens sauce",
+    "prep": 4,
+    "tend": 5,
+    "stir": 0,
+    "alone": 0,
+    "wait": 0,
+    "ret": 1,
+    "tight": 1,
+    "wash": 3,
+    "late": 3,
+    "save": 1,
+    "gear": "hob",
+    "task": "",
+    "skill": "",
+    "days": 1,
+    "loss": "Bottled kho quẹt"
+   }
+  },
+  "Bò lúc lắc": {
+   "c": {
+    "tasks": "rawmeat marinate hardveg*2 aromatic greens dip",
+    "prep": 22,
+    "tend": 8,
+    "stir": 6,
+    "alone": 0,
+    "wait": 30,
+    "ret": 1,
+    "tight": 3,
+    "wash": 8,
+    "late": 1,
+    "save": 0,
+    "gear": "hob",
+    "task": "crog",
+    "skill": "",
+    "days": 1
+   },
+   "s": {
+    "tasks": "hardveg sauce greens",
+    "prep": 8,
+    "tend": 6,
+    "stir": 4,
+    "alone": 0,
+    "wait": 0,
+    "ret": 0,
+    "tight": 2,
+    "wash": 5,
+    "late": 1,
+    "save": 0,
+    "gear": "hob",
+    "task": "crog",
+    "skill": "",
+    "days": 1,
+    "risk": "Whole cubes: brown every side, 63°C, rest 3 minutes",
+    "loss": "No marinade"
+   }
+  },
+  "Bánh xèo": {
+   "c": {
+    "tasks": "batter soak prawns rawmeat greens herbs dip aromatic",
+    "prep": 28,
+    "tend": 30,
+    "stir": 25,
+    "alone": 0,
+    "wait": 60,
+    "ret": 2,
+    "tight": 4,
+    "wash": 12,
+    "late": 1,
+    "save": 0,
+    "gear": "hob",
+    "task": "crog",
+    "skill": "crêpe",
+    "days": 1
+   },
+   "s": {
+    "tasks": "batter prawns greens herbs sauce",
+    "prep": 18,
+    "tend": 20,
+    "stir": 16,
+    "alone": 0,
+    "wait": 15,
+    "ret": 0,
+    "tight": 4,
+    "wash": 8,
+    "late": 1,
+    "save": 0,
+    "gear": "hob",
+    "task": "crog",
+    "skill": "crêpe",
+    "days": 1,
+    "risk": "Cook pork and prawns through before the batter goes on",
+    "loss": "Packet flour, no mung beans"
+   }
+  },
+  "Phở bò from scratch": {
+   "c": {
+    "tasks": "bones hardveg*2 rawmeat greens herbs dip measure*3 noodle",
+    "prep": 30,
+    "tend": 30,
+    "stir": 0,
+    "alone": 360,
+    "wait": 0,
+    "ret": 5,
+    "tight": 2,
+    "wash": 12,
+    "late": 60,
+    "save": 1,
+    "gear": "hob",
+    "task": "crg",
+    "skill": "broth",
+    "days": 3
+   },
+   "s": {
+    "tasks": "bones hardveg greens herbs sauce noodle",
+    "prep": 16,
+    "tend": 15,
+    "stir": 0,
+    "alone": 120,
+    "wait": 0,
+    "ret": 3,
+    "tight": 1,
+    "wash": 8,
+    "late": 60,
+    "save": 1,
+    "gear": "hob",
+    "task": "crg",
+    "skill": "broth",
+    "days": 3,
+    "risk": "Thin raw beef may not cook in the bowl: boil it in broth until no pink",
+    "loss": "Spice packet, shorter broth"
+   }
+  },
+  "Japanese curry rice": {
+   "c": {
+    "tasks": "rice hardveg*3 rawmeat",
+    "prep": 18,
+    "tend": 12,
+    "stir": 0,
+    "alone": 25,
+    "wait": 0,
+    "ret": 2,
+    "tight": 0,
+    "wash": 7,
+    "late": 20,
+    "save": 1,
+    "gear": "hob",
+    "task": "crog",
+    "skill": "",
+    "days": 3
+   },
+   "s": {
+    "tasks": "rice hardveg*3",
+    "prep": 14,
+    "tend": 4,
+    "stir": 0,
+    "alone": 30,
+    "wait": 0,
+    "ret": 1,
+    "tight": 0,
+    "wash": 5,
+    "late": 20,
+    "save": 1,
+    "gear": "hob",
+    "task": "crg",
+    "skill": "",
+    "days": 3,
+    "loss": "No browning"
+   }
+  },
+  "One-pot pasta": {
+   "c": {
+    "tasks": "softveg aromatic sauce noodle",
+    "prep": 6,
+    "tend": 15,
+    "stir": 0,
+    "alone": 5,
+    "wait": 0,
+    "ret": 2,
+    "tight": 2,
+    "wash": 7,
+    "late": 2,
+    "save": 1,
+    "gear": "hob",
+    "task": "cog",
+    "skill": "",
+    "days": 1
+   },
+   "s": {
+    "tasks": "softveg aromatic sauce",
+    "prep": 4,
+    "tend": 12,
+    "stir": 6,
+    "alone": 0,
+    "wait": 0,
+    "ret": 0,
+    "tight": 2,
+    "wash": 4,
+    "late": 2,
+    "save": 1,
+    "gear": "hob",
+    "task": "c",
+    "skill": "",
+    "days": 1,
+    "loss": "Starchier, can turn soft"
+   }
+  },
+  "Risotto": {
+   "c": {
+    "tasks": "aromatic rice measure",
+    "prep": 4,
+    "tend": 25,
+    "stir": 22,
+    "alone": 0,
+    "wait": 0,
+    "ret": 0,
+    "tight": 2,
+    "wash": 7,
+    "late": 3,
+    "save": 1,
+    "gear": "hob",
+    "task": "cog",
+    "skill": "risotto",
+    "days": 1
+   },
+   "s": {
+    "tasks": "aromatic rice",
+    "prep": 4,
+    "tend": 3,
+    "stir": 0,
+    "alone": 30,
+    "wait": 0,
+    "ret": 1,
+    "tight": 0,
+    "wash": 3,
+    "late": 8,
+    "save": 1,
+    "gear": "rice",
+    "task": "cg",
+    "skill": "",
+    "days": 1,
+    "risk": "Rice: fridge within an hour, 1 day",
+    "loss": "Softer and less creamy than stirred"
+   }
+  },
+  "Overnight oats": {
+   "c": {
+    "tasks": "measure*2 mix",
+    "prep": 4,
+    "tend": 0,
+    "stir": 0,
+    "alone": 0,
+    "wait": 480,
+    "ret": 0,
+    "tight": 0,
+    "wash": 2,
+    "late": 720,
+    "save": 1,
+    "gear": "none",
+    "task": "",
+    "skill": "",
+    "days": 2
+   }
+  },
+  "Slow-cooked beef stew": {
+   "c": {
+    "tasks": "rawmeat hardveg*3 aromatic",
+    "prep": 18,
+    "tend": 12,
+    "stir": 6,
+    "alone": 150,
+    "wait": 0,
+    "ret": 3,
+    "tight": 0,
+    "wash": 7,
+    "late": 45,
+    "save": 1,
+    "gear": "hob",
+    "task": "crog",
+    "skill": "",
+    "days": 3
+   },
+   "s": {
+    "tasks": "hardveg*3 sauce",
+    "prep": 13,
+    "tend": 4,
+    "stir": 0,
+    "alone": 150,
+    "wait": 0,
+    "ret": 1,
+    "tight": 0,
+    "wash": 5,
+    "late": 45,
+    "save": 1,
+    "gear": "hob",
+    "task": "crg",
+    "skill": "",
+    "days": 3,
+    "risk": "Never slow-cook on the rice cooker's warm setting",
+    "loss": "No browning, thinner taste"
+   }
+  }
+ },
+ "expect": [
+  [
+   "Overnight oats c",
+   "Trứng hấp s"
+  ],
+  [
+   "Overnight oats c",
+   "Cơm gà nồi cơm điện s"
+  ],
+  [
+   "Overnight oats c",
+   "Cơm lạp xưởng nấm s"
+  ],
+  [
+   "Cháo gà s",
+   "Cháo gà c"
+  ],
+  [
+   "Cơm lạp xưởng nấm s",
+   "Risotto c"
+  ],
+  [
+   "One-pot pasta s",
+   "Risotto c"
+  ],
+  [
+   "Slow-cooked beef stew s",
+   "Risotto c"
+  ],
+  [
+   "Trứng hấp c",
+   "Risotto c"
+  ],
+  [
+   "Thịt kho trứng s",
+   "Bò lúc lắc c"
+  ],
+  [
+   "Canh bí đao thịt bằm s",
+   "Bánh xèo c"
+  ],
+  [
+   "Japanese curry rice s",
+   "Bánh xèo s"
+  ],
+  [
+   "Thịt kho trứng c",
+   "Phở bò from scratch c"
+  ],
+  [
+   "Đậu hũ sốt cà chua s",
+   "Rau luộc chấm kho quẹt c"
+  ],
+  [
+   "One-pot pasta c",
+   "Bánh xèo c"
+  ]
+ ],
+ "added_after_scoring": [
+  [
+   "Thịt kho trứng c",
+   "Risotto c"
+  ],
+  [
+   "Canh chua cá c",
+   "Risotto c"
+  ],
+  [
+   "Slow-cooked beef stew c",
+   "Risotto c"
+  ]
+ ],
+ "disagreed": [
+  [
+   "Overnight oats c",
+   "Cơm gà nồi cơm điện s"
+  ],
+  [
+   "Overnight oats c",
+   "Cơm lạp xưởng nấm s"
+  ]
+ ]
+}

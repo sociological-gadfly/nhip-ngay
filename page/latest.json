@@ -1,6 +1,6 @@
 {
-  "build": 17,
-  "note": "Food: ten new dishes with fuller recipe cards, and every dish now says whether it is traditional or simplified.",
+  "build": 18,
+  "note": "Food: dishes you have to stand and stir score as more work, “set and leave” means what it says, and dishes that keep are marked.",
   "app": 7,
   "appNote": "It opens links, and it takes places you share from Google Maps.",
   "needs": 4
