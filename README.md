@@ -18,7 +18,7 @@ It was made for one person and one phone. It isn't for sale and it isn't trying 
 - **Routines, one at a time.** It offers them from what you say matters and from what you already repeat.
 - **Focus, with a gate.** A timer with your own lengths. If you allow it, a screen slides over the apps you find distracting until the session ends.
 - **Water.** A count of today's glasses, with a gentle reminder.
-- **Shopping and money.** A shopping list, one question a week about what the money is for, and a look back each month.
+- **Shopping, before the shop.** A week of meals for a budget, questions that tell a need from a want, free and cheap things to do, and a look at where the money went.
 - **Robo friends.** Ready-written prompts for whichever AI you use.
 - **Widgets.** The focus timer and the water counter work from the Home screen.
 
@@ -62,6 +62,15 @@ Now and then somebody stands outside the house. Each visitor stands for a side o
 ![Late December, Tết, May, a July afternoon, mid-autumn, and the terrace when everything has grown](docs/seasons.png)
 
 The house stands in southern Vietnam, and so does its year. The grass yellows in the hot months, flame trees flower in May, and from May to November it rains on some afternoons. Before Tết there is a kumquat and a yellow mai tree, and before mid-autumn there are star lanterns. The lunar calendar is reckoned for Vietnam's own time zone, by Hồ Ngọc Đức's method, so Tết falls on the right day even in the years when China's falls on another. The moon has its true phase. The weather follows the calendar, not a forecast.
+
+## Shopping
+
+The tab has four rooms. None of them sells anything.
+
+- **Food** plans a week of one-pot and steamed Vietnamese dishes for a budget. You say how many meals, how many people, what's already at home and what to leave out. Each dish covers two meals, ingredients are shared so that little is thrown away, and what the plan doesn't need stays in your pocket. There are 24 dishes with three-step methods. Prices are from Saigon in late December 2026, a ~ marks a guess, and a price you correct on the list is used the next time. It plans by budget and variety, and counts no calories.
+- **Things** asks six questions about something you're thinking of buying, then says what it looks like: a need, a good want to save for, or not yet. "Not yet" waits thirty days and asks once more. You have the last word. It can also start from what bothers you at home, with the answer that costs nothing first.
+- **Out** lists free and cheap things to do in the city, each with its source and closing date. Past ones drop out. The app can't search the web, so it writes the question for your AI, and takes the answer back.
+- **Money** is below.
 
 ## Money
 
@@ -118,7 +127,7 @@ The page syncs while it's open. If both devices change things while offline, bot
 | `page/` | Everything you see: one HTML file, its signature, and a note on the latest version |
 | `index.html`, `sw.js`, `manifest.webmanifest` | The website, made from the page by `sign.sh` |
 | `src/main/` | The Android side: reminders, the gate, widgets, calendar, updates, sync |
-| `tests/` | A simulated day, a morning's questions, a week with its money, visitors and seasons, a growing house, and two devices out of touch, run in Chrome with a stand-in phone |
+| `tests/` | A simulated day, a morning's questions, a week with its money, visitors and seasons, the shopping rooms, a growing house, and two devices out of touch, run in Chrome with a stand-in phone |
 | `build.sh` | Builds the app with plain tools, without Gradle or Android Studio |
 | `sign.sh` | Signs a new page and refreshes the website |
 

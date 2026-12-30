@@ -15,7 +15,7 @@ async def main():
       await g.add_init_script(NAT);await g.goto("file://"+PAGE);await g.clock.run_for(1200);return g
     vis=lambda g,s:g.is_visible(s);titles=lambda g:I(g,"S.ask.s.filter(x=>!x.k).map(x=>x.t)")
     # first day, nothing known
-    g=await dev("2026-12-30T08:50:00");ok("asks on the first opening",await vis(g,"#ask") and not await vis(g,"#now") and not await vis(g,"#cash"));await g.click("#q-0");await g.click("#q-2");await g.click("#q-3");await g.click("#q-3");await g.click("#askNext");await g.click("#q-0")
+    g=await dev("2026-12-30T08:50:00");ok("asks on the first opening",await vis(g,"#ask") and not await vis(g,"#now") and not await vis(g,"#cash"));await g.click("#q-0");await g.click("#q-2");await g.click("#q-3");await g.click("#q-3");ok("Next can be read",await g.evaluate("(()=>{const s=getComputedStyle(document.querySelector('#askNext'));return s.color!=s.backgroundColor})()"));await g.click("#askNext");await g.click("#q-0")
     s=await I(g,"S.ask.s");ok(f"tired, an hour, body: {[(x['t'],x['e']) for x in s]}",len(s)==3 and all(x["a"]==2 and x["e"]<=60 and x["low"] for x in s) and len({x["kd"] for x in s})==3);a=await titles(g)
     await g.click("#askMore");c=await titles(g);ok("others are others",c and not set(a)&set(c))
     await g.locator("#ask .y").first.click();ok("added for today",await I(g,"todays().length")==1);await g.click("#undo");ok("undo",await I(g,"todays().length")==0 and await I(g,"Object.values(S.goals.get(key())).filter(Boolean).length")==0)

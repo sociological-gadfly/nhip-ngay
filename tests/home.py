@@ -18,7 +18,7 @@ async def main():
       for i in range(n): await g.fill("#box",f"Thing {i} 5m today");await g.press("#box","Enter");await g.locator("#today .ck").first.click()
     kept=lambda:I(g,'[...S.home.keys()].sort().join()');ok("house on the first page",await g.is_visible("#house") and await g.is_visible("#now"))
     ok("extras hidden",not any([await g.is_visible(x) for x in ["#strip","#rhy","#dTidy"]]));ok("tells how far: "+await T("#prog"),"3 more things" in await T("#prog"))
-    await finish(3);ok("told on the third: "+await T("#tmsg"),"waiting at home" in await T("#tmsg"));ok("three to choose from",await g.locator("#gift button").count()==3);a=await T("#gift");await asyncio.sleep(1.5);await g.reload();await g.clock.run_for(1200);ok("same three after a reload",a==await T("#gift"))
+    await finish(3);ok("told on the third: "+await T("#tmsg"),"waiting at home" in await T("#tmsg"));ok("three to choose from",await g.locator("#gift button").count()==3);a=await T("#gift");g=await dev(json.loads(json.loads(await g.evaluate("sessionStorage.s"))["store"]),t0+datetime.timedelta(minutes=2));ok("same three after a reload",a==await T("#gift"))
     await g.locator("#gift button").first.click();ok("chosen: "+await T("#tmsg"),await I(g,'S.home.size')==1 and not await g.locator("#gift button").count());one=await kept()
     await g.click("#undo");ok("undo brings the choice back",await g.locator("#gift button").count()==3 and await I(g,'S.home.size')==0);await g.locator("#gift button").nth(1).click();one=await kept()
     await finish(2);ok("not too soon: "+await T("#prog"),await g.locator("#gift button").count()==0 and "1 more thing" in await T("#prog"));await finish(1);ok("then again",await g.locator("#gift button").count()==3)
