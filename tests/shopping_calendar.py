@@ -27,7 +27,7 @@ async def main():
     await g.fill("#box","Dentist tomorrow 3pm 45m");await g.click("#calAdd");await g.clock.run_for(600);print("toast:",await g.inner_text("#tmsg"))
     await g.click("#later .tt:has-text('Lunch')");await g.locator("[data-e=one]").click();await g.click("#undo");await g.clock.run_for(9000);print("undone:",await g.locator("#later .tt:has-text('Lunch')").count())
     await g.click("#later .tt:has-text('Lunch')");await g.locator("[data-e=one]").click();await g.clock.run_for(9000);print("gone:",await g.locator("#later .tt:has-text('Lunch')").count())
-    await g.click("#dTidy summary");await g.click("#tidy");print("tidy:",(await g.inner_text("#tidyL")).replace("\n"," | "));
+    await g.evaluate("document.querySelectorAll('#dX input').forEach(c=>c.checked||c.click())");await g.click("#dTidy summary");await g.click("#tidy");print("tidy:",(await g.inner_text("#tidyL")).replace("\n"," | "));
     await g.locator("[data-t='0a']").click();await g.clock.run_for(200);print("after:",await g.inner_text("#tidyL"));await g.evaluate("__pause()");await g.clock.run_for(2000);print(await g.evaluate("__s.log.slice(-4)"),await g.evaluate("__s.evs.map(x=>x.summary)"))
     # external delete, widget tick, empty
     await g.evaluate("(()=>{const i=JSON.parse(__s.shop).items[0].id;__s.taken=JSON.stringify([{id:i,at:Date.now()}]);__resume()})()");await g.clock.run_for(1500);print("tick:",await g.inner_text("#shopSum"),await g.evaluate("__s.log.slice(-1)"))

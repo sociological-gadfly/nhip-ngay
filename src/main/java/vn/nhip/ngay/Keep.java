@@ -207,6 +207,7 @@ final class Keep {
     }
 
     static void drawPom(Context c) {
+        Gate.sync(c);
         AppWidgetManager wm = AppWidgetManager.getInstance(c);
         ComponentName who = new ComponentName(c, Focus.class);
         int[] ids = wm.getAppWidgetIds(who);

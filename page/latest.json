@@ -1,7 +1,7 @@
 {
-  "build": 6,
-  "note": "A home that grows from your routines, a focus timer and a water counter.",
-  "app": 5,
-  "appNote": "It adds Home screen widgets for the focus timer and water.",
+  "build": 7,
+  "note": "You choose what comes into the house, the app is smaller, and there are prompts for your AI.",
+  "app": 6,
+  "appNote": "It adds the gate, which covers distracting apps while you focus.",
   "needs": 4
 }

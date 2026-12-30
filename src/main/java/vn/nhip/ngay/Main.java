@@ -132,7 +132,39 @@ public class Main extends Activity {
         }
 
         @JavascriptInterface public String state() {
-            try { return new JSONObject().put("bell", bellOn()).put("cal", calendarOn()).put("calw", calendarOn() && writeOn()).toString(); } catch (JSONException e) { return "{}"; }
+            try { return new JSONObject().put("bell", bellOn()).put("cal", calendarOn()).put("calw", calendarOn() && writeOn()).put("use", Gate.canSee(c)).put("over", Gate.canCover(c)).put("gate", Gate.wanted(c)).toString(); } catch (JSONException e) { return "{}"; }
+        }
+
+        @JavascriptInterface public String apps() { return Gate.apps(c).toString(); }
+
+        @JavascriptInterface public void block(String pkg, boolean on) { Gate.block(c, pkg, on); Gate.sync(c); }
+
+        @JavascriptInterface public void gate(boolean on) { Keep.box(c).edit().putBoolean("gate", on).commit(); Gate.sync(c); }
+
+        @JavascriptInterface public void askUse() { page(Settings.ACTION_USAGE_ACCESS_SETTINGS); }
+
+        @JavascriptInterface public void askOver() { page(Settings.ACTION_MANAGE_OVERLAY_PERMISSION); }
+
+        @JavascriptInterface public void info() {
+            runOnUiThread(new Runnable() { @Override public void run() { settings(); } });
+        }
+
+        /** The phone's own page for a switch: this app's line in it where the phone allows, else the list. */
+        private void page(final String action) {
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    try { startActivity(new Intent(action, Uri.fromParts("package", getPackageName(), null))); } catch (RuntimeException e) {
+                        try { startActivity(new Intent(action)); } catch (RuntimeException e2) { settings(); }
+                    }
+                }
+            });
+        }
+
+        /** Hands a prompt to whichever app she picks. */
+        @JavascriptInterface public void share(final String text) {
+            runOnUiThread(new Runnable() {
+                @Override public void run() { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "Send to")); }
+            });
         }
 
         @JavascriptInterface public void askBell() {

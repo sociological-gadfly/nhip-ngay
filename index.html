@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Nhịp ngày</title>
-<meta name="nhip" content="6" data-needs="4">
+<meta name="nhip" content="7" data-needs="4">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -47,11 +47,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #gecko{position:absolute;top:-39px;width:78px;margin-left:-60px;z-index:2;transition:left 1s;fill:var(--ink);stroke:var(--ink)}
 #gecko .eye{fill:var(--bg);stroke:none}
 </style>
-<header id="sky" class="day">
+<div id="house" class="day"><p id="date2"></p><svg id="scene" viewBox="0 40 420 350" role="img" aria-label="Your home"></svg></div>
+<header id="sky" class="focus">
   <svg id="town" viewBox="0 0 1200 290" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
   <div class="wrap t" id="skyText"><h1 id="clock">Nhịp ngày</h1><p id="date">Your day, at its own pace</p></div>
 </header>
-<section id="strip" class="day" aria-label="Today as a timeline"><div id="bar"></div></section>
+<div id="ledge" class="focus" aria-hidden="true"><div id="walk"></div></div>
+<section id="strip" class="day" hidden aria-label="Today as a timeline"><div id="bar"></div></section>
 
 <style>
 #now{background:var(--card);color:var(--oncard);padding:22px;border-radius:6px;margin-top:20px}
@@ -63,13 +65,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #add button{background:var(--ink);color:var(--bg);font-weight:700;height:54px}#read{min-height:24px;margin:6px 0 0;font-size:14px;color:var(--soft)}
 #note{margin-top:4px;font-size:15px;font-weight:500;color:var(--hot)}
 </style>
-<div id="house" class="home"><svg id="scene" viewBox="0 0 420 390" role="img" aria-label="Your home"></svg></div>
 <main class="wrap">
-<section class="home" style="margin-top:22px"><h2 id="homeT">Your home</h2><p id="homeS" style="margin:6px 0 10px;max-width:60ch"></p><ul id="grow"></ul>
-<div class="two"><div><div class="hd"><h2>Focus</h2><span class="sm" id="pomN"></span></div><p class="big" id="pomT">25:00</p><p class="sm" id="pomS" style="margin:2px 0 14px"></p><button class="go1" id="pomGo">Start</button>
+<section id="gift" class="day"></section><p id="prog" class="day"></p>
+<section class="focus"><div class="two"><div><div class="hd"><h2>Focus</h2><span class="sm" id="pomN"></span></div><p class="big" id="pomT">25:00</p><p class="sm" id="pomS" style="margin:2px 0 14px"></p><button class="go1" id="pomGo">Start</button>
 <div class="len"><label for="pomF">Focus</label><input id="pomF" type="number" inputmode="numeric" min="1" max="180"><label for="pomB">break</label><input id="pomB" type="number" inputmode="numeric" min="1" max="60"><span>minutes</span></div></div>
 <div><div class="hd"><h2>Water</h2><span class="sm" id="waN"></span></div><div id="cups" role="img"></div><button class="go1" id="waGo">Add a glass</button>
-<div class="len"><label for="waG">Aim for</label><input id="waG" type="number" inputmode="numeric" min="1" max="20"><span>glasses.</span><label for="waI">Remind me</label><select id="waI"><option value="0">never</option><option value="60">every hour</option><option value="90">every 1½ hours</option><option value="120">every 2 hours</option><option value="180">every 3 hours</option></select></div></div></div></section>
+<div class="len"><label for="waG">Aim for</label><input id="waG" type="number" inputmode="numeric" min="1" max="20"><span>glasses.</span><label for="waI">Remind me</label><select id="waI"><option value="0">never</option><option value="60">every hour</option><option value="90">every 1½ hours</option><option value="120">every 2 hours</option><option value="180">every 3 hours</option></select></div></div></div>
+<div id="gate" hidden><div class="hd" style="margin-top:22px"><h2>The gate</h2></div><p id="gateS" style="max-width:62ch"></p><div class="acts2" id="gateP"></div><label class="chk"><input type="checkbox" id="gateOn">Cover distracting apps while I focus</label><details id="dApps"><summary>Which apps are distracting</summary><div id="appL"></div></details></div></section>
+<section class="ai"><h2 style="margin-top:22px">Robo friends</h2><p style="margin:6px 0 0;max-width:62ch">Ready-written prompts for whichever AI you use. Pick a goal, send one, then bring the answer back as tasks.</p><div id="goals"></div><ul id="prs"></ul>
+<div class="hd" style="margin-top:26px"><h2>Bring it back</h2></div><label for="ans" class="sm" style="display:block;margin:10px 0 6px">Paste the answer. Only lines that look like tasks are taken.</label><textarea id="ans"></textarea><p><button class="btn" id="ansGo">Add as tasks</button></p></section>
 <section id="now" class="day" aria-live="polite"><p class="k" id="nk">Opening your day</p><h2 id="nt">One moment</h2><p id="ny"></p><div class="acts" id="na"></div></section>
 <ul id="facts" class="day"></ul>
 <div id="upd" hidden><p id="updT"></p><div><button class="btn" id="updGo"></button><button class="txt" id="updNo">Later</button></div></div>
@@ -110,10 +114,15 @@ textarea{width:100%;min-height:120px;border:2px solid var(--ink);border-radius:4
 #said{white-space:pre-wrap;max-width:65ch}
 footer{height:96px}
 #nav{position:fixed;inset:auto 0 0;z-index:8;background:var(--card);color:var(--oncard);display:flex;justify-content:center;gap:4px;padding:4px 8px max(4px,env(safe-area-inset-bottom))}#nav button{flex:1;max-width:170px;min-height:52px;font-weight:500;padding:0 6px}#nav button[aria-current=page]{background:var(--oncard);color:var(--card);font-weight:700}
-body:not([data-tab=day]) .day,body:not([data-tab=home]) .home,body:not([data-tab=shop]) .shop,body:not([data-tab=more]) .more{display:none!important}body:not([data-tab=day]) main>.sect:not([hidden]){margin-top:26px}
-#house{overflow:hidden;background:#7cc4dd;border-bottom:5px solid var(--card)}#house svg{display:block;width:100%;max-width:640px;height:auto;margin:auto;overflow:visible}
-#grow{margin:0;padding:0;list-style:none}#grow li{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}#grow b{display:block;font-weight:500}#grow i{flex:none;width:64px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}#grow i::before{content:"";display:block;height:100%;width:var(--w);background:var(--card);border-radius:4px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px;margin-top:26px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+body:not([data-tab=day]) .day,body:not([data-tab=focus]) .focus,body:not([data-tab=ai]) .ai,body:not([data-tab=shop]) .shop,body:not([data-tab=more]) .more{display:none!important}body:not([data-tab=day]) main>.sect:not([hidden]){margin-top:26px}
+#house{overflow:hidden;background:#7cc4dd;border-bottom:5px solid var(--card)}#house{position:relative}#house p{position:absolute;z-index:1;margin:0;top:5px;left:max(16px,4vw);font-weight:500;font-size:14px}#house svg{display:block;width:100%;max-width:min(640px,62vh);height:auto;margin:auto;overflow:visible}
+#prog{display:flex;align-items:center;gap:12px;margin:14px 0 0;font-size:15px}#prog i{flex:0 0 72px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}#prog i::before{content:"";display:block;height:100%;width:var(--w);background:var(--card)}
+#gift h2{margin-top:18px}#gift div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px;max-width:640px}#gift button{padding:0 0 8px;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--paper);font-weight:500;font-size:14px;line-height:1.25;display:flex;flex-direction:column;gap:7px}#gift svg{display:block;width:100%;pointer-events:none}#gift span{padding:0 6px;margin:auto;pointer-events:none}
+@media(min-width:761px){#house svg{max-width:46vh}}
+#ledge{position:relative;height:16px;border-top:5px solid var(--card)}#ledge div{position:absolute;inset:0 max(16px,4vw)}
+#goals{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}#prs{margin:0;padding:0;list-style:none}#prs li>button{width:100%;text-align:left;border-bottom:1px solid var(--line);border-radius:0;padding:11px 4px;font-weight:500}#prs small{display:block;font-weight:400}#prs li>button[aria-expanded=true]{border:0}#prBox{padding:4px 0 18px;border-bottom:1px solid var(--line)}#pr{min-height:230px;font-size:15px;line-height:1.45}
+#appL{max-height:340px;overflow:auto;margin:0 0 12px}#appL .chk{border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px;margin-top:14px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 .big{font:700 clamp(46px,13vw,64px)/1.05 Phudu,"Be Vietnam Pro",sans-serif;font-variant-numeric:tabular-nums;margin:10px 0 0}.len{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}.len input,.len select{height:44px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);padding:0 8px}.len input{width:76px}
 .go1{background:var(--card);color:var(--oncard);font-weight:700;padding:0 24px;min-height:50px}#cups{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}#cups i{width:24px;height:32px;border:2px solid var(--ink);border-top:0;border-radius:2px 2px 7px 7px}#cups i.on{background:#4e97a3;box-shadow:inset 0 5px 0 var(--bg)}
 #toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:4px;padding:2px 6px 2px 16px;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 24px);z-index:9}#toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#toast button{font-weight:700;text-decoration:underline}
@@ -128,7 +137,7 @@ body.mini #now{margin:0;border-radius:0;height:100vh;padding:14px 16px;app-regio
 <p id="paySay" style="margin:0 0 10px"></p><div class="acts2" id="payA"></div></section>
 <section id="idea" class="day" hidden><div class="hd"><h2>A routine to try</h2></div><div id="ideaBox"></div></section>
 
-<section class="sect more"><div class="hd"><h2>Your rhythm</h2></div>
+<section class="sect more" id="rhy" hidden><div class="hd"><h2>Your rhythm</h2></div>
 <div id="pat"><div><p class="sm" style="margin:0 0 8px" id="hcap">When you finish things, by hour</p><div id="hrs" role="img" aria-label="Finished tasks by hour of day"></div><div id="hl"><span>5:00</span><span>11:00</span><span>17:00</span><span>23:00</span></div></div><ul id="learn"></ul></div></section>
 
 <section class="sect more"><div class="hd"><h2>More</h2></div>
@@ -140,7 +149,8 @@ body.mini #now{margin:0;border-radius:0;height:100vh;padding:14px 16px;app-regio
 <label class="chk" id="calWL" hidden>New entries go to <select id="calW" style="flex:1;height:44px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);padding:0 8px"></select></label><label class="chk"><input type="checkbox" id="cal">Plan around my phone's calendar</label><p class="sm" id="calSay" style="margin:0 0 14px"></p>
 <p style="margin:0"><b>What you'd like room for</b></p><div id="chips2"></div>
 </details>
-<details id="dTidy"><summary>Tidy my calendar</summary><p>Looks through the next 60 days for entries that seem to be doubled, or that clash. Nothing is deleted unless you tap it.</p><p><button class="btn" id="tidy">Look now</button></p><ul class="l" id="tidyL"></ul></details>
+<details id="dX"><summary>Hidden extras</summary><p>Switched off to keep the app small. Nothing in them is lost.</p><label class="chk"><input type="checkbox" data-x="time">Timeline and suggested times</label><label class="chk"><input type="checkbox" data-x="charts">Charts of when you finish things</label><label class="chk"><input type="checkbox" data-x="shop">Shopping and payday</label><label class="chk"><input type="checkbox" data-x="tidy">Calendar tidy-up</label></details>
+<details id="dTidy" hidden><summary>Tidy my calendar</summary><p>Looks through the next 60 days for entries that seem to be doubled, or that clash. Nothing is deleted unless you tap it.</p><p><button class="btn" id="tidy">Look now</button></p><ul class="l" id="tidyL"></ul></details>
 <details id="dPhone"><summary>Widgets and battery</summary><p>One widget is the focus timer, the other counts your glasses of water. Both work without opening the app. Samsung phones put quiet apps to sleep, which can delay reminders. In Settings, under Battery, add Nhịp ngày to the apps that never sleep.</p><p><button class="btn" id="addW">Add the focus timer</button> <button class="btn" id="addS">Add the water counter</button></p></details>
 <details id="dSync"><summary>Sync between phone and PC</summary><p id="syncSay">Off. Your lists stay on this device.</p>
 <div id="syncSet"><p class="sm">Uses a private GitHub repository of yours. You need its name and an access key that can read and write only that repository. The key stays on this device, so enter it once on each one.</p>
@@ -151,7 +161,7 @@ body.mini #now{margin:0;border-radius:0;height:100vh;padding:14px 16px;app-regio
 <details id="dUp"><summary>Updates</summary><p id="upSay"></p><p><button class="btn" id="upLook">Look for an update</button></p></details>
 </section><footer></footer>
 </main>
-<nav id="nav" aria-label="Pages"><button data-t="day" id="n-day">Today</button><button data-t="home" id="n-home">Home</button><button data-t="shop" id="n-shop">Shopping</button><button data-t="more" id="n-more">More</button></nav>
+<nav id="nav" aria-label="Pages"><button data-t="day" id="n-day">Home</button><button data-t="focus" id="n-focus">Focus</button><button data-t="ai" id="n-ai">Friends</button><button data-t="shop" id="n-shop" hidden>Shopping</button><button data-t="more" id="n-more">More</button></nav>
 <div id="toast" role="status" hidden><span id="tmsg"></span><button id="undo">Undo</button></div>
 
 <script>
@@ -208,7 +218,7 @@ const store=(()=>{let d={};try{d=JSON.parse((N?N.load():ls("nhip"))||"{}")}catch
 const phone=()=>{try{return N?JSON.parse(N.state()):{bell:false,cal:false}}catch{return{bell:false,cal:false}}};
 
 /* state and saving */
-const S={water:new Map,pom:{at:0,f:25,b:5},shop:new Map,tasks:new Map,days:new Map,now:{},set:{wake:"06:00",wind:"22:00",brk:50,cal:true,rTask:true,rRest:true,rWind:true,care:null,no:[],hush:"",pay:0,payT:"18:00",pomF:25,pomB:5,glasses:8,wInt:120,shop:null,calW:""}};let E=[],rawE=[],hid=[],openEv="";const skip=new Map,pend={},chain={};let db=null,base="",ready=false,editing=null,undoFn=null;
+const S={home:new Map,h2:{g:0,b:0},water:new Map,pom:{at:0,f:25,b:5},shop:new Map,tasks:new Map,days:new Map,now:{},set:{wake:"06:00",wind:"22:00",brk:50,cal:true,rTask:true,rRest:true,rWind:true,care:null,no:[],hush:"",pay:0,payT:"18:00",pomF:25,pomB:5,glasses:8,wInt:120,shop:null,calW:""}};let E=[],rawE=[],hid=[],openEv="";const skip=new Map,pend={},chain={};let db=null,base="",ready=false,editing=null,undoFn=null;
 const say=m=>{$("note").hidden=!m;$("note").textContent=m||""};
 function write(k,f){if(!db)return;pend[k]=(pend[k]||0)+1;chain[k]=(chain[k]||Promise.resolve()).then(f).catch(e=>say(e?.code=="quota_exceeded"?"Storage is full, so the last change wasn't saved.":"The last change wasn't saved. Check your connection, then try again.")).then(()=>{pend[k]--})}
 const col=n=>db.collection(base+n),putT=t=>{S.tasks.set(t.id,t);const c=JSON.parse(JSON.stringify(t));write("t"+t.id,()=>col("tasks").doc(t.id).set(c))},delT=id=>{S.tasks.delete(id);write("t"+id,()=>col("tasks").doc(id).delete())};
@@ -249,8 +259,8 @@ function rest(){const b=S.now.task||S.now.back||null;bank();putM("now",{task:nul
 function done(id){const t=S.tasks.get(id);if(!t)return;const was=S.now,d=key(),lid=uid(),ms=spent(t),a=ms>144e5?0:Math.round(ms/6e4);
   if(S.now.task==id)putM("now",{task:null,since:S.now.since,last:nw(),rest:0});
   if(t.rep)putT({...t,last:d,spent:0});else delT(id);
-  const had=homeNow().have;log(lid,{t:t.title,g:t.tag||"",e:t.mins||0,a,at:nw(),...(t.rep?{r:1}:{})},d);if(editing==id)editing=null;render();
-  toast("Done: "+t.title+arrived(had),()=>{putT(t);log(lid,null,d);if(was.task==id)putM("now",was);render()})}
+  const had=gifts().ready;log(lid,{t:t.title,g:t.tag||"",e:t.mins||0,a,at:nw(),...(t.rep?{r:1}:{})},d);if(editing==id)editing=null;render();
+  toast("Done: "+t.title+news(had),()=>{putT(t);log(lid,null,d);if(was.task==id)putM("now",was);render()})}
 function move(ids,m){const old=ids.map(i=>S.tasks.get(i)).filter(Boolean);for(const t of old)putT(t.rep?{...t,last:key()}:{...t,due:plus(1)});editing=null;render();toast(m,()=>{old.forEach(putT);render()})}
 
 /* what, when, rest */
@@ -370,30 +380,69 @@ function scene({have,grow,night,lvl,top,low}){const on=k=>have.has(k),at=(k,x,y,
   if(on("bloom"))o+=[[242,350],[316,353]].map(([x,y])=>[-150,-120,-90,-60,-30].map((a,i)=>lf(x,y,14,3.800,a,i%2?"#f3a6bd":"#e77f9f")).join("")+`<circle cx="${x}" cy="${y-2}" r="2.400" fill="#f2c14e"/>`).join("");
   o+=at("bird",114,374,.8)+at("monstera",386,378,.85);
   if(on("jar"))o+=`<g transform="translate(62 372)"><path d="M-16 -36H16C28 -26 26 -6 14 0H-14C-26 -6 -28 -26 -16 -36Z" fill="#9c5a34"/><path d="M4 -36H16C28 -26 26 -6 14 0H4C14 -10 14 -26 4 -36Z" fill="#6f3d22"/><ellipse cy="-37" rx="17" ry="4.500" fill="#5b3019"/>${lvl>0?`<ellipse cy="${(-37+(1-lvl)*2).toFixed(1)}" rx="${(7+8*lvl).toFixed(1)}" ry="${(1.5+2*lvl).toFixed(1)}" fill="#6db7c4"/>`:""}<path d="M-19 -20h30" stroke="#d09a63" stroke-width="2" opacity=".7"/></g>`;
+  o+=`<g transform="translate(96 214) rotate(-68) scale(.3)" fill="none" stroke="#4a3524" stroke-linecap="round"><path stroke-width="6" d="M72 24 78 13 87 9M72 38 66 49 73 55M42 23 33 13 24 12M42 39 48 50 40 56"/><path fill="#4a3524" stroke="none" d="M30 26C18 24 14 36 1 25 8 46 22 42 34 38 48 43 60 41 70 38 78 38 80 42 90 42 104 42 114 36 116 31 114 26 104 20 90 20 80 20 78 24 70 24 58 20 44 20 30 26Z"/></g>`;
   if(night>0)o+=rc(-900,0,2220,390,"#0c2030",`opacity="${(night*.52).toFixed(2)}"`)+(on("lamp")?`<circle cx="126" cy="164" r="112" fill="url(#gl)" opacity="${night}"/><ellipse cx="126" cy="162" rx="17" ry="16" fill="#fff0bd" opacity="${night}"/>`:"")+(night>.5?`<circle cx="372" cy="42" r="15" fill="#f6efd2"/>`:"");
   return o}
 
-const homeNow=()=>{const reps=new Set([...S.tasks.values()].filter(t=>t.rep).map(t=>norm(t.title))),n={r:0,f:0,w:0};for(const o of S.days.values())for(const x of Object.values(o||{}))if(x?.at){if(x.p)n.f++;else if(x.r||reps.has(norm(x.t||"")))n.r++}
-  for(const o of S.water.values())n.w+=Math.min(12,Object.values(o||{}).filter(Boolean).length);const have=new Set,grow={},next={};
-  for(const k of["r","f","w"])HOME[k].forEach((x,i)=>{const y=HOME[k][i+1];if(n[k]>=x[0]){have.add(x[1]);grow[x[1]]=k=="f"?Math.min(1,(n.f-x[0]+1)/((y?y[0]:x[0]+12)-x[0])):1}else next[k]??={x,left:x[0]-n[k],from:i?HOME[k][i-1][0]:0}});return{n,have,grow,next}};
-const thing=k=>[...HOME.r,...HOME.f,...HOME.w].find(x=>x[1]==k)[2],arrived=had=>{const l=[...homeNow().have].filter(k=>!had.has(k)).map(thing);return l.length?`. New at home: ${l.join(" and ")}`:""};
+const ITEMS=[...HOME.r.map(x=>[x[1],x[2],"r"]),...HOME.f.map(x=>[x[1],x[2],"f"]),...HOME.w.map(x=>[x[1],x[2],"w"])],NEEDS={radio:"shelf",lotus:"pond",bloom:"lotus",fish:"pond"},thing=k=>ITEMS.find(x=>x[0]==k)?.[1]||k;
+const VIEW={mat:[50,266,170,50],chair:[54,228,76,84],lamp:[88,108,76,80],table:[112,262,66,52],shelf:[244,228,62,84],hammock:[296,220,104,86],radio:[248,206,56,42],tiles:[36,284,150,44],bed:[170,256,90,58],fan:[190,108,92,40],curtain:[194,134,114,108],art:[160,136,56,60],pothos:[30,268,58,46],bird:[66,282,96,100],monstera:[340,296,94,90],banana:[316,150,130,190],frangi:[-20,230,100,112],areca:[276,206,130,132],bougain:[226,62,116,92],bamboo:[-16,136,92,196],mango:[276,140,170,192],jar:[30,318,66,64],pond:[200,332,152,52],lotus:[200,332,152,52],bloom:[200,326,152,56],fish:[200,332,152,52]};
+const putH=(k,v)=>{v?S.home.set(k,v):S.home.delete(k);write("h"+k,()=>v?col("home").doc(k).set(v):col("home").doc(k).delete())};
+/* a step is a finished task, a finished focus session, or a day on which the water aim was met */
+function steps(){let n=0;for(const o of S.days.values())for(const x of Object.values(o||{}))if(x?.at)n++;const aim=Math.max(1,+S.set.glasses||8);for(const o of S.water.values())if(Object.values(o||{}).filter(Boolean).length>=aim)n++;return n}
+const cost=n=>n<5?3:n<12?4:5;
+function gifts(){const picked=Math.max(0,S.home.size-S.h2.g);let left=Math.max(0,steps()-S.h2.b),n=0;while(n<60&&left>=cost(n)){left-=cost(n);n++}return{picked,ready:S.home.size>=ITEMS.length?0:Math.max(0,n-picked),left:n<picked?0:left,cost:cost(Math.max(n,picked))}}
+const roll=(k,n)=>{let h=2166136261;for(const c of k+"/"+n)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+function offers(){const n=gifts().picked,l=ITEMS.filter(x=>!S.home.has(x[0])&&(!NEEDS[x[0]]||S.home.has(NEEDS[x[0]]))).sort((a,b)=>roll(a[0],n)-roll(b[0],n)),o=[];for(const g of["r","f","w"]){const x=l.find(y=>y[2]==g);if(x)o.push(x)}for(const x of l)if(o.length<3&&!o.includes(x))o.push(x);return o.slice(0,3)}
+const homeNow=()=>{const have=new Set(S.home.keys()),grow={},pm=[];for(const o of S.days.values())for(const x of Object.values(o||{}))if(x?.p)pm.push(x.at);for(const[k,v]of S.home)grow[k]=Math.min(1,.35+pm.filter(t=>t>(v.at||0)).length*.13);return{have,grow}};
+const news=was=>gifts().ready>was?". A new piece is waiting at home":"";
+/* what the house held before you could choose stays */
+function moveIn(){if(S.h2.b||S.h2.g||S.home.size||!steps())return;const reps=new Set([...S.tasks.values()].filter(t=>t.rep).map(t=>norm(t.title))),n={r:0,f:0,w:0};for(const o of S.days.values())for(const x of Object.values(o||{}))if(x?.at){if(x.p)n.f++;else if(x.r||reps.has(norm(x.t||"")))n.r++}for(const o of S.water.values())n.w+=Math.min(12,Object.values(o||{}).filter(Boolean).length);
+  const l=["r","f","w"].flatMap(k=>HOME[k].filter(x=>n[k]>=x[0]).map(x=>x[1]));if(!l.length)return;l.forEach(k=>putH(k,{at:nw()}));putM("h2",{g:l.length,b:steps()})}
 /* focus: the phase follows from the start and the clock, so it needs no one watching */
 const pomNow=(p=S.pom,t=Date.now())=>{const a=p.at||0,e=a+p.f*6e4,z=e+p.b*6e4;return a&&t>=a&&t<e?{on:1,end:e}:a&&t>=e&&t<z?{rest:1,end:z}:{end:0}};
-function credit(p,until){if(!p.at||until<p.at+p.f*6e4)return"";const e=p.at+p.f*6e4,d=key(new Date(e)),id="pom"+p.at;if(S.days.get(d)?.[id]!==undefined)return"";const had=homeNow().have;log(id,{t:"Focus",p:1,g:"",e:p.f,a:p.f,at:e},d);return arrived(had)||". Your garden grew"}
+function credit(p,until){if(!p.at||until<p.at+p.f*6e4)return"";const e=p.at+p.f*6e4,d=key(new Date(e)),id="pom"+p.at;if(S.days.get(d)?.[id]!==undefined)return"";const had=gifts().ready;log(id,{t:"Focus",p:1,g:"",e:p.f,a:p.f,at:e},d);return news(had)||". Your garden grew"}
 const setPom=p=>{putM("pom",p);N?.pom?.(JSON.stringify(p))},lens=()=>({f:Math.max(1,Math.min(180,+S.set.pomF||25)),b:Math.max(1,Math.min(60,+S.set.pomB||5))});
 function pomTap(){credit(S.pom,Date.now());const p=pomNow();setPom(p.end?{...lens(),at:0}:{...lens(),at:Date.now()});render()}
 const glasses=(d=key())=>Object.values(S.water.get(d)||{}).filter(Boolean).length;
-function glass(at){const id=uid(),d=key(new Date(at||nw())),had=homeNow().have;log(id,at||nw(),d,"water");return[()=>log(id,null,d,"water"),arrived(had)]}
+function glass(at){const id=uid(),d=key(new Date(at||nw())),had=gifts().ready;log(id,at||nw(),d,"water");return[()=>log(id,null,d,"water"),news(had)]}
 function pomTick(){if(!ready)return;const g=credit(S.pom,Date.now());if(g){toast("Focus finished"+g);if(!N&&window.Notification?.permission=="granted")new Notification("Focus finished",{body:"Take a short break.",icon:"icon-192.png"});render()}const p=pomNow(),s=p.end?Math.max(0,Math.ceil((p.end-Date.now())/1e3)):lens().f*60;$("pomT").textContent=(s>=3600?Math.floor(s/3600)+":":"")+pad(Math.floor(s/60)%60)+":"+pad(s%60);
-  const e=new Date(p.end);$("pomS").textContent=p.on?`Until ${pad(e.getHours())}:${pad(e.getMinutes())}. Finish it, and the garden grows.`:p.rest?"Break. Stand up and look outside.":"Each finished session grows the garden.";const b=p.on?"Stop":p.rest?"Skip the break":"Start";if($("pomGo").textContent!=b)$("pomGo").textContent=b}
+  const e=new Date(p.end);$("pomS").textContent=p.on?`Until ${pad(e.getHours())}:${pad(e.getMinutes())}. Finish it, and the garden grows.`:p.rest?"Break. Stand up and look outside.":"Each finished session grows the garden.";const b=p.on?"Stop":p.rest?"Skip the break":"Start";if($("pomGo").textContent!=b)$("pomGo").textContent=b;const L=lens().f*6e4,at=p.on?1-(p.end-Date.now())/(S.pom.f*6e4):p.rest?1:0;if($("gecko"))$("gecko").style.left=`calc(62px + (100% - 62px)*${at.toFixed(4)})`}
 let tab="day";const go=t=>{tab=t;document.body.dataset.tab=t;for(const b of $("nav").children)b.dataset.t==t?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current");scrollTo(0,0)};
 function drawHome(){const h=homeNow(),d=nd(),hr=d.getHours()+d.getMinutes()/60,i=SK.findIndex((s,i)=>hr>=s[0]&&hr<SK[i+1][0]),p=SK[i],q=SK[i+1],k=(hr-p[0])/(q[0]-p[0]),top=mix(p[1],q[1],k),night=hr<5?1:hr<6.3?(6.3-hr)/1.3:hr<17?0:hr<19?(hr-17)/2:1,g=glasses(),aim=Math.max(1,Math.min(20,+S.set.glasses||8));
-  put("scene",scene({...h,night,lvl:Math.min(1,g/aim),top,low:mix(p[2],q[2],k)}));$("house").style.background=top;$("scene").setAttribute("aria-label","Your home, with "+([...h.have].map(thing).join(", ")||"empty rooms and a bare garden"));
-  $("homeS").textContent=h.have.size?"Whatever arrives stays. A missed day changes nothing.":"The house is ready and the garden is bare. Your first routine, focus session or glass of water brings the first thing in.";
-  const row=(k,one,many)=>{const x=h.next[k];return`<li><i style="--w:${x?Math.round((h.n[k]-x.from)/(x.x[0]-x.from)*100):100}%"></i><span><b>${x?x.x[2][0].toUpperCase()+x.x[2].slice(1):"Complete"}</b><small>${x?`after ${x.left} more ${x.left==1?one:many}`:`thanks to ${h.n[k]} ${many}`}</small></span></li>`};
-  put("grow",row("r","finished routine","finished routines")+row("f","focus session","focus sessions")+row("w","glass of water","glasses of water"));
+  put("scene",scene({...h,night,lvl:Math.min(1,g/aim),top,low:mix(p[2],q[2],k)}));$("house").style.background=top;$("date2").textContent=`${DL[d.getDay()]} ${d.getDate()} ${d.toLocaleString("en",{month:"long"})}`;$("date2").style.color=hr<5.4||hr>17.6?"#fdf3d3":"#1f251e";$("scene").setAttribute("aria-label","Your home, with "+([...h.have].map(thing).join(", ")||"empty rooms and a bare garden"));
+  const G=gifts(),of=G.ready?offers():[];
+  put("gift",of.length?`<h2>Choose a new piece</h2><div>${of.map(([k,n])=>{let[a,b,w,z]=VIEW[k];if(w/z<4/3){const v=z*4/3;a-=(v-w)/2;w=v}else{const v=w*3/4;b-=(v-z)/2;z=v}b=Math.min(b,390-z);return`<button id="g-${k}" data-g="${k}"><svg viewBox="${a} ${b} ${w} ${z}" aria-hidden="true">${scene({have:new Set([...h.have,k]),grow:{...h.grow,[k]:1},night:0,lvl:.6,top:"#7cc4dd",low:"#e4f1ea"})}</svg><span>${n[0].toUpperCase()+n.slice(1)}</span></button>`}).join("")}</div>`:"");
+  const need=G.cost-G.left;put("prog",G.ready?"":S.home.size>=ITEMS.length?"The house is complete.":`<i style="--w:${Math.round(G.left/G.cost*100)}%"></i><span>${need} more ${need==1?"thing":"things"} finished, and you choose ${S.home.size?"a new piece":"your first piece"}.</span>`);
   const t=Object.values(S.days.get(key())||{}).filter(x=>x?.p).length;$("pomN").textContent=t?`${t} today`:"";$("waN").textContent=`${g} of ${aim} today`;$("cups").setAttribute("aria-label",`${g} of ${aim} glasses`);put("cups",Array.from({length:Math.max(aim,Math.min(g,20))},(_,i)=>`<i${i<g?' class="on"':""}></i>`).join(""));
   for(const[i,v]of[["pomF",lens().f],["pomB",lens().b],["waG",aim],["waI",S.set.wInt??120]])if(document.activeElement!=$(i))$(i).value=v;N?.water?.(JSON.stringify({day:key(),n:g,goal:aim,f:lens().f,b:lens().b,done:t}));pomTick()}
+
+/* prompts to send to any AI. {tasks}, {wind} and [brackets] are filled in: the first two by the app, the last by you */
+const BACK="\n\nEnd with at most five tasks for my planner, one per line, written exactly like this:\nRead one paper 30m today #research",FAIR=" Be honest rather than encouraging, and ask me one question first if something important is missing.";
+const GOALS=[["Research and writing",[
+  ["Find my next small step","When a project feels too big to start","I'm working on [topic or project]. So far I have [what exists]. I'm stuck because [reason].\n\nSuggest the smallest next step I could finish today, and the two after it."+FAIR+BACK],
+  ["Read with a question in mind","Before opening a paper or chapter","I'm about to read [title and author] for [purpose].\n\nDon't summarise it. Give me three questions to hold in mind while I read, and one thing a sceptical reader would look for. When I come back with notes, help me test them against those questions."],
+  ["Test my argument","Before someone else does","Here is my argument:\n[a few lines]\n\nGive the two strongest objections a careful reviewer would raise. For each, say what evidence would answer it, and where I claim more than I show."+FAIR],
+  ["Unstick a paragraph","When a sentence won't move","This paragraph isn't working:\n[paragraph]\n\nTell me in one line what it seems to be saying, then what gets in the way. Suggest a new order for its sentences, but leave the wording to me."]]],
+ ["Teaching and work",[
+  ["Sketch a lesson","From an aim to stages","I'm teaching [level and number of learners] for [minutes] minutes. By the end they should be able to [aim].\n\nSketch the stages with timings, who talks to whom, and how I'd notice that it's working. Point out the stage most likely to run over."+BACK],
+  ["Check my instructions","Before a class or a team gets them","Here are my instructions:\n[text]\n\nRead them as someone who wasn't in the room. Say what could be misunderstood, then give a version in short steps with one question I can ask to check they're clear."],
+  ["Write a hard message","A no, a delay or a disagreement","I need to tell [person and role] that [news]. We get on [how]. I want to stay [tone], and I can't promise [limit].\n\nWrite a short message that says the hard part early and leaves the door open."+FAIR],
+  ["Prepare for a meeting","Ten minutes beforehand","I have a meeting with [who] about [topic]. I'd like to leave with [result].\n\nGive me the three points to make, the question they'll most likely ask, and what I should find out before I agree to anything."+BACK]]],
+ ["Body",[
+  ["Plan a gentle day","When energy is low","My energy is low today. This is on my list:\n{tasks}\n\nPick the two or three things that matter most today and tell me what can wait without harm. Leave room for rest and food."+BACK],
+  ["Fit in some movement","Around a desk day","I sit most of the day and stop work around {wind}. I have [time and space], and I like [kinds of movement].\n\nSuggest two easy ways to move that fit into such a day. No calorie counts, no targets for weight."+BACK],
+  ["Wind down better","For the last hour of the day","I want to stop working by {wind}. What usually keeps me up is [reason].\n\nSuggest a simple last hour with no more than three steps, and what to do on a night when I miss it."+BACK],
+  ["Make a habit smaller","When it keeps slipping","I keep missing this habit: [habit]. It usually fails when [moment].\n\nHelp me find a version so small that I'd do it on a bad day, and something I already do that it could follow."+BACK]]],
+ ["Home, errands and money",[
+  ["One trip for all errands","Before going out","I need to do these errands: [errands and places]. I start from [area] and have [time].\n\nPut them in a sensible order, say what to bring, and what could be done online or left out."+BACK],
+  ["Twenty-minute tidy","When the room is too much","This room needs work: [what it looks like]. I have twenty minutes.\n\nGive me an order that makes the biggest visible difference first, and say when to stop."+BACK],
+  ["Now or after payday","For a long shopping list","I'm paid on [day]. Until then I can spend about [amount]. This is what I'd like to buy:\n[list with prices]\n\nSort it into now, after payday, and maybe never, with a short reason for each. Don't recommend loans or financial products."+BACK],
+  ["Cook from what's here","Before shopping again","At home I have [ingredients]. I have [time] and [equipment].\n\nSuggest two simple meals that use up what spoils first, and the one ingredient that would help most."]]]];
+const listed=()=>{const l=todays().slice(0,12).map(t=>"- "+toLine(t));return l.length?l.join("\n"):"[my list]"};
+let goal=0,prN=-1;function drawAI(){put("goals",GOALS.map(([n],i)=>`<button class="chip" id="go-${i}" data-n="${i}" aria-pressed="${i==goal}">${n}</button>`).join(""));if(document.activeElement?.id=="pr")return;
+  put("prs",GOALS[goal][1].map(([n,w],i)=>`<li><button id="p-${i}" data-n="${i}" aria-expanded="${i==prN}">${n}<small>${w}</small></button>${i==prN?`<div id="prBox"><label for="pr" class="sm">Fill in the [brackets], and take out anything private.</label><textarea id="pr"></textarea><div class="acts2" style="margin-top:8px"><button class="go1" id="prGo">${N?.share?"Send to an AI":"Copy"}</button>${N?.share?`<button class="btn" id="prCp">Copy</button>`:""}</div></div>`:""}</li>`).join(""))}
+const openPr=i=>{prN=prN==i?-1:i;drawAI();if(prN>=0)$("pr").value=GOALS[goal][1][i][2].replace("{tasks}",listed()).replace("{wind}",S.set.wind)};
+const fromAI=t=>t.split(/\n/).map(l=>l.replace(/^\s*(?:[-*•–]|\d+[.)])\s+/,"").replace(/^\[[ x]?\]\s*/i,"").replace(/[*_`]{1,3}/g,"").trim()).filter(l=>l&&l.length<140&&!/[:?]$/.test(l)&&(/\s\d+ ?(?:m|min|mins|minutes|h|hours?)(?=\s|$)/i.test(l)||/(?:^|\s)#[\p{L}\p{N}]/u.test(l)||/\b(?:today|tomorrow)\b/i.test(l))).slice(-10);
 
 /* routines to try: from what you repeat, then from what you said matters */
 const CARE=[["research","Reading and research","Read one paper",30,"09:00",[1,2,3,4,5]],["writing","Writing","Write 200 rough words",30,"10:00",[1,2,3,4,5]],["teaching","Teaching prep","Prepare the next lesson",30,"15:00",[1,2,3,4,5]],["moving","Moving","Walk",20,"17:30",[0,1,2,3,4,5,6]],["quiet","Reflection or prayer","Sit quietly, or pray",10,"06:30",[0,1,2,3,4,5,6]],["rest","Real breaks","Lunch away from the desk",45,"12:00",[1,2,3,4,5]],["language","A language","Practise a language",15,"20:00",[0,1,2,3,4,5,6]],["people","People","Write to a friend",10,"10:30",[0]],["home","Home","Tidy one room",20,"09:30",[6]],["sleep","Sleep","Put screens away",10,"",[0,1,2,3,4,5,6]]];
@@ -438,6 +487,11 @@ async function connect(){const repo=$("ghRepo").value.trim().replace(/^https:\/\
 /* the phone lends its calendar to the PC */
 let shared="";function lend(){if(!N||!hasKey())return;const l=S.set.share===false?[]:rawE.map(v=>({id:v.id,title:v.title,all:v.all,d:v.d,d2:v.d2,s:v.s,e:v.e})),t=JSON.stringify(l);if(t==shared)return;const was=store.get()["cal/phone"];shared=t;if(JSON.stringify(was?.ev||[])!=t)col("cal").doc("phone").set({ev:l})}
 
+/* the gate: only the phone can see which app is open, and it looks only while you focus */
+function drawGate(){$("gate").hidden=!N?.apps;if(!N?.apps)return;const p=phone(),ok=p.use&&p.over;$("gateOn").checked=!!p.gate;$("gateS").textContent=ok?p.gate?"During a session, a screen slides over the apps you marked. You can go back to work, or end the session. Breaks are free.":"Off. The timer only counts.":"To cover distracting apps, Nhịp ngày must see which app is open and draw over it. It looks only while you focus, and keeps and sends nothing. If a switch is greyed out, open the app info, tap ⋮, and choose Allow restricted settings.";
+  put("gateP",(p.use?"":`<button class="btn" id="gU">Allow seeing the open app</button>`)+(p.over?"":`<button class="btn" id="gO">Allow drawing over apps</button>`)+(ok||!N.info?"":`<button class="txt" id="gI">Open the app info</button>`));$("gateP").style.margin=ok?"0":"0 0 10px"}
+function drawApps(){if(!N?.apps||!$("dApps").open)return;let l=[];try{l=JSON.parse(N.apps())}catch{}put("appL",l.sort((a,b)=>b.on-a.on||a.n.localeCompare(b.n)).map(a=>`<label class="chk"><input type="checkbox" data-p="${esc(a.p)}"${a.on?" checked":""}>${esc(a.n)}</label>`).join(""))}
+
 /* updates: the phone fetches and checks them, a tap takes them */
 const BUILD=document.querySelector('meta[name="nhip"]').content;let asked=false;
 window.__update=j=>{let u={};try{u=JSON.parse(j)}catch{}const s=u.state,far=s=="app";if(s=="ready"||far){$("updT").textContent=(far?"A new version of the app itself is out. This one has to be installed. ":"Update ready. ")+(u.note||"");$("updGo").textContent=far?"Open the download page":"Update now";$("updGo").onclick=()=>{window.__pause();far?N.downloads():N.update()};$("upd").hidden=false}
@@ -461,12 +515,12 @@ function feed(){clearTimeout(feed.t);if(!ready)return;const r=JSON.stringify(rem
 const later=()=>{clearTimeout(feed.t);feed.t=setTimeout(feed,400)};
 function took(){if(!N||!ready)return;let l=[];try{l=JSON.parse(N.taken()||"[]")}catch{}l.sort((a,b)=>a.at-b.at);let pm=null;for(const x of l){if(x.k=="w"){glass(x.at);continue}if(x.k=="pom"||x.k=="stop"){credit(pm||S.pom,x.at);pm=x.k=="pom"?{at:x.at,f:+x.f||25,b:+x.b||5}:{...lens(),at:0};continue}const q=S.shop.get(x.id);if(q){if(!q.got)putI({...q,got:true,gotAt:x.at});continue}const t=S.tasks.get(x.id);if(!t||t.rep&&t.last==key(new Date(x.at)))continue;CLK=x.at;try{done(x.id)}finally{CLK=0}}if(pm){setPom(pm);credit(pm,Date.now())}if(l.length&&l.every(x=>x.k))render();else if(l.length){render();toast(`${l.length} ticked off outside the app`)}}
 function perms(){const p=phone(),off=mem("nhip-setup");$("setup").hidden=!N||off=="done"||(p.bell&&p.cal);$("sBell").hidden=p.bell;$("sCal").hidden=p.cal;const wb=N?p.bell:!window.Notification||Notification.permission=="granted";$("bellSay").innerHTML=wb?(N?"":"On a PC, reminders appear while this page is open."):'Notifications are off. <button class="txt" id="bell2">Turn on</button>';if($("bell2"))$("bell2").onclick=()=>N?N.askBell():Notification.requestPermission().then(perms)}
-if(!N){for(const i of["dTidy","dPhone","dUp"])$(i).hidden=true;const bell=()=>window.Notification?.permission=="granted";let rung=Date.now();
+if(!N){for(const i of["dPhone","dUp"])$(i).hidden=true;const bell=()=>window.Notification?.permission=="granted";let rung=Date.now();
   setInterval(()=>{const t=Date.now();if(bell()&&ready)for(const x of webRing)if(x.at>rung&&x.at<=t&&t-x.at<18e5)new Notification(x.title,{body:x.text,icon:"icon-192.png"});rung=t;webRing=reminders()},1e4);
   setInterval(()=>{if(!document.hidden)sync()},3e4);addEventListener("visibilitychange",()=>sync());addEventListener("focus",()=>sync());addEventListener("online",()=>sync());
   if(location.protocol=="https:"&&document.querySelector("link[rel=manifest]"))navigator.serviceWorker?.register("sw.js").catch(()=>{})}
 else setInterval(()=>{if(!document.hidden)sync()},3e4);
-window.__resume=()=>{sync();N?.check?.(false);perms();took();render();calRun?.()};window.__pause=()=>{for(const h of hid)endDel(h);shopSync();feed();clearTimeout(sync.t);sync()};window.__perm=()=>{perms();calRun?.();later();const f=waitW;waitW=null;if(f){if(phone().calw)f();else toast("Without calendar access this can't be done")}render()};
+window.__resume=()=>{sync();N?.check?.(false);perms();took();render();calRun?.()};window.__pause=()=>{for(const h of hid)endDel(h);shopSync();feed();clearTimeout(sync.t);sync()};window.__perm=()=>{perms();drawGate();calRun?.();later();const f=waitW;waitW=null;if(f){if(phone().calw)f();else toast("Without calendar access this can't be done")}render()};
 
 /* drawing */
 const put=(id,h)=>{const e=$(id);if(e._h===h)return;const f=document.activeElement?.id;e._h=h;e.innerHTML=h;if(f&&document.activeElement?.id!=f&&e.querySelector("#"+CSS.escape(f)))$(f).focus()};
@@ -482,12 +536,12 @@ function render(){
   const a=Math.min(Math.floor(mm(S.set.wake)/60)*60,1200),b=Math.max(Math.ceil(mm(S.set.wind)/60)*60,a+120),x=m=>Math.max(0,Math.min(100,(m-a)/(b-a)*100));let h="";
   for(let q=a;q<=b;q+=60){h+=`<i style="left:${x(q)}%"></i>`;if((q-a)%180==0&&q>a&&q<b)h+=`<em style="left:${x(q)}%">${q/60}:00</em>`}
   for(const o of pl.out)if(x(o.e)>x(o.s))h+=`<span class="${o.cal?"cal":o.fix?"":"soft"}" style="left:${x(o.s)}%;width:${x(o.e)-x(o.s)}%" title="${esc(o.t.title)}, ${hm(o.s)}">${(x(o.e)-x(o.s))/100*$("bar").clientWidth>70?esc(o.t.title):""}</span>`;
-  $("bar").dataset.x=x(n);put("bar",h+GECKO);$("gecko").style.left=`clamp(62px,${x(n)}%,100%)`;
+  $("bar").dataset.x=x(n);put("bar",h);put("walk",GECKO);const xx=S.set.x||{};$("strip").hidden=!xx.time;$("rhy").hidden=!xx.charts;$("n-shop").hidden=!xx.shop;$("dTidy").hidden=!xx.tidy||!N;$("facts").hidden=!xx.time;if(tab=="shop"&&!xx.shop)go("day");for(const c of document.querySelectorAll("[data-x]"))c.checked=!!xx[c.dataset.x];
   if(editing&&document.activeElement?.id=="ed-"+editing){later();return sky()}
   const w=new Map(pl.out.map(o=>[o.t.id,o]));
   const ev=(v,m)=>openEv==v.id?`<li data-v="${v.id}">${evBox(v)}</li>`:`<li class="ev" data-v="${v.id}"><button class="tt" id="ev-${v.id}" data-e="open"><b>${esc(v.title)}</b><small>${esc(m)}</small></button></li>`,di=E.filter(v=>v.all&&v.d<=key()&&v.d2>key());
-  put("today",[...di.map(v=>ev(v,"all day · calendar")),...pl.out.map(o=>o.cal?ev(o.t.v,`${hm(o.s)}–${hm(o.e)} · calendar`):row(o.t,S.now.task==o.t.id?"doing now":o.fix?hm(o.s):"suggested "+hm(o.s))),...pl.no.map(t=>row(t,"no room left today"))].join("")||`<li><p class="none">${S.tasks.size?"Nothing for today.":"Nothing here yet."}</p></li>`);
-  $("keep").hidden=!pl.out.some(o=>!o.fix&&!o.t.rep);$("over").hidden=!pl.no.length||n>=mm(S.set.wind);if(pl.no.length)put("over",`${pl.no.length==1?"One task won't":pl.no.length+" tasks won't"} fit before ${esc(S.set.wind)}. <button class="txt" id="fitb">Move to tomorrow</button>`);
+  put("today",[...di.map(v=>ev(v,"all day · calendar")),...pl.out.map(o=>o.cal?ev(o.t.v,`${hm(o.s)}–${hm(o.e)} · calendar`):row(o.t,S.now.task==o.t.id?"doing now":o.fix?hm(o.s):xx.time?"suggested "+hm(o.s):"")),...pl.no.map(t=>row(t,xx.time?"no room left today":""))].join("")||`<li><p class="none">${S.tasks.size?"Nothing for today.":"Nothing here yet."}</p></li>`);
+  $("keep").hidden=!xx.time||!pl.out.some(o=>!o.fix&&!o.t.rep);$("over").hidden=!xx.time||!pl.no.length||n>=mm(S.set.wind);if(pl.no.length)put("over",`${pl.no.length==1?"One task won't":pl.no.length+" tasks won't"} fit before ${esc(S.set.wind)}. <button class="txt" id="fitb">Move to tomorrow</button>`);
   $("starters").hidden=S.tasks.size>0;
   const all=[...S.tasks.values()].filter(t=>!isToday(t)),qv=$("find").value.trim().toLowerCase(),lat=all.filter(t=>!qv||(t.title+" "+(t.tag||"")).toLowerCase().includes(qv)).sort((p,q)=>(p.rep?"y":p.due||"x").localeCompare(q.rep?"y":q.due||"x")||(p.at||0)-(q.at||0));
   $("find").hidden=all.length<7&&!qv;put("later",lat.map(t=>row(t,t.rep&&t.last==key()&&t.rep.includes(nd().getDay())?"finished for today":"",true)).concat(E.filter(v=>v.d>key()&&(!qv||v.title.toLowerCase().includes(qv))).map(v=>ev(v,dueSay(v.d)+(v.all?", all day":` ${hm(v.s)}–${hm(v.e)}`)+" · calendar"))).join("")||`<li><p class="none">${qv?"No task matches.":"Tasks without a date wait here."}</p></li>`);
@@ -498,7 +552,7 @@ function render(){
   const L=[];if(P.n<10)L.push(`Until ten tasks are finished, suggestions use dates, length and importance only. ${P.n} so far.`);else{const pk=P.h.map((v,i)=>win(P.h,i)+v/2),i=pk.indexOf(Math.max(...pk));L.push(`You finish most between ${pad(Math.max(0,i-1))}:00 and ${pad(Math.min(24,i+2))}:00.`)}
   for(const[g,q]of Object.entries(P.tag)){if(!g)continue;if(q.n>=5){const pk=q.h.map((v,i)=>win(q.h,i)+v/2),i=pk.indexOf(Math.max(...pk));L.push(`${g}: usually finished around ${pad(i)}:00.`)}if(q.r.length>=4&&Math.abs(q.k-1)>.15)L.push(`${g}: takes ${q.k.toFixed(1)} times your guess, so plans allow for that.`)}
   put("learn",L.slice(0,7).map(s=>`<li>${esc(s)}</li>`).join(""));$("hrs").style.height=P.n?"":"44px";$("hcap").textContent=P.n?"When you finish things, by hour. This hour is in red.":"When you finish things, by hour. It fills in as you go.";
-  $("cal").checked=S.set.cal!==false;for(const k of["rTask","rRest","rWind"])$(k).checked=S.set[k]!==false;drawIdea();drawShop();drawSync();drawHome();later();for(const k of["wake","wind","brk"])if(document.activeElement!=$(k))$(k).value=S.set[k];sky()}
+  $("cal").checked=S.set.cal!==false;for(const k of["rTask","rRest","rWind"])$(k).checked=S.set[k]!==false;drawIdea();drawShop();drawSync();drawHome();drawAI();drawGate();later();for(const k of["wake","wind","brk"])if(document.activeElement!=$(k))$(k).value=S.set[k];sky()}
 function tick(){pomTick();const t=sug.run;if(t&&$("tick")){const s=Math.floor(spent(S.tasks.get(t.id)||t)/1e3);$("tick").textContent=(s>=3600?Math.floor(s/3600)+":":"")+pad(Math.floor(s/60)%60)+":"+pad(s%60)}}
 
 /* the town */
@@ -562,7 +616,13 @@ const clip=(t,m)=>{if(N){N.copy(t);toast(m)}else navigator.clipboard.writeText(t
 $("copy").onclick=()=>clip(store.dump(),"Backup copied. Paste it somewhere safe.");$("copyT").onclick=()=>clip([...S.tasks.values()].map(toLine).join("\n"),"Open tasks copied");
 $("restore").onclick=()=>{let o;try{o=JSON.parse($("mess").value.trim())}catch{}if(o?.nhip!==1||!o.d||typeof o.d!="object"||Array.isArray(o.d))return toast("That isn't a Nhịp ngày backup");const before=JSON.parse(store.dump()).d;store.put(o.d);$("mess").value="";render();toast("Backup restored",()=>{store.put(before);render()})};
 const setS=o=>{putM("set",{...S.set,...o});render()};
-$("nav").onclick=e=>{const t=e.target.dataset.t;if(t){go(t);if(t=="home")render()}};$("pomGo").onclick=()=>ready&&pomTap();$("waGo").onclick=()=>{if(!ready)return;const[u,a]=glass();render();toast("One more glass"+a,()=>{u();render()})};
+$("goals").onclick=e=>{const n=e.target.dataset.n;if(n){goal=+n;prN=-1;drawAI()}};
+$("prs").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.n)return openPr(+b.dataset.n);const t=$("pr").value.trim();if(b.id=="prGo"&&N?.share)N.share(t);else clip(t,"Copied. Paste it into your AI.")};
+$("ansGo").onclick=()=>{const l=fromAI($("ans").value);if(!l.length)return toast("No line there looks like a task");addLines(l.join("\n"));$("ans").value=""};
+$("gift").onclick=e=>{const k=e.target.closest("[data-g]")?.dataset.g;if(!k||!gifts().ready||S.home.has(k))return;putH(k,{at:nw()});render();scrollTo({top:0});toast(`${thing(k)[0].toUpperCase()+thing(k).slice(1)} is home`,()=>{putH(k,null);render()})};
+$("dX").onchange=e=>{const x=e.target.dataset.x;if(x)setS({x:{...S.set.x,[x]:e.target.checked}})};
+$("gateOn").onchange=()=>{N.gate($("gateOn").checked);drawGate()};$("dApps").ontoggle=drawApps;$("appL").onchange=e=>N.block(e.target.dataset.p,e.target.checked);$("gateP").onclick=e=>{if(e.target.id=="gU")N.askUse();if(e.target.id=="gO")N.askOver();if(e.target.id=="gI")N.info()};
+$("nav").onclick=e=>{const t=e.target.dataset.t;if(t){go(t);render()}};$("pomGo").onclick=()=>ready&&pomTap();$("waGo").onclick=()=>{if(!ready)return;const[u,a]=glass();render();toast("One more glass"+a,()=>{u();render()})};
 for(const[i,k,a,b]of[["pomF","pomF",1,180],["pomB","pomB",1,60],["waG","glasses",1,20],["waI","wInt",0,240]])$(i).onchange=()=>{const v=Math.round(+$(i).value);if(!ready||!(v>=a&&v<=b)){$(i).value=S.set[k];return toast(`Choose ${a} to ${b}`)}setS({[k]:v});if(k!="glasses"&&k!="wInt"&&!pomNow().end)setPom({...lens(),at:0})};
 $("syncOn").onclick=connect;$("syncNow").onclick=()=>{sayS("Syncing…");sync()};$("syncOff").onclick=()=>{if(N)N.setKey("","");else localStorage.removeItem("nhip-key");syncMsg="";drawSync();toast("Disconnected. Your lists are still here.")};$("share").onchange=()=>{setS({share:$("share").checked});lend()};
 $("upSay").textContent=`This is version ${BUILD}.`;$("updNo").onclick=()=>{$("upd").hidden=true};$("upLook").onclick=()=>{if(!N?.check)return toast("This works in the phone app");asked=true;$("upLook").disabled=true;$("upSay").textContent="Looking…";N.check(true)};
@@ -596,10 +656,11 @@ async function boot(){sky();setInterval(tick,1e3);let last="";setInterval(()=>{f
   col1.onSnapshot(s=>{merge(S.tasks,s,"t",x=>x);for(const[k,t]of[...S.tasks])if(!/^[\w-]+$/.test(k)||!str(t.title))S.tasks.delete(k);else S.tasks.set(k,{...t,id:k,rep:Array.isArray(t.rep)&&t.rep.length?t.rep:null,due:/^\d{4}-\d\d-\d\d$/.test(t.due)?t.due:null,time:/^\d\d:\d\d$/.test(t.time)?t.time:null,mins:+t.mins||null,tag:str(t.tag)});ok("tasks",s)},bad);
   if(!N)col("cal").onSnapshot(()=>{if(ready)calendar()},bad);
   col("shop").onSnapshot(s=>{merge(S.shop,s,"s",x=>x);for(const[k,i]of[...S.shop])if(!/^[\w-]+$/.test(k)||!str(i.n))S.shop.delete(k);else S.shop.set(k,{...i,id:k,p:+i.p||null});ok("shop",s)},bad);
-  col("days").orderBy("d","desc").limit(120).onSnapshot(s=>{merge(S.days,s,"d",x=>x.i||{});ok("days",s)},bad);
+  col("days").orderBy("d","desc").limit(5000).onSnapshot(s=>{merge(S.days,s,"d",x=>x.i||{});ok("days",s)},bad);
   col("water").onSnapshot(s=>{merge(S.water,s,"v",x=>x.i||{});ok("water",s)},bad);
-  for(const n of["now","set","pom"])col("meta").doc(n).onSnapshot(s=>{if(s.exists&&!pend["m"+n])S[n]=n=="set"?{...S.set,...s.data()}:{...s.data()};ok(n,s)},bad)}
-boot().then(()=>{sync();N?.alive?.();N?.check?.(false);perms();took();calendar();render()});
+  col("home").onSnapshot(s=>{merge(S.home,s,"h",x=>x);ok("home",s)},bad);
+  for(const n of["now","set","pom","h2"])col("meta").doc(n).onSnapshot(s=>{if(s.exists&&!pend["m"+n])S[n]=n=="set"?{...S.set,...s.data()}:{...s.data()};ok(n,s)},bad)}
+boot().then(()=>{moveIn();sync();N?.alive?.();N?.check?.(false);perms();took();calendar();render()});
 }
 </script>
 </body>
