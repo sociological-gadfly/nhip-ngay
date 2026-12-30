@@ -1,6 +1,6 @@
 {
-  "build": 13,
-  "note": "Paste Google Maps links in Out to see where the places are, and take your question to your robo-friend.",
+  "build": 14,
+  "note": "A tidier Home: the prompts for your robo-friends moved to More, and the morning card asks one directly.",
   "app": 7,
   "appNote": "It opens links, and it takes places you share from Google Maps.",
   "needs": 4

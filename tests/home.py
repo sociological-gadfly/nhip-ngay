@@ -31,13 +31,14 @@ async def main():
     for i in range(8): await g.click("#waGo")
     ok("the water aim counts once",await I(g,'steps()')==n1+1);await g.click("#waGo");ok("and not more",await I(g,'steps()')==n1+1);await I(g,"(()=>{for(const k of Object.keys(S.water.get(key())))log(k,null,key(),'water');render()})()");await g.click("#waGo");await g.clock.run_for(800)
     rem=await g.evaluate("JSON.parse(__s.remind).filter(x=>x.ch=='water').map(x=>[new Date(x.at).toTimeString().slice(0,5),x.text])");print("remind:",rem[:3],len(rem))
-    await g.click("#n-day");await g.click("#dAI summary");ok("prompts on the first page",await g.locator("#goals button").count()==5)
+    ok("no prompts on Home",not await g.is_visible("#dAI"));await g.click("#n-more");await g.click("#dAI summary");ok("prompts under More",await g.locator("#goals button").count()==5)
     for q in range(5):
       await g.click(f"#go-{q}");m=await g.locator("#prs li").count()
       for i in range(m):
         await g.click(f"#p-{i}");t=await g.input_value("#pr");assert "{" not in t and "undefined" not in t and len(t)>120,t
     await g.click("#prGo");ok("prompt handed over",await g.evaluate("__s.shared")==t)
     n2=await I(g,'S.tasks.size');await g.fill("#ans","Here is a plan for today:\n\n1. **Read one paper** 30m today #research\n- Email the school 10m tomorrow\nThis works because it is small.\nDoes this fit?\n- [ ] Stretch 10m every day");await g.click("#ansGo");ok("only task lines come back",await I(g,'S.tasks.size')==n2+3);print("  ",await I(g,'[...S.tasks.values()].slice(-3).map(toLine)'))
+    await g.click("#n-day")
     # from the widgets while the app was closed: a whole session, one stopped early, two glasses
     await g.evaluate("(()=>{const n=Date.now(),m=6e4;__s.taken=JSON.stringify([{k:'pom',f:25,b:5,at:n-90*m},{k:'w',at:n-80*m},{k:'pom',f:25,b:5,at:n-50*m},{k:'stop',at:n-40*m},{k:'w',at:n-5*m},{k:'pom',f:25,b:5,at:n-3*m}]);__resume()})()");await g.clock.run_for(900)
     print("widgets:",await T("#pomN"),await T("#waN"),"| still running:",await T("#pomT"),await g.evaluate("__s.water"));f0=await kept()

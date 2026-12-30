@@ -24,8 +24,8 @@ async def main():
     ok("closes when all are answered, and says what for: "+(await g.inner_text("#askL")).replace("\n"," "),"body" in await g.inner_text("#askL") and await vis(g,"#now"))
     g=await dev("2026-12-30T09:10:00",json.loads(json.loads(await g.evaluate("sessionStorage.s"))["store"]));ok("asks once a day",not await vis(g,"#ask"))
     await g.click("#askGo");await g.click("#q-o");await g.fill("#askT","mệt");await g.click("#askF button");await g.click("#q-o");await g.fill("#askT","Call the landlord 10m #home");await g.press("#askT","Enter");await g.click("#q-o");await g.fill("#askT","2h");await g.click("#askF button")
-    s=await I(g,"S.ask.s");ok(f"own words lead: {[(x['t'],x['e'],x.get('tag')) for x in s]}",s[0]["t"]=="Call the landlord" and s[0]["e"]==10);await g.click("#askDone")
-    await g.click("#dAI summary");await g.click("#p-0");t=await g.input_value("#pr");ok("prompt carries the answers","mệt" in t and "Call the landlord" in t and "{" not in t)
+    s=await I(g,"S.ask.s");ok(f"own words lead: {[(x['t'],x['e'],x.get('tag')) for x in s]}",s[0]["t"]=="Call the landlord" and s[0]["e"]==10)
+    await g.click("#askAI");t=await g.evaluate("__s.shared");ok("prompt carries the answers","mệt" in t and "Call the landlord" in t and "{" not in t);await g.screenshot(path="/tmp/h1.png",full_page=True);await g.fill("#ansA","nothing useful");await g.click("#ansB");ok("odd reply stopped, box stays",await vis(g,"#ansA"));n=await I(g,"S.tasks.size");await g.fill("#ansA","Sure!\nRead one paper 30m today #research\nStretch 10m today #health");await g.click("#ansB");ok("two tasks back, card closed",await I(g,"S.tasks.size")==n+2 and not await vis(g,"#ask"))
     # evening, or work in hand: no questions
     g=await dev("2026-12-30T21:00:00");await g.evaluate("0");ok("quiet in the evening",not await vis(g,"#ask") and not await vis(g,"#askL"))
     # a week behind her

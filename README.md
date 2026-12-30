@@ -34,7 +34,7 @@ The suggestions come from your own lists first: what was left open, what waits w
 
 What you add or turn down is noted, along with what became of it. On the first opening of a new week, the app looks back in a sentence, and the next suggestions start from there. What you turn down stays away for two weeks. What stays open more than once comes back smaller. There are no scores, because the point is to choose on purpose. More > **What you chose** shows the notes.
 
-All of this is worked out on the device, by rules you can read in `page/index.html`. No AI is involved unless you tap **Ask my AI instead**.
+All of this is worked out on the device, by rules you can read in `page/index.html`. No AI is involved unless you tap **Ask my robo-friend**, which hands your answers to the AI you like and takes its task lines back.
 
 ## The house
 
@@ -92,7 +92,7 @@ It needs two permissions that Android makes you switch on by hand, to see which 
 
 ## Robo friends
 
-These are the AI assistants you already talk to. The app has no chat of its own and no key to one. It keeps nineteen prompts at the foot of the Home page: three for the day, the week and the month's spending, and four each for research and writing, teaching and work, the body, and home, errands and money. Pick one, fill in the brackets, and send it to the AI you like. Most of them ask for the answer as task lines, which you can paste back.
+These are the AI assistants you already talk to. The app has no chat of its own and no key to one. It keeps nineteen prompts under More: three for the day, the week and the month's spending, and four each for research and writing, teaching and work, the body, and home, errands and money. Pick one, fill in the brackets, and send it to the AI you like. Most of them ask for the answer as task lines, which you can paste back.
 
 It never brings them up by itself.
 
