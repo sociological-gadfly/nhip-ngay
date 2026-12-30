@@ -22,7 +22,7 @@ async def main():
     await g.locator("#ask [data-n]").first.click();
     while await vis(g,"#ask"): await g.locator("#ask .y").first.click()
     ok("closes when all are answered, and says what for: "+(await g.inner_text("#askL")).replace("\n"," "),"body" in await g.inner_text("#askL") and await vis(g,"#now"))
-    await asyncio.sleep(1.5);await g.reload();await g.clock.run_for(1200);ok("asks once a day",not await vis(g,"#ask"))
+    g=await dev("2026-12-30T09:10:00",json.loads(json.loads(await g.evaluate("sessionStorage.s"))["store"]));ok("asks once a day",not await vis(g,"#ask"))
     await g.click("#askGo");await g.click("#q-o");await g.fill("#askT","mệt");await g.click("#askF button");await g.click("#q-o");await g.fill("#askT","Call the landlord 10m #home");await g.press("#askT","Enter");await g.click("#q-o");await g.fill("#askT","2h");await g.click("#askF button")
     s=await I(g,"S.ask.s");ok(f"own words lead: {[(x['t'],x['e'],x.get('tag')) for x in s]}",s[0]["t"]=="Call the landlord" and s[0]["e"]==10);await g.click("#askDone")
     await g.click("#dAI summary");await g.click("#p-0");t=await g.input_value("#pr");ok("prompt carries the answers","mệt" in t and "Call the landlord" in t and "{" not in t)
