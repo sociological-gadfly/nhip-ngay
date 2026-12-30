@@ -20,7 +20,7 @@ import org.json.JSONObject;
 
 /** What the app keeps while it is closed: the list, the reminders to come, and what the widget says when. */
 final class Keep {
-    static final String DONE = "vn.nhip.ngay.DONE", TICK = "vn.nhip.ngay.TICK";
+    static final String DONE = "vn.nhip.ngay.DONE", TICK = "vn.nhip.ngay.TICK", POM = "vn.nhip.ngay.POM";
     private static final int IMMUTABLE = PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT;
 
     static SharedPreferences box(Context c) { return c.getSharedPreferences("nhip", Context.MODE_PRIVATE); }
@@ -40,6 +40,12 @@ final class Keep {
     /** One alarm at a time: the next moment at which a reminder rings or the widget changes. */
     static synchronized void arm(Context c) {
         long now = System.currentTimeMillis(), next = Long.MAX_VALUE;
+        long[] p = pom(c);
+        java.util.Calendar m = java.util.Calendar.getInstance();
+        m.add(java.util.Calendar.DAY_OF_YEAR, 1);
+        m.set(m.get(java.util.Calendar.YEAR), m.get(java.util.Calendar.MONTH), m.get(java.util.Calendar.DAY_OF_MONTH), 0, 0, 2);
+        next = m.getTimeInMillis(); // the glasses of the new day
+        if (p[0] > 0) for (long at : new long[]{p[0] + (p[1] - p[0]) / 3, p[0] + (p[1] - p[0]) * 2 / 3, p[1], p[2]}) if (at > now) next = Math.min(next, at);
         for (String key : new String[]{"remind", "widget"}) {
             JSONArray a = list(c, key);
             for (int i = 0; i < a.length(); i++) {
@@ -49,7 +55,6 @@ final class Keep {
         }
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         PendingIntent pi = PendingIntent.getBroadcast(c, 1, new Intent(c, Tick.class).setAction(TICK), IMMUTABLE);
-        if (next == Long.MAX_VALUE) { am.cancel(pi); return; }
         try {
             am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next, pi);
         } catch (SecurityException e) {
@@ -65,8 +70,18 @@ final class Keep {
             JSONObject o = a.optJSONObject(i);
             if (o == null) continue;
             long at = o.optLong("at");
-            if (at > last && at <= now && !gone(c, o.optString("id"), at)) show(c, o);
+            if (at <= last || at > now || gone(c, o.optString("id"), at)) continue;
+            if ("water".equals(o.optString("ch"))) {
+                long[] w = water(c);
+                if (w[0] >= w[1] || now - w[2] < 45 * 60000L) continue; // enough, or just had one
+            }
+            show(c, o);
         }
+        long[] p = pom(c);
+        try {
+            if (p[0] > 0 && p[1] > last && p[1] <= now) show(c, new JSONObject().put("at", p[1]).put("ch", "rest").put("title", "Focus finished").put("text", "Your garden grew. Take a short break."));
+            if (p[0] > 0 && p[2] > last && p[2] <= now) show(c, new JSONObject().put("at", p[2]).put("ch", "rest").put("title", "The break is over").put("text", "Whenever you're ready."));
+        } catch (JSONException e) { Log.w("nhip", e); }
         box(c).edit().putLong("rung", now).commit();
     }
 
@@ -92,14 +107,14 @@ final class Keep {
         try {
             Notification.Builder.class.getMethod("setChannelId", String.class).invoke(b, ch);
         } catch (Exception e) { Log.w("nhip", e); }
-        if (!id.isEmpty()) b.addAction(new Notification.Action.Builder(null, c.getString(R.string.done), done(c, id, code)).build());
+        if (!id.isEmpty()) b.addAction(new Notification.Action.Builder(null, c.getString(id.equals("~w") ? R.string.glass : R.string.done), done(c, id, code)).build());
         nm.notify(code, b.build());
     }
 
     static void channels(NotificationManager nm) {
         try {
             Class<?> k = Class.forName("android.app.NotificationChannel");
-            String[][] all = {{"tasks", "Tasks with a time"}, {"rest", "Rest breaks"}, {"wind", "Winding down"}};
+            String[][] all = {{"tasks", "Tasks with a time"}, {"rest", "Rest breaks"}, {"wind", "Winding down"}, {"water", "Water"}};
             for (String[] x : all) {
                 Object ch = k.getConstructor(String.class, CharSequence.class, int.class).newInstance(x[0], x[1], x[0].equals("wind") ? 3 : 4);
                 NotificationManager.class.getMethod("createNotificationChannel", k).invoke(nm, ch);
@@ -108,14 +123,21 @@ final class Keep {
     }
 
     static synchronized void take(Context c, String id) {
+        try { take(c, id.equals("~w") ? new JSONObject().put("k", "w") : new JSONObject().put("id", id)); } catch (JSONException e) { Log.w("nhip", e); }
+    }
+
+    /** Notes what was tapped outside the app. The page counts it when it next opens. */
+    private static void take(Context c, JSONObject o) throws JSONException {
         JSONArray a = list(c, "taken");
-        try { a.put(new JSONObject().put("id", id).put("at", System.currentTimeMillis())); } catch (JSONException e) { return; }
+        a.put(o.put("at", System.currentTimeMillis()));
         box(c).edit().putString("taken", a.toString()).commit();
     }
 
     /** Draws the widget as the app worked it out for this moment. */
     static void draw(Context c) {
         drawShop(c);
+        drawPom(c);
+        drawWater(c);
         AppWidgetManager wm = AppWidgetManager.getInstance(c);
         ComponentName who = new ComponentName(c, Card.class);
         int[] ids = wm.getAppWidgetIds(who);
@@ -137,6 +159,91 @@ final class Keep {
         v.setViewVisibility(R.id.d, id.isEmpty() ? View.GONE : View.VISIBLE);
         v.setOnClickPendingIntent(android.R.id.background, open(c));
         if (!id.isEmpty()) v.setOnClickPendingIntent(R.id.d, done(c, id, 2));
+        wm.updateAppWidget(who, v);
+    }
+
+    private static JSONObject obj(Context c, String key) {
+        try { return new JSONObject(box(c).getString(key, "{}")); } catch (JSONException e) { return new JSONObject(); }
+    }
+
+    /** The focus timer: when it began (0: not running), when focus ends, when the break ends. */
+    static long[] pom(Context c) {
+        JSONObject o = obj(c, "pom");
+        long at = o.optLong("at"), f = at + o.optLong("f", 25) * 60000L, b = f + o.optLong("b", 5) * 60000L;
+        return new long[]{at, f, b};
+    }
+
+    /** Glasses today, the aim, and when the last one was. */
+    static long[] water(Context c) {
+        JSONObject o = obj(c, "water");
+        java.text.SimpleDateFormat day = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US);
+        String today = day.format(new java.util.Date());
+        long n = today.equals(o.optString("day")) ? o.optLong("n") : 0, last = 0;
+        JSONArray a = list(c, "taken");
+        for (int i = 0; i < a.length(); i++) {
+            JSONObject x = a.optJSONObject(i);
+            if (x == null || !"w".equals(x.optString("k")) || !today.equals(day.format(new java.util.Date(x.optLong("at"))))) continue;
+            n++;
+            last = x.optLong("at");
+        }
+        return new long[]{n, Math.max(1, o.optLong("goal", 8)), Math.max(last, o.optLong("last"))};
+    }
+
+    /** Start, or stop what is running. */
+    static synchronized void tapPom(Context c) {
+        long now = System.currentTimeMillis();
+        long[] p = pom(c);
+        boolean live = p[0] > 0 && now < p[2];
+        JSONObject w = obj(c, "water");
+        try {
+            JSONObject o = new JSONObject().put("at", live ? 0 : now).put("f", w.optLong("f", 25)).put("b", w.optLong("b", 5));
+            take(c, live ? new JSONObject().put("k", "stop") : new JSONObject().put("k", "pom").put("f", o.getLong("f")).put("b", o.getLong("b")));
+            box(c).edit().putString("pom", o.toString()).commit();
+        } catch (JSONException e) { Log.w("nhip", e); }
+    }
+
+    private static PendingIntent tap(Context c, String what, int code) {
+        return PendingIntent.getBroadcast(c, code, new Intent(c, Tick.class).setAction(what), IMMUTABLE);
+    }
+
+    static void drawPom(Context c) {
+        AppWidgetManager wm = AppWidgetManager.getInstance(c);
+        ComponentName who = new ComponentName(c, Focus.class);
+        int[] ids = wm.getAppWidgetIds(who);
+        if (ids == null || ids.length == 0) return;
+        long now = System.currentTimeMillis();
+        long[] p = pom(c);
+        boolean on = p[0] > 0 && now < p[1], rest = !on && p[0] > 0 && now < p[2];
+        long end = on ? p[1] : p[2];
+        RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.focus);
+        v.setTextViewText(R.id.k, on ? "Focus" : rest ? "Break" : "Ready to focus");
+        v.setViewVisibility(R.id.t, on || rest ? View.VISIBLE : View.GONE);
+        v.setViewVisibility(R.id.n, on || rest ? View.GONE : View.VISIBLE);
+        v.setTextViewText(R.id.n, obj(c, "water").optLong("f", 25) + " min");
+        if (on || rest) {
+            v.setBoolean(R.id.t, "setCountDown", true);
+            v.setChronometer(R.id.t, android.os.SystemClock.elapsedRealtime() + end - now, null, true);
+        } else v.setChronometer(R.id.t, android.os.SystemClock.elapsedRealtime(), null, false);
+        int third = on ? (int) Math.min(2, (now - p[0]) * 3 / (p[1] - p[0])) : rest ? 3 : 0;
+        v.setImageViewResource(R.id.i, new int[]{R.drawable.grow0, R.drawable.grow1, R.drawable.grow2, R.drawable.grow3}[third]);
+        v.setTextViewText(R.id.d, on ? "Stop" : rest ? "Skip" : "Start");
+        v.setOnClickPendingIntent(R.id.d, tap(c, POM, 30));
+        v.setOnClickPendingIntent(android.R.id.background, open(c));
+        wm.updateAppWidget(who, v);
+    }
+
+    static void drawWater(Context c) {
+        AppWidgetManager wm = AppWidgetManager.getInstance(c);
+        ComponentName who = new ComponentName(c, Water.class);
+        int[] ids = wm.getAppWidgetIds(who);
+        if (ids == null || ids.length == 0) return;
+        long[] w = water(c);
+        RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.water);
+        v.setTextViewText(R.id.t, w[0] + " of " + w[1]);
+        v.setTextViewText(R.id.k, w[0] >= w[1] ? "Water, enough for today" : "Glasses of water");
+        v.setProgressBar(R.id.p, (int) w[1], (int) Math.min(w[0], w[1]), false);
+        v.setOnClickPendingIntent(R.id.d, done(c, "~w", 31));
+        v.setOnClickPendingIntent(android.R.id.background, open(c));
         wm.updateAppWidget(who, v);
     }
 

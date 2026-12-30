@@ -28,13 +28,13 @@ async def main():
       c=await b.new_context(viewport={"width":412 if phone else 1200,"height":892},timezone_id="Asia/Ho_Chi_Minh");g=await c.new_page();g.on("pageerror",lambda e:print("ERR","phone" if phone else "pc",e));g.on("console",lambda m:print("CON",m.text) if m.type=="error" and "404" not in m.text and "401" not in m.text and "409" not in m.text and "ERR_FAILED" not in m.text else None)
       await g.clock.install(time=t)
       if phone:
-        await g.expose_function("pyhttp",lambda k,path,body:hub.call(k,path,body,"phone"));await g.add_init_script(NAT);await g.goto("file://"+os.path.join(TOP,"page","index.html"))
+        await g.expose_function("pyhttp",lambda k,path,body:hub.call(k,path,body,"phone"));await g.add_init_script(NAT);await g.goto("file://"+os.path.join(TOP,"page","index.html"));await g.add_style_tag(content="".join(f"body:not(#z):not(#z) .{c}:not([hidden]){{display:revert!important}}" for c in("day","home","shop","more"))+"#nav{display:none}")
       else:
         async def route(r):
           if r.request.method=="OPTIONS": return await r.fulfill(status=204,headers={"access-control-allow-origin":"*","access-control-allow-headers":"*","access-control-allow-methods":"*"})
           s,x=hub.call(r.request.headers.get("authorization","")[7:],r.request.url.split("/repos/me/box")[1],r.request.post_data or "","pc")
           await (r.abort() if s==0 else r.fulfill(status=s,body=x,headers={"access-control-allow-origin":"*","content-type":"application/json"}))
-        await c.route("https://api.github.com/**",route);await g.goto(f"http://127.0.0.1:{srv.server_port}/index.html")
+        await c.route("https://api.github.com/**",route);await g.goto(f"http://127.0.0.1:{srv.server_port}/index.html");await g.add_style_tag(content="".join(f"body:not(#z):not(#z) .{c}:not([hidden]){{display:revert!important}}" for c in("day","home","shop","more"))+"#nav{display:none}")
       await g.clock.run_for(1200);return g
     async def wait(*gs):
       for _ in range(3):
@@ -56,7 +56,7 @@ async def main():
     hub.down=set();hub.clash=1;await wait(ph,pc);await wait(ph,pc);a,c=await tasks(ph),await tasks(pc);print("same:",a==c,a);print("finished:",await ph.inner_text("#doneN"),"/",await pc.inner_text("#doneN"),"| shop",await ph.inner_text("#shopSum"),"/",await pc.inner_text("#shopSum"))
     n=hub.puts;await wait(ph,pc);print("idle writes:",hub.puts-n)
     await pc.locator("#today li:has-text('From the PC') .txt").click();await wait(pc,ph);print("timer on phone:",(await ph.inner_text("#now")).split("\n")[0:3:2])
-    await pc.reload();await pc.clock.run_for(1500);print("pc reload same:",await tasks(pc)==c,"| key in store:", "github_pat" in await pc.evaluate("localStorage.nhip"),"| key in file:","github_pat" in hub.file)
+    await pc.reload();await pc.add_style_tag(content="".join(f"body:not(#z):not(#z) .{c}:not([hidden]){{display:revert!important}}" for c in("day","home","shop","more"))+"#nav{display:none}");await pc.clock.run_for(1500);print("pc reload same:",await tasks(pc)==c,"| key in store:", "github_pat" in await pc.evaluate("localStorage.nhip"),"| key in file:","github_pat" in hub.file)
     await pc.click("#dSync summary");await pc.click("#syncOff");print("off:",await pc.inner_text("#syncSay"),len(await tasks(pc)));await pc.evaluate("scrollTo(0,0)");await pc.screenshot(path="/tmp/pc.png");print("overflow",await pc.evaluate("document.documentElement.scrollWidth-innerWidth"))
     await b.close()
 asyncio.run(main())

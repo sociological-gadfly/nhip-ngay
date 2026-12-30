@@ -1,12 +1,12 @@
 # Nhịp ngày
 
-*Nhịp ngày* is Vietnamese for "the day's rhythm". It is a small, quiet planner for Android that tells you one thing at a time: what to do next, when to do it, or that it's time to rest.
+*Nhịp ngày* is Vietnamese for "the day's rhythm". It is a small, quiet planner for Android that tells you one thing at a time: what to do next, when to do it, or that it's time to rest. Behind it stands a little house that fills up as the days go by.
 
 ![Nhịp ngày in the morning and in the evening](docs/day-and-night.png)
 
 ## Why it exists
 
-Most habit apps turn a day into a game, with points, streaks and a pet that sulks when you miss Tuesday. This one doesn't. Nothing is lost when a day goes badly, and tomorrow starts clean.
+Most habit apps turn a day into a game, with points, streaks and a pet that sulks when you miss Tuesday. This one doesn't. Nothing is lost when a day goes badly, and tomorrow starts clean. What grows here only grows.
 
 It was made for one person and one phone. It isn't for sale and it isn't trying to grow. But every home needs a name on the door, and this is the door.
 
@@ -18,9 +18,22 @@ It was made for one person and one phone. It isn't for sale and it isn't trying 
 - **Routines, one at a time.** It offers them from what you say matters and from what you already repeat.
 - **Shopping until payday.** Paste a list, see the total in đồng, and put it on your calendar for the day you're paid.
 - **Your calendar.** It plans around your events, adds and deletes entries when you tap, and finds ones that are doubled or clash.
-- **Two widgets.** One shows what to do next, the other your shopping list.
+- **Focus and water.** A focus timer with your own lengths, and a count of today's glasses with a gentle reminder.
+- **Widgets.** The focus timer and the water counter work from the Home screen. There are also widgets for what to do next and for shopping.
 
 ## The house
+
+![The house by day, after a month](docs/home.png)
+
+It is a Vietnamese tropical modernist house: a deep concrete roof, a wall of breeze blocks, teak louvres, and a garden that wants to come inside. It starts empty.
+
+- **Finished routines** bring furniture, from a woven mat to a painting.
+- **Focus sessions** grow the garden, from a pothos in a pot to a mango tree.
+- **Glasses of water** fill the jar, then a pond with lotus and goldfish.
+
+Things arrive in their own order, and they never leave. There is nothing to buy, nothing to lose, and nobody to compare with.
+
+## The street
 
 The rooftops are Saigon tube houses, with their water tanks, tangled cables and faded yellow walls. The sky follows the clock, and windows light up in the evening.
 
@@ -57,7 +70,7 @@ The page syncs while it's open. If both devices change things while offline, bot
 | `page/` | Everything you see: one HTML file, its signature, and a note on the latest version |
 | `index.html`, `sw.js`, `manifest.webmanifest` | The website, made from the page by `sign.sh` |
 | `src/main/` | The Android side: reminders, widgets, calendar, updates, sync |
-| `tests/` | A simulated day, and two devices out of touch, run in Chrome with a stand-in phone |
+| `tests/` | A simulated day, a growing house, and two devices out of touch, run in Chrome with a stand-in phone |
 | `build.sh` | Builds the app with plain tools, without Gradle or Android Studio |
 | `sign.sh` | Signs a new page and refreshes the website |
 

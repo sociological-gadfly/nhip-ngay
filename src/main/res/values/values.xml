@@ -3,6 +3,9 @@
     <string name="app">Nhịp ngày</string>
     <string name="card">What to do next</string>
     <string name="shop">Shopping list</string>
+    <string name="focus">Focus timer</string>
+    <string name="water">Water</string>
+    <string name="glass">I had a glass</string>
     <string name="done">Done</string>
     <color name="ground">#F8D568</color>
     <color name="card">#14594F</color>
@@ -10,6 +13,8 @@
     <color name="soft">#C9DDD2</color>
     <color name="pill">#F8D568</color>
     <color name="onpill">#14231F</color>
+    <color name="wet">#7CC4D0</color>
+    <color name="dry">#40FFF6DA</color>
     <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/ground</item>
         <item name="android:navigationBarColor">@color/ground</item>

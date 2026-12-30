@@ -13,7 +13,7 @@ async def main():
       c=await b.new_context(viewport={"width":412,"height":892},timezone_id="Asia/Ho_Chi_Minh",color_scheme="dark" if dark else "light")
       g=await c.new_page();g.on("pageerror",lambda e:print("ERR",e));await g.clock.install(time=datetime.datetime.fromisoformat(when+"+07:00"))
       if seed: await g.add_init_script("if(!sessionStorage.s)sessionStorage.s="+json.dumps(json.dumps({"store":json.dumps(seed),"taken":"[]","bell":True,"cal":True})))
-      await g.add_init_script(NAT);await g.goto("file://"+PAGE+"");await g.clock.run_for(1200);return g
+      await g.add_init_script(NAT);await g.goto("file://"+PAGE+"");await g.add_style_tag(content="".join(f"body:not(#z):not(#z) .{c}:not([hidden]){{display:revert!important}}" for c in("day","home","shop","more"))+"#nav{display:none}");await g.clock.run_for(1200);return g
     g=await page("2026-12-30T08:50:00")
     print("first:",(await g.inner_text("#now")).split("\n")[2], "| setup",await g.is_visible("#setup"),"| idea",(await g.inner_text("#idea"))[:60].replace("\n"," "))
     
@@ -31,7 +31,7 @@ async def main():
     await g.locator("#today .txt:has-text('Start')").first.click();await g.clock.run_for(1000);print("rest rem:",await g.evaluate("JSON.parse(__s.remind).filter(x=>x.ch=='rest').length"),await g.evaluate("JSON.parse(__s.widget).map(x=>x.k+':'+x.y)"))
     await g.click("#dSafe summary");await g.click("#copy");bk=await g.evaluate("__s.clip");n=await g.locator("#today .tt").count()
     await g.fill("#mess",bk);await g.click("#restore");print("restore",await g.inner_text("#tmsg"),n==await g.locator("#today .tt").count());await g.fill("#mess","nope");await g.click("#restore");print(await g.inner_text("#tmsg"))
-    await g.reload();await g.clock.run_for(1200);print("reload",n==await g.locator("#today .tt").count(), await g.evaluate("document.documentElement.scrollWidth-innerWidth"))
+    await g.reload();await g.add_style_tag(content="".join(f"body:not(#z):not(#z) .{c}:not([hidden]){{display:revert!important}}" for c in("day","home","shop","more"))+"#nav{display:none}");await g.clock.run_for(1200);print("reload",n==await g.locator("#today .tt").count(), await g.evaluate("document.documentElement.scrollWidth-innerWidth"))
     # updates
     await g.click("#dUp summary");await g.click("#upLook");await g.clock.run_for(200);print("newest:",await g.inner_text("#upSay"),"| banner",await g.is_visible("#upd"))
     await g.evaluate("__s.fresh={state:'ready',note:'<b>Softer</b> colours.'}");await g.click("#upLook");await g.clock.run_for(200);print("ready:",(await g.inner_text("#upd")).replace("\n"," | "));await g.click("#updGo");print("taken:",await g.evaluate("__s.updated"),"alive",await g.evaluate("__s.alive"))

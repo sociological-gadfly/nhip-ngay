@@ -13,7 +13,7 @@ async def main():
     b=await p.chromium.launch(executable_path=CHROME,args=["--no-sandbox"])
     c=await b.new_context(viewport={"width":412,"height":892},timezone_id="Asia/Ho_Chi_Minh");g=await c.new_page();g.on("pageerror",lambda e:print("ERR",e))
     await g.clock.install(time=datetime.datetime.fromisoformat("2026-12-30T09:40:00+07:00"));await g.add_init_script(NAT)
-    await g.goto("file://"+PAGE+"")
+    await g.goto("file://"+PAGE+"");await g.add_style_tag(content="".join(f"body:not(#z):not(#z) .{c}:not([hidden]){{display:revert!important}}" for c in("day","home","shop","more"))+"#nav{display:none}")
     await g.evaluate('''()=>{const z=t=>new Date(t+":00+07:00").getTime();const add=(id,t,a,b,x)=>__s.evs.push(__mk(id,{title:t,from:z(a),to:z(b),...x}));
      add("9","Team call","2027-01-04T14:00","2027-01-04T15:30",{rec:1,text:"https://us06web.zoom.us/j/111"});add("9","Team call","2027-01-11T14:00","2027-01-11T15:30",{rec:1,text:"https://us06web.zoom.us/j/111"});add("8","Weekly","2027-01-04T14:00","2027-01-04T16:00",{rec:1,org:"boss@x.org",text:"https://us06web.zoom.us/j/111"});add("7","Lunch","2026-12-31T12:00","2026-12-31T13:00")}''')
     await g.clock.run_for(1000);await g.evaluate("__resume()");await g.clock.run_for(500)
@@ -34,6 +34,6 @@ async def main():
     for _ in range(await g.locator("#shopL .ck:not(.on)").count()): await g.locator("#shopL .ck:not(.on)").first.click()
     await g.clock.run_for(1500);print("empty:",await g.evaluate("__s.log.slice(-1)"),(await g.inner_text("#payA")).replace("\n"," / "));await g.locator("#shopL .ck").first.click();await g.clock.run_for(1500);print("again:",await g.evaluate("__s.log.slice(-1)"))
     await g.evaluate("__s.evs=[]");await g.locator("#shopL .ck:not(.on)").first.click();await g.locator("#shopL .ck").nth(1).click();await g.clock.run_for(1500);print("ext:",await g.inner_text("#tmsg"),"|",await g.inner_text("#paySay"))
-    await g.click("#pNow");await g.clock.run_for(300);print("today:",(await g.inner_text("#today"))[:60].replace("\n"," "));await g.reload();await g.clock.run_for(1000);print("reload",await g.locator("#shopL li").count(),await g.evaluate("document.documentElement.scrollWidth-innerWidth"))
+    await g.click("#pNow");await g.clock.run_for(300);print("today:",(await g.inner_text("#today"))[:60].replace("\n"," "));await g.reload();await g.add_style_tag(content="".join(f"body:not(#z):not(#z) .{c}:not([hidden]){{display:revert!important}}" for c in("day","home","shop","more"))+"#nav{display:none}");await g.clock.run_for(1000);print("reload",await g.locator("#shopL li").count(),await g.evaluate("document.documentElement.scrollWidth-innerWidth"))
     await b.close()
 asyncio.run(main())

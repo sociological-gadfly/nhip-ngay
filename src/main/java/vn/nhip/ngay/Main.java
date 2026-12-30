@@ -162,11 +162,26 @@ public class Main extends Activity {
             Keep.drawShop(c);
         }
 
+        @JavascriptInterface public void pom(String json) {
+            if (json.equals(Keep.box(c).getString("pom", ""))) return;
+            Keep.ring(c);
+            Keep.box(c).edit().putString("pom", json).commit();
+            Keep.drawPom(c);
+            Keep.arm(c);
+        }
+
+        @JavascriptInterface public void water(String json) {
+            if (json.equals(Keep.box(c).getString("water", ""))) return;
+            Keep.box(c).edit().putString("water", json).commit();
+            Keep.drawWater(c);
+            Keep.drawPom(c);
+        }
+
         @JavascriptInterface public boolean addWidget(String which) {
             try {
                 AppWidgetManager wm = AppWidgetManager.getInstance(c);
                 return (Boolean) AppWidgetManager.class.getMethod("requestPinAppWidget", ComponentName.class, Bundle.class, PendingIntent.class)
-                        .invoke(wm, new ComponentName(c, "shop".equals(which) ? Shop.class : Card.class), null, null);
+                        .invoke(wm, new ComponentName(c, "shop".equals(which) ? Shop.class : "focus".equals(which) ? Focus.class : "water".equals(which) ? Water.class : Card.class), null, null);
             } catch (Exception e) { Log.w("nhip", e); return false; }
         }
 

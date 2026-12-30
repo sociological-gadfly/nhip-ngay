@@ -1,7 +1,7 @@
 {
-  "build": 5,
-  "note": "Sync between phone and PC.",
-  "app": 4,
-  "appNote": "It adds sync between phone and PC.",
+  "build": 6,
+  "note": "A home that grows from your routines, a focus timer and a water counter.",
+  "app": 5,
+  "appNote": "It adds Home screen widgets for the focus timer and water.",
   "needs": 4
 }

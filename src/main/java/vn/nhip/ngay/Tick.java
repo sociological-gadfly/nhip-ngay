@@ -13,6 +13,10 @@ public class Tick extends BroadcastReceiver {
             int code = i.getIntExtra("code", 0);
             if (code >= 100) ((NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE)).cancel(code);
             Main.nudge();
+        } else if (Keep.POM.equals(i.getAction())) {
+            Keep.ring(c);
+            Keep.tapPom(c);
+            Main.nudge();
         } else {
             Keep.ring(c);
         }

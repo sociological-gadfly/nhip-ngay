@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/card" android:paddingLeft="18dp" android:paddingRight="18dp" android:paddingTop="14dp" android:paddingBottom="14dp" android:orientation="vertical">
+    <TextView android:id="@+id/k" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/soft" android:textSize="13sp" android:maxLines="1" android:text="@string/water" />
+    <TextView android:id="@+id/t" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/ink" android:textSize="30sp" android:maxLines="1" android:textStyle="bold" android:text="0 of 8" />
+    <ProgressBar android:id="@+id/p" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="10dp" android:layout_marginTop="4dp" android:progressDrawable="@drawable/level" />
+    <FrameLayout android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1" />
+    <TextView android:id="@+id/d" android:layout_width="match_parent" android:layout_height="44dp" android:minWidth="84dp" android:gravity="center" android:paddingLeft="16dp" android:paddingRight="16dp" android:background="@drawable/pill" android:text="Add a glass" android:textColor="@color/onpill" android:textSize="15sp" android:textStyle="bold" />
+</LinearLayout>
