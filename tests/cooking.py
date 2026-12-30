@@ -30,7 +30,8 @@ async def main():
     # the recipe cards
     R=await J("({dish:DISH,fact:FACT,card:CARD,gear:GEAR.map(g=>g[1])})");D={d[0]:d for d in R["dish"]};F=R["fact"];C=R["card"]
     NEW="comnamdauhu chaotrung trunghapnon daunon canhrong canhmongtoi phoga bunrieu cakhoto chagio".split();OLD="gahamngo thitkho canhchua canhbi chaoga cariga dauham khoqua miengaa canhcai comga suonham cahap trunghap gahapsa dauhap tomhap ngheuhap bapcaicuon catimhap damhap basahap nammhap canhmuong".split()
-    ok("the old ids are kept, ten are new, all labelled",set(D)==set(OLD+NEW) and set(C)==set(D) and all(C[k]["l"] in "TSF" and (C[k]["l"]!="S" or C[k].get("n")) and C[k]["o"] for k in C))
+    WEST="bolo macch kempasta shak sausage soup".split()
+    ok("the old ids are kept, ten are new, all labelled",set(D)==set(OLD+NEW+WEST) and set(C)==set(D) and all(C[k]["l"] in "TSFW" and (C[k]["l"]!="S" or C[k].get("n")) and C[k]["o"] for k in C))
     said=lambda k:(" ".join(D[k][7]+C[k]["o"])).lower()
     mins=lambda k:sum(int(m) for m in re.findall(r"(\d+) minutes",said(k).split("put the picked bones")[0].split("marinate")[0]))
     bad=[k for k in D if not (0<=F[k]["tend"] and 0<=F[k]["prep"] and F[k]["prep"]+F[k]["tend"]<=D[k][5] and C[k].get("min",0)<=D[k][5])]+[k for k in NEW if mins(k)>D[k][5]+F[k]["wait"]];ok(f"times add up {bad}",not bad)
@@ -38,8 +39,9 @@ async def main():
     bad=[k for k in NEW if not (APP[F[k]["gear"]] in C[k]["kit"] and set(C[k]["kit"])<=TOOLS|{APP[F[k]["gear"]]} and F[k]["wash"]>=C[k]["ves"]+C[k]["pre"])];ok(f"equipment exists {bad}",not bad)
     W=dict(ga="chicken",bam="pork",suon="ribs",vai="pork",ca="fish",basa="fish|basa",cakho="fish",tom="prawn",ngheu="clam|shells",trung="egg",dau="tofu",daunon="tofu",nam="mushroom",moc="wood ear",bi="pumpkin",ngo="corn",carot="carrot|roots",khoaitay="potato",khoai="sweet potato|cut everything",bapcai="cabbage",muong="greens|water spinach",cai="greens",ca2="tomato",thom="pineapple",khoqua="melon",cucai="daikon|roots",catim="aubergine",giahe="sprout",hanh="spring onion|herbs",gung="ginger",sa="lemongrass",mien="noodle",dxanh="bean",tao="dates",nuocdua="coconut water",cotdua="coconut milk",cari="curry",me="tamarind",gao="rice",mongtoi="mồng tơi",rong="wakame",banhpho="noodle",giavipho="spice packet",hanhtay="onion",cuadong="crab",bunkho="vermicelli",banhtrang="rice paper",khoaimon="taro")
     W["khoai"]+="|cut everything";W["bi"]+="|cut everything";W["ngo"]+="|cut everything"
+    W.update(my="spaghetti|pasta",nui="macaroni",bo="beef",uc="chicken",bolat="butter",margarine="margarine",phomai="cheese",botmi="flour",sotca="sauce",kem="cream",xucxich="sausage",banhmi="bread",toi="garlic",bongcai="broccoli",sua="milk")
     bad=[(k,i) for k in D for i in D[k][6] if not re.search(W[i],said(k))];ok(f"every ingredient is in a step {bad}",not bad)
-    RAW={"ga","bam","suon","vai","ca","basa","cakho","tom","ngheu","trung","cuadong"}
+    RAW={"bo","uc","ga","bam","suon","vai","ca","basa","cakho","tom","ngheu","trung","cuadong"}
     bad=[k for k in D if RAW&set(D[k][6]) and not (C[k].get("min",0)>0 and C[k].get("d"))];ok(f"raw meat, fish and eggs have a minimum time and a sign {bad}",not bad)
     bad=[k for k in NEW if not (1<=C[k]["days"]<=(1 if "gao" in D[k][6] or "cuadong" in D[k][6] else 3) and "hour" in C[k]["keep"].lower())];ok(f"storage within limits {bad}",not bad)
     bad=[k for k in NEW if not (3<=len(D[k][7])<=5 and C[k]["q"] and C[k]["err"] and C[k]["swap"] and C[k]["d"])];ok(f"new cards are complete {bad}",not bad)
