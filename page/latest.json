@@ -1,7 +1,7 @@
 {
-  "build": 12,
-  "note": "Out is simpler: ask for what you'd like, answer a few questions, and get a plan for the week.",
-  "app": 6,
-  "appNote": "It adds the gate, which covers distracting apps while you focus.",
+  "build": 13,
+  "note": "Paste Google Maps links in Out to see where the places are, and take your question to your robo-friend.",
+  "app": 7,
+  "appNote": "It opens links, and it takes places you share from Google Maps.",
   "needs": 4
 }

@@ -69,8 +69,14 @@ The tab has four rooms. None of them sells anything.
 
 - **Food** plans a week of one-pot and steamed Vietnamese dishes for a budget. You say how many meals, how many people, what's already at home and what to leave out. Each dish covers two meals, ingredients are shared so that little is thrown away, and what the plan doesn't need stays in your pocket. There are 24 dishes with three-step methods. Prices are from Saigon in late December 2026, a ~ marks a guess, and a price you correct on the list is used the next time. It plans by budget and variety, and counts no calories.
 - **Things** asks six questions about something you're thinking of buying, then says what it looks like: a need, a good want to save for, or not yet. "Not yet" waits thirty days and asks once more. You have the last word. It can also start from what bothers you at home, with the answer that costs nothing first.
-- **Out** is a conversation. You say what you'd like, in your own words. A few multiple-choice questions come back, each with room for another answer, and then up to three plans for this week or next, each on a day when the place is open. It chooses from free and cheap things in the city, each with its source, and from places you add. Buttons open the reviews in Google Maps, or the same search on TikTok and Threads. On the PC page, a Gemini key of your own lets an AI write the questions and choose, from the same places only.
+- **Out** is a conversation. You say what you'd like, in your own words. A few multiple-choice questions come back, each with room for another answer, and then up to three plans for this week or next, each on a day when the place is open. It chooses from free and cheap things in the city, looked up on a date the page names, and from places you add. If that isn't enough, one tap turns the question and your answers into a prompt for the AI you like, and its lines come back into the plan. On the PC page, a Gemini key of your own lets an AI write the questions and choose, from the same places only.
 - **Money** is below.
+
+## The map
+
+Paste Google Maps links into **Out**, or share a place from Google Maps to the app, and they appear on a small map of the city: which ones are near each other, how far each is from home, and a route through up to four. A list exported from Google works too.
+
+There is no map service and no API behind it. The full address of a place in Google Maps contains its position, and the page reads it there. Short links have to be opened first. The phone app does that, by asking Google where the link leads, and the PC gets the answer through sync. If a link gives only an address, the place is put in the middle of its district and drawn with a dashed line. The map uses the district names from before the changes of 2025, because most people still do.
 
 ## Money
 
@@ -98,7 +104,7 @@ The creature on the ledge is a *thạch sùng*, the house gecko that lives on ne
 
 ## Privacy
 
-Tasks, lists, spending and habits stay on the device. There is no tracking and no server of its own. A prompt leaves only when you send it, to the app you choose. If you give the PC page a Gemini key, Google gets your question about going out, your answers, your area and the list of places in that tab, and nothing else. The key stays in that browser, outside the backup and the sync file. The app goes online to read this repository and see whether there's an update.
+Tasks, lists, spending and habits stay on the device. There is no tracking and no server of its own. A prompt leaves only when you send it, to the app you choose. If you give the PC page a Gemini key, Google gets your question about going out, your answers, your area and the list of places in that tab, and nothing else. The key stays in that browser, outside the backup and the sync file. The app goes online to read this repository and see whether there's an update. When you add a Google Maps link that doesn't say where it leads, the app opens that link at Google, without an account. The code is in [`Follow.java`](src/main/java/vn/nhip/ngay/Follow.java).
 
 Sync is off until you turn it on. It then keeps one file in a private GitHub repository that belongs to you, and refuses a public one. The file isn't encrypted, so anyone you let into that repository can read it. If you allow it, the phone adds the titles and times of the next seven days of your calendar, so that the PC can plan around them. Calendar entries themselves travel through the phone's own calendar account, as they always do.
 
@@ -126,8 +132,8 @@ The page syncs while it's open. If both devices change things while offline, bot
 |---|---|
 | `page/` | Everything you see: one HTML file, its signature, and a note on the latest version |
 | `index.html`, `sw.js`, `manifest.webmanifest` | The website, made from the page by `sign.sh` |
-| `src/main/` | The Android side: reminders, the gate, widgets, calendar, updates, sync |
-| `tests/` | A simulated day, a morning's questions, a week with its money, visitors and seasons, the shopping rooms, a stand-in for Google, a growing house, and two devices out of touch, run in Chrome with a stand-in phone |
+| `src/main/` | The Android side: reminders, the gate, widgets, calendar, updates, sync, Maps links |
+| `tests/` | A simulated day, a morning's questions, a week with its money, visitors and seasons, the shopping rooms, places on a map, stand-ins for Google, a growing house, and two devices out of touch, run in Chrome with a stand-in phone |
 | `build.sh` | Builds the app with plain tools, without Gradle or Android Studio |
 | `sign.sh` | Signs a new page and refreshes the website |
 
@@ -142,4 +148,4 @@ The signing key isn't here, and shouldn't be. Without one, `build.sh` makes a ne
 
 ## Thanks
 
-The lettering is [Phudu](https://github.com/duongtrtype/DTPhudu), inspired by Vietnamese street signs, and [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro). Both are under the SIL Open Font License, included in `fonts/`. The code was written with Claude.
+The lettering is [Phudu](https://github.com/duongtrtype/DTPhudu), inspired by Vietnamese street signs, and [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro). Both are under the SIL Open Font License, included in `fonts/`. The outlines on the map are simplified from the Viet Nam administrative boundaries of OCHA, by way of [geoBoundaries](https://www.geoboundaries.org/), under [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/). The code was written with Claude.

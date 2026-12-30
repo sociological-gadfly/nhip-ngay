@@ -57,7 +57,19 @@ public class Main extends Activity {
         });
         web.getSettings().setBlockNetworkLoads(true); // the page itself never goes online
         setContentView(web);
+        if (b == null) take(getIntent());
         show();
+    }
+
+    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); take(i); }
+
+    /** Text shared from another app waits here until the page asks for it. */
+    private void take(Intent i) {
+        if (i == null || !Intent.ACTION_SEND.equals(i.getAction()) || (i.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return;
+        CharSequence s = i.getCharSequenceExtra(Intent.EXTRA_TEXT);
+        if (s == null) return;
+        String old = Keep.box(this).getString("shared", ""), all = (old.isEmpty() ? "" : old + "\n") + s;
+        Keep.box(this).edit().putString("shared", all.length() > 8000 ? all.substring(0, 8000) : all).commit();
     }
 
     private void show() {
@@ -165,6 +177,42 @@ public class Main extends Activity {
             runOnUiThread(new Runnable() {
                 @Override public void run() { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "Send to")); }
             });
+        }
+
+        /** Text shared to this app, once. */
+        @JavascriptInterface public String shared() {
+            String s = Keep.box(c).getString("shared", "");
+            if (!s.isEmpty()) Keep.box(c).edit().remove("shared").commit();
+            return s;
+        }
+
+        /** Opens a page in whichever app the phone uses for it. */
+        @JavascriptInterface public void open(final String url) {
+            if (!url.startsWith("https://")) return;
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (android.content.ActivityNotFoundException e) { Log.w("nhip", e); }
+                }
+            });
+        }
+
+        /** Asks Google where a Maps link leads (Follow.java) and tells the page. */
+        @JavascriptInterface public void follow(final String id, final String url) {
+            new Thread() {
+                @Override public void run() {
+                    String s = "{}";
+                    try {
+                        String[] a = Follow.go(url);
+                        JSONObject o = new JSONObject().put("url", a[0]).put("hit", a[1]).put("title", a[2]);
+                        if (!a[3].isEmpty()) o.put("net", Integer.parseInt(a[3]));
+                        s = o.toString();
+                    } catch (Exception e) { Log.w("nhip", e); }
+                    final String out = s;
+                    runOnUiThread(new Runnable() {
+                        @Override public void run() { if (web != null) web.evaluateJavascript("window.__follow&&window.__follow(" + JSONObject.quote(id) + "," + JSONObject.quote(out) + ")", null); }
+                    });
+                }
+            }.start();
         }
 
         @JavascriptInterface public void askBell() {
