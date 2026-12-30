@@ -18,16 +18,19 @@ It was made for one person and one phone. It isn't for sale and it isn't trying 
 - **Routines, one at a time.** It offers them from what you say matters and from what you already repeat.
 - **Focus, with a gate.** A timer with your own lengths. If you allow it, a screen slides over the apps you find distracting until the session ends.
 - **Water.** A count of today's glasses, with a gentle reminder.
+- **Shopping and money.** A shopping list, one question a week about what the money is for, and a look back each month.
 - **Robo friends.** Ready-written prompts for whichever AI you use.
 - **Widgets.** The focus timer and the water counter work from the Home screen.
 
-A timeline, charts, a shopping list with a payday, and a calendar tidy-up are there too, switched off. More > **Hidden extras** brings them back.
+A timeline, charts and a calendar tidy-up are there too, switched off. More > **Extras** brings them back.
 
 ## The morning questions
 
 The first time you open the app on a day, it asks three short questions, each with choices and an **Other** for your own words. Suggestions follow at once. **Not today** closes them, and they stay away in the evening and while you're working.
 
-The suggestions come from your own lists first: what was left open, what waits without a date, and what you keep coming back to. Only then come small ideas. A tired day gets fewer and smaller ones, and a day that is already full is told so.
+The second question offers nine sides of life: research and writing, teaching and work, body, home and money, languages and learning, people, making and culture, nature, and quiet. The spread is borrowed from the nine domains of Bhutan's Gross National Happiness, as a compass and not as a creed. There is no index here, and nobody is measured. If one side has had no room for two weeks, one suggestion may come from it.
+
+The suggestions come from your own lists first: what was left open, what waits without a date, and what you keep coming back to. Only then come small ideas, about a hundred of them, chosen by the time you have, the season, and the kinds you tend to finish. **See all ideas** opens the whole list. A tired day gets fewer and smaller ones, and a day that is already full is told so.
 
 What you add or turn down is noted, along with what became of it. On the first opening of a new week, the app looks back in a sentence, and the next suggestions start from there. What you turn down stays away for two weeks. What stays open more than once comes back smaller. There are no scores, because the point is to choose on purpose. More > **What you chose** shows the notes.
 
@@ -46,6 +49,26 @@ Every few finished things, you choose one of three pieces. A finished thing is a
 - Plants grow a little with every focus session.
 - Whatever has arrived stays. There are no coins, no streaks, nothing to buy, and nobody to compare with.
 
+## The terrace
+
+Upstairs is a terrace with a trellis, two benches and a steel water tank. It isn't filled by counting. There are twelve small things to do with nature, each done once, such as putting out water for the birds or finding out where the rain goes on your street. Each grows one plant, asks one question, and keeps your answer with the plant. Some wait for their season.
+
+## The visitors
+
+Now and then somebody stands outside the house. Each visitor stands for a side of life that has had little room lately, and brings one invitation: the neighbour has too many mangoes, the traveller asks the way in a language you half know, the cat has found a warm tile. You can say yes or not today. Nobody sulks. More > **What you chose** keeps a guest book. Visitors can be switched off in Settings.
+
+## The seasons
+
+![Late December, Tết, May, a July afternoon, mid-autumn, and the terrace when everything has grown](docs/seasons.png)
+
+The house stands in southern Vietnam, and so does its year. The grass yellows in the hot months, flame trees flower in May, and from May to November it rains on some afternoons. Before Tết there is a kumquat and a yellow mai tree, and before mid-autumn there are star lanterns. The lunar calendar is reckoned for Vietnam's own time zone, by Hồ Ngọc Đức's method, so Tết falls on the right day even in the years when China's falls on another. The moon has its true phase. The weather follows the calendar, not a forecast.
+
+## Money
+
+Once a week the app asks what you'd like to spend on and roughly how much. It shares the budget out, partly by what the last four weeks went on, leaves a tenth free, and suggests something for each part, from your shopping list where it can. You keep or drop each one.
+
+Write down what you pay for in one line, such as `Coffee with a friend 45k`. It is sorted by its words, and `#name` sorts it yourself or makes a new category. A priced thing ticked off the shopping list counts as spent. Each month then has a look back: where the money went, and how much of the plan went where you meant it to. It gives no advice about saving or investing, and going past the plan is stated, not scolded.
+
 ## The gate
 
 A timer that you can ignore is only a clock. While you focus, the gate covers games, social media, video and shopping apps, and you can change that list. Its screen offers two ways on: back to work, or end the session, in which case nothing grows and nothing is taken away. Breaks are free. Calls, messages and everything else stay open.
@@ -54,7 +77,7 @@ It needs two permissions that Android makes you switch on by hand, to see which 
 
 ## Robo friends
 
-These are the AI assistants you already talk to. The app has no chat of its own and no key to one. It keeps eighteen prompts at the foot of the Home page: two for the day and the week, and four each for research and writing, teaching and work, the body, and home, errands and money. Pick one, fill in the brackets, and send it to the AI you like. Most of them ask for the answer as task lines, which you can paste back.
+These are the AI assistants you already talk to. The app has no chat of its own and no key to one. It keeps nineteen prompts at the foot of the Home page: three for the day, the week and the month's spending, and four each for research and writing, teaching and work, the body, and home, errands and money. Pick one, fill in the brackets, and send it to the AI you like. Most of them ask for the answer as task lines, which you can paste back.
 
 It never brings them up by itself.
 
@@ -66,7 +89,7 @@ The creature on the ledge is a *thạch sùng*, the house gecko that lives on ne
 
 ## Privacy
 
-Tasks, lists and habits stay on the device. There is no tracking and no server of its own. A prompt leaves only when you send it, to the app you choose. The app goes online to read this repository and see whether there's an update.
+Tasks, lists, spending and habits stay on the device. There is no tracking and no server of its own. A prompt leaves only when you send it, to the app you choose. The app goes online to read this repository and see whether there's an update.
 
 Sync is off until you turn it on. It then keeps one file in a private GitHub repository that belongs to you, and refuses a public one. The file isn't encrypted, so anyone you let into that repository can read it. If you allow it, the phone adds the titles and times of the next seven days of your calendar, so that the PC can plan around them. Calendar entries themselves travel through the phone's own calendar account, as they always do.
 
@@ -95,7 +118,7 @@ The page syncs while it's open. If both devices change things while offline, bot
 | `page/` | Everything you see: one HTML file, its signature, and a note on the latest version |
 | `index.html`, `sw.js`, `manifest.webmanifest` | The website, made from the page by `sign.sh` |
 | `src/main/` | The Android side: reminders, the gate, widgets, calendar, updates, sync |
-| `tests/` | A simulated day, a morning's questions, a growing house, and two devices out of touch, run in Chrome with a stand-in phone |
+| `tests/` | A simulated day, a morning's questions, a week with its money, visitors and seasons, a growing house, and two devices out of touch, run in Chrome with a stand-in phone |
 | `build.sh` | Builds the app with plain tools, without Gradle or Android Studio |
 | `sign.sh` | Signs a new page and refreshes the website |
 

@@ -15,19 +15,19 @@ async def main():
       await g.add_init_script(NAT);await g.goto("file://"+PAGE);await g.clock.run_for(1200);return g
     vis=lambda g,s:g.is_visible(s);titles=lambda g:I(g,"S.ask.s.filter(x=>!x.k).map(x=>x.t)")
     # first day, nothing known
-    g=await dev("2026-12-30T08:50:00");ok("asks on the first opening",await vis(g,"#ask") and not await vis(g,"#now"));await g.click("#q-0");await g.click("#q-2");await g.click("#q-3");await g.click("#q-3");await g.click("#askNext");await g.click("#q-0")
-    s=await I(g,"S.ask.s");ok(f"tired, an hour, body: {[(x['t'],x['e']) for x in s]}",1<=len(s)<=2 and all(x["a"]==2 and x["e"]<=30 for x in s));a=await titles(g)
+    g=await dev("2026-12-30T08:50:00");ok("asks on the first opening",await vis(g,"#ask") and not await vis(g,"#now") and not await vis(g,"#cash"));await g.click("#q-0");await g.click("#q-2");await g.click("#q-3");await g.click("#q-3");await g.click("#askNext");await g.click("#q-0")
+    s=await I(g,"S.ask.s");ok(f"tired, an hour, body: {[(x['t'],x['e']) for x in s]}",len(s)==3 and all(x["a"]==2 and x["e"]<=60 and x["low"] for x in s) and len({x["kd"] for x in s})==3);a=await titles(g)
     await g.click("#askMore");c=await titles(g);ok("others are others",c and not set(a)&set(c))
     await g.locator("#ask .y").first.click();ok("added for today",await I(g,"todays().length")==1);await g.click("#undo");ok("undo",await I(g,"todays().length")==0 and await I(g,"Object.values(S.goals.get(key())).filter(Boolean).length")==0)
     await g.locator("#ask [data-n]").first.click();
     while await vis(g,"#ask"): await g.locator("#ask .y").first.click()
     ok("closes when all are answered, and says what for: "+(await g.inner_text("#askL")).replace("\n"," "),"body" in await g.inner_text("#askL") and await vis(g,"#now"))
-    await asyncio.sleep(.6);await g.reload();await g.clock.run_for(1200);ok("asks once a day",not await vis(g,"#ask"))
+    await asyncio.sleep(1.5);await g.reload();await g.clock.run_for(1200);ok("asks once a day",not await vis(g,"#ask"))
     await g.click("#askGo");await g.click("#q-o");await g.fill("#askT","mệt");await g.click("#askF button");await g.click("#q-o");await g.fill("#askT","Call the landlord 10m #home");await g.press("#askT","Enter");await g.click("#q-o");await g.fill("#askT","2h");await g.click("#askF button")
     s=await I(g,"S.ask.s");ok(f"own words lead: {[(x['t'],x['e'],x.get('tag')) for x in s]}",s[0]["t"]=="Call the landlord" and s[0]["e"]==10);await g.click("#askDone")
     await g.click("#dAI summary");await g.click("#p-0");t=await g.input_value("#pr");ok("prompt carries the answers","mệt" in t and "Call the landlord" in t and "{" not in t)
     # evening, or work in hand: no questions
-    g=await dev("2026-12-30T21:00:00");ok("quiet in the evening",not await vis(g,"#ask") and not await vis(g,"#askL"))
+    g=await dev("2026-12-30T21:00:00");await g.evaluate("0");ok("quiet in the evening",not await vis(g,"#ask") and not await vis(g,"#askL"))
     # a week behind her
     sd={"meta/set":{"wake":"06:00","wind":"22:00","brk":50,"care":[],"no":[],"cal":False},"meta/ask":{"d":"2026-12-26","st":"done"},"tasks/n1":{"title":"Draft the abstract","mins":60,"due":"2027-01-01","at":1},"tasks/n3":{"title":"Buy a lamp","mins":30,"at":2}}
     for d in ["2026-12-28","2026-12-29","2026-12-31"]: sd["days/"+d]={"d":d,"i":{"b"+d[-2:]:{"t":"Read the archive","g":"research","e":30,"a":25,"o":"z"+d[-2:],"at":D(d,10)}}}

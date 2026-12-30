@@ -12,13 +12,13 @@ async def main():
     async def dev(seed=None,when=t0,dark=False,w=412):
       c=await b.new_context(viewport={"width":w,"height":892},timezone_id="Asia/Ho_Chi_Minh",color_scheme="dark" if dark else "light");g=await c.new_page();g.on("pageerror",lambda e:print("ERR",e));await g.clock.install(time=when)
       if seed: await g.add_init_script("if(!sessionStorage.s)sessionStorage.s="+json.dumps(json.dumps({"store":json.dumps(seed),"taken":"[]","bell":True,"cal":False})))
-      await g.add_init_script(NAT);await g.goto("file://"+PAGE);await g.clock.run_for(1200);await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);return g
+      await g.add_init_script(NAT);await g.goto("file://"+PAGE);await g.clock.run_for(1200);await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);await g.evaluate("document.querySelector('#cashNo')?.click()");await g.clock.run_for(300);return g
     g=await dev();T=lambda i:g.inner_text(i);ok=lambda n,c:print("ok " if c else "BAD",n)
     async def finish(n):
       for i in range(n): await g.fill("#box",f"Thing {i} 5m today");await g.press("#box","Enter");await g.locator("#today .ck").first.click()
     kept=lambda:I(g,'[...S.home.keys()].sort().join()');ok("house on the first page",await g.is_visible("#house") and await g.is_visible("#now"))
-    ok("extras hidden",not any([await g.is_visible(x) for x in ["#strip","#rhy","#n-shop","#dTidy"]]));ok("tells how far: "+await T("#prog"),"3 more things" in await T("#prog"))
-    await finish(3);ok("told on the third: "+await T("#tmsg"),"waiting at home" in await T("#tmsg"));ok("three to choose from",await g.locator("#gift button").count()==3);a=await T("#gift");await asyncio.sleep(.6);await g.reload();await g.clock.run_for(1200);ok("same three after a reload",a==await T("#gift"))
+    ok("extras hidden",not any([await g.is_visible(x) for x in ["#strip","#rhy","#dTidy"]]));ok("tells how far: "+await T("#prog"),"3 more things" in await T("#prog"))
+    await finish(3);ok("told on the third: "+await T("#tmsg"),"waiting at home" in await T("#tmsg"));ok("three to choose from",await g.locator("#gift button").count()==3);a=await T("#gift");await asyncio.sleep(1.5);await g.reload();await g.clock.run_for(1200);ok("same three after a reload",a==await T("#gift"))
     await g.locator("#gift button").first.click();ok("chosen: "+await T("#tmsg"),await I(g,'S.home.size')==1 and not await g.locator("#gift button").count());one=await kept()
     await g.click("#undo");ok("undo brings the choice back",await g.locator("#gift button").count()==3 and await I(g,'S.home.size')==0);await g.locator("#gift button").nth(1).click();one=await kept()
     await finish(2);ok("not too soon: "+await T("#prog"),await g.locator("#gift button").count()==0 and "1 more thing" in await T("#prog"));await finish(1);ok("then again",await g.locator("#gift button").count()==3)

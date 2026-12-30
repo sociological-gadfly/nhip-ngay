@@ -35,7 +35,7 @@ async def main():
           s,x=hub.call(r.request.headers.get("authorization","")[7:],r.request.url.split("/repos/me/box")[1],r.request.post_data or "","pc")
           await (r.abort() if s==0 else r.fulfill(status=s,body=x,headers={"access-control-allow-origin":"*","content-type":"application/json"}))
         await c.route("https://api.github.com/**",route);await g.goto(f"http://127.0.0.1:{srv.server_port}/index.html");await g.add_style_tag(content="".join(f"body:not(#z):not(#z) .{c}:not([hidden]){{display:revert!important}}" for c in("day","home","shop","more"))+"#nav{display:none}")
-      await g.clock.run_for(1200);await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);return g
+      await g.clock.run_for(1200);await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);await g.evaluate("document.querySelector('#cashNo')?.click()");await g.clock.run_for(300);return g
     async def wait(*gs):
       for _ in range(3):
         for g in gs: await g.clock.run_for(32000);await g.wait_for_timeout(150)
