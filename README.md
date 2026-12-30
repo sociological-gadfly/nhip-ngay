@@ -69,7 +69,7 @@ The tab has four rooms. None of them sells anything.
 
 - **Food** plans a week of one-pot and steamed Vietnamese dishes for a budget. You say how many meals, how many people, what's already at home and what to leave out. Each dish covers two meals, ingredients are shared so that little is thrown away, and what the plan doesn't need stays in your pocket. There are 24 dishes with three-step methods. Prices are from Saigon in late December 2026, a ~ marks a guess, and a price you correct on the list is used the next time. It plans by budget and variety, and counts no calories.
 - **Things** asks six questions about something you're thinking of buying, then says what it looks like: a need, a good want to save for, or not yet. "Not yet" waits thirty days and asks once more. You have the last word. It can also start from what bothers you at home, with the answer that costs nothing first.
-- **Out** lists free and cheap things to do in the city, each with its source and closing date. Past ones drop out. The app can't search the web, so it writes the question for your AI, and takes the answer back.
+- **Out** lists free and cheap things to do in the city, each with its source and closing date. Past ones drop out. For new finds it writes a question for your AI and takes the answer back. On the PC page there is also a trial of **Find something now**, which searches with a Gemini key of your own.
 - **Money** is below.
 
 ## Money
@@ -98,7 +98,7 @@ The creature on the ledge is a *thạch sùng*, the house gecko that lives on ne
 
 ## Privacy
 
-Tasks, lists, spending and habits stay on the device. There is no tracking and no server of its own. A prompt leaves only when you send it, to the app you choose. The app goes online to read this repository and see whether there's an update.
+Tasks, lists, spending and habits stay on the device. There is no tracking and no server of its own. A prompt leaves only when you send it, to the app you choose. **Find something now** sends Google the area and the words you typed, and nothing from your lists. Its key stays in that browser, outside the backup and the sync file, and what it finds is shown but not saved. The app goes online to read this repository and see whether there's an update.
 
 Sync is off until you turn it on. It then keeps one file in a private GitHub repository that belongs to you, and refuses a public one. The file isn't encrypted, so anyone you let into that repository can read it. If you allow it, the phone adds the titles and times of the next seven days of your calendar, so that the PC can plan around them. Calendar entries themselves travel through the phone's own calendar account, as they always do.
 
@@ -127,7 +127,7 @@ The page syncs while it's open. If both devices change things while offline, bot
 | `page/` | Everything you see: one HTML file, its signature, and a note on the latest version |
 | `index.html`, `sw.js`, `manifest.webmanifest` | The website, made from the page by `sign.sh` |
 | `src/main/` | The Android side: reminders, the gate, widgets, calendar, updates, sync |
-| `tests/` | A simulated day, a morning's questions, a week with its money, visitors and seasons, the shopping rooms, a growing house, and two devices out of touch, run in Chrome with a stand-in phone |
+| `tests/` | A simulated day, a morning's questions, a week with its money, visitors and seasons, the shopping rooms, a stand-in for Google, a growing house, and two devices out of touch, run in Chrome with a stand-in phone |
 | `build.sh` | Builds the app with plain tools, without Gradle or Android Studio |
 | `sign.sh` | Signs a new page and refreshes the website |
 

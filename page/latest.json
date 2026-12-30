@@ -1,6 +1,6 @@
 {
-  "build": 10,
-  "note": "Shopping now plans meals for a budget, tells needs from wants, and lists free things to do. Also fixes a button whose words couldn't be seen.",
+  "build": 11,
+  "note": "For the PC page: a test of searching the web for cafés and free events. Nothing changes on the phone.",
   "app": 6,
   "appNote": "It adds the gate, which covers distracting apps while you focus.",
   "needs": 4
