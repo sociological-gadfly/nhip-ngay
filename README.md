@@ -69,7 +69,7 @@ The tab has four rooms. None of them sells anything.
 
 - **Food** plans a week of one-pot and steamed Vietnamese dishes for a budget. You say how many meals, how many people, what's already at home and what to leave out. Each dish covers two meals, ingredients are shared so that little is thrown away, and what the plan doesn't need stays in your pocket. There are 24 dishes with three-step methods. Prices are from Saigon in late December 2026, a ~ marks a guess, and a price you correct on the list is used the next time. It plans by budget and variety, and counts no calories.
 - **Things** asks six questions about something you're thinking of buying, then says what it looks like: a need, a good want to save for, or not yet. "Not yet" waits thirty days and asks once more. You have the last word. It can also start from what bothers you at home, with the answer that costs nothing first.
-- **Out** lists free and cheap things to do in the city, each with its source and closing date. Past ones drop out. For new finds it writes a question for your AI and takes the answer back. On the PC page there is also a trial of **Find something now**, which searches with a Gemini key of your own.
+- **Out** is a conversation. You say what you'd like, in your own words. A few multiple-choice questions come back, each with room for another answer, and then up to three plans for this week or next, each on a day when the place is open. It chooses from free and cheap things in the city, each with its source, and from places you add. Buttons open the reviews in Google Maps, or the same search on TikTok and Threads. On the PC page, a Gemini key of your own lets an AI write the questions and choose, from the same places only.
 - **Money** is below.
 
 ## Money
@@ -98,7 +98,7 @@ The creature on the ledge is a *thạch sùng*, the house gecko that lives on ne
 
 ## Privacy
 
-Tasks, lists, spending and habits stay on the device. There is no tracking and no server of its own. A prompt leaves only when you send it, to the app you choose. **Find something now** sends Google the area and the words you typed, and nothing from your lists. Its key stays in that browser, outside the backup and the sync file, and what it finds is shown but not saved. The app goes online to read this repository and see whether there's an update.
+Tasks, lists, spending and habits stay on the device. There is no tracking and no server of its own. A prompt leaves only when you send it, to the app you choose. If you give the PC page a Gemini key, Google gets your question about going out, your answers, your area and the list of places in that tab, and nothing else. The key stays in that browser, outside the backup and the sync file. The app goes online to read this repository and see whether there's an update.
 
 Sync is off until you turn it on. It then keeps one file in a private GitHub repository that belongs to you, and refuses a public one. The file isn't encrypted, so anyone you let into that repository can read it. If you allow it, the phone adds the titles and times of the next seven days of your calendar, so that the PC can plan around them. Calendar entries themselves travel through the phone's own calendar account, as they always do.
 

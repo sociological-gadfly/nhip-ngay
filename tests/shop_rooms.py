@@ -1,4 +1,4 @@
-# The Shopping tab: meals for a budget, need or want, and going out.
+# The Shopping tab: meals for a budget, and need or want.
 import os,tempfile,shutil,asyncio,json,datetime,re
 from playwright.async_api import async_playwright
 HERE=os.path.dirname(os.path.abspath(__file__));PAGE=os.path.join(HERE,"..","page","index.html");CHROME=shutil.which("google-chrome") or shutil.which("chromium")
@@ -37,20 +37,6 @@ async def main():
     await think("Desk lamp 450k",[2,0,0,1,0,0]);await g.click("#wv-want");await g.locator("#wishL [data-m=aside]").click();ok("saving: "+(await T(g,"#wishL small")).strip(),"50.000 ₫ of 450.000 ₫" in await T(g,"#wishL") and await I(g,"spent2(weekOf(key())).c.save")==50000);await g.click("#undo");ok("undo",await I(g,"spent2(weekOf(key())).c.save")==None)
     await think("Chair 700k",[0,1,0,0,0,0]);await g.click("#wv-need");ok("a need goes on the list",await I(g,"wants().some(i=>i.n=='Chair'&&i.c=='home')"));await g.click("#tb-3");await shot(g,"g3");ok("the trouble first, three answers",await g.locator("#trb li").count()==3);await g.click("#tx-0");ok("a free answer becomes a task",await I(g,"todays().some(t=>/west window/.test(t.title))"));await g.click("#tx-2");ok("buying goes through the questions","Quiet standing fan".lower() in (await T(g,"#wishQ")).lower() or "A quiet standing fan" in await T(g,"#wishQ"))
     st=json.loads(await g.evaluate("__s.store"));h=await dev("2027-02-02T09:00:00",st);await h.click("#r-things");ok("after thirty days it asks","Do you still want it?" in await T(h,"#wishL"));await h.locator("#wishL li:has-text('Rug') [data-m=go]").click();ok("and lets go",not "Rug" in await T(h,"#wishL"))
-    # out
-    await g.click("#r-out");l=await I(g,"outs().map(x=>x.n)");ok(f"{len(l)} finds, three shown",await g.locator("#outL li").count()==3);await shot(g,"g4");await h.click("#r-out");l2=await I(h,"outs().map(x=>x.n)");ok(f"past ones are gone: {len(l2)}",len(l2)<len(l) and "Design With Nature Now" not in l2)
-    d=await I(g,"FINDS.map(x=>[x.n,goDay(x),x.f,x.t,(x.x||[]).includes(dt(goDay(x)).getDay())])");ok("planned only when open",all(not q[4] and (not q[2] or q[2]<=q[1]<=q[3]) for q in d));n=await g.locator("#outL b").first.inner_text();await g.locator("#outL [data-a=plan]").first.click();q=await I(g,"[...S.tasks.values()].filter(t=>/^Go to/.test(t.title)).map(t=>[t.title,t.due])");ok(f"planned: {q}",len(q)==1 and "on your list for" in await T(g,"#outL"))
-    x="""Here are some finds:
-| Type | Name | Place | When | Price | Why | Link |
-|---|---|---|---|---|---|---|
-Café | **Luia** | Độc Lập, Quận 3 | any | 40k-70k | plain and bright | https://example.com/a
-- Event | Old maps | 12 Lý Tự Trọng | 3/1-20/1 | free | small room, good maps | [link](https://example.com/b)
-Event | Long gone | Somewhere | 1/12-5/12 | free | over | https://example.com/c
-Event | <img src=x onerror=alert(1)> | A | 9/1 | 50.000đ | b | javascript:alert(1)
-Enjoy!"""
-    await g.fill("#outT",x);await g.click("#outAdd");f=await I(g,"[...S.out.values()].filter(x=>x.n).map(x=>[x.k,x.n,x.f||'',x.t||'',x.p,x.u])");print("  ",f);ok("three taken, the old one not",len(f)==3 and f[1][2:5]==["2027-01-03","2027-01-20",0] and f[0][4]==40 and f[2][5]=="");ok("nothing runs from it",await g.locator("#outL img").count()==0)
-    await g.locator("#outL li:has-text('Luia') [data-a=no]").click();ok("no means no",not "Luia" in await T(g,"#outL"));await g.locator("#outL li:has-text('Old maps') [data-a=plan]").click();await I(g,"done([...S.tasks.values()].find(t=>/Old maps/.test(t.title)).id)");ok("asks if it was worth it","Worth going back" in await T(g,"#outL"));await g.locator("#outL li:has-text('Old maps') [data-a=again]").click()
-    await g.fill("#area","Chợ Lớn");await g.press("#area","Tab");await g.click("#outGo");ok("the question names the area","near Chợ Lớn" in await g.evaluate("__s.shared"))
     ok("no sideways scroll",await g.evaluate("document.documentElement.scrollWidth-innerWidth")==0)
     await b.close()
 asyncio.run(main())
