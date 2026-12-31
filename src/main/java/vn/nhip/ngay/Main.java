@@ -44,6 +44,38 @@ public class Main extends Activity {
     private static final String BELL = "android.permission.POST_NOTIFICATIONS";
     private static WeakReference<Main> shown = new WeakReference<Main>(null);
     private WebView web;
+    private static final String FINE = "android.permission.ACCESS_FINE_LOCATION", COARSE = "android.permission.ACCESS_COARSE_LOCATION";
+    private static final int WHERE = 61;
+    private boolean finding;
+
+    private void here(final String json) {
+        finding = false;
+        if (web != null) web.evaluateJavascript("window.__here&&window.__here(" + org.json.JSONObject.quote(json) + ")", null);
+    }
+
+    private void find() {
+        if (finding) return;
+        finding = true;
+        final android.location.LocationManager m = (android.location.LocationManager) getSystemService(LOCATION_SERVICE);
+        final android.location.LocationListener l = new android.location.LocationListener() {
+            public void onLocationChanged(android.location.Location at) {
+                m.removeUpdates(this);
+                if (finding) here("{\"la\":" + at.getLatitude() + ",\"ln\":" + at.getLongitude() + "}");
+            }
+            public void onStatusChanged(String p, int s, android.os.Bundle b) { }
+            public void onProviderEnabled(String p) { }
+            public void onProviderDisabled(String p) { }
+        };
+        boolean asked = false;
+        try {
+            for (String p : new String[] { "network", "gps" })
+                if (m.isProviderEnabled(p)) { m.requestSingleUpdate(p, l, getMainLooper()); asked = true; }
+        } catch (SecurityException | IllegalArgumentException e) { Log.w("nhip", e); }
+        if (!asked) { here("{\"why\":\"off\"}"); return; }
+        web.postDelayed(new Runnable() {
+            public void run() { if (finding) { m.removeUpdates(l); here("{}"); } }
+        }, 20000);
+    }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -97,6 +129,12 @@ public class Main extends Activity {
     @Override protected void onDestroy() { if (web != null) { web.destroy(); web = null; } super.onDestroy(); }
 
     @Override public void onRequestPermissionsResult(int code, String[] names, int[] grants) {
+        if (code == WHERE) {
+            boolean yes = false;
+            for (int g : grants) yes |= g == 0;
+            if (yes) find(); else here("{\"why\":\"off\"}");
+            return;
+        }
         if (code == 1 && grants.length > 0 && grants[0] != PackageManager.PERMISSION_GRANTED && !shouldShowRequestPermissionRationale(names[0])) settings();
         js("__perm");
     }
@@ -184,6 +222,16 @@ public class Main extends Activity {
             String s = Keep.box(c).getString("shared", "");
             if (!s.isEmpty()) Keep.box(c).edit().remove("shared").commit();
             return s;
+        }
+
+        /** Where the phone is, once, only when the page's button asks. The page keeps it in memory. */
+        @JavascriptInterface public void locate() {
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    if (checkSelfPermission(FINE) != 0 && checkSelfPermission(COARSE) != 0) requestPermissions(new String[] { FINE, COARSE }, WHERE);
+                    else find();
+                }
+            });
         }
 
         /** Opens a page in whichever app the phone uses for it. */

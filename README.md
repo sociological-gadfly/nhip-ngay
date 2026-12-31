@@ -34,7 +34,7 @@ The suggestions come from your own lists first: what was left open, what waits w
 
 What you add or turn down is noted, along with what became of it. On the first opening of a new week, the app looks back in a sentence, and the next suggestions start from there. What you turn down stays away for two weeks. What stays open more than once comes back smaller. There are no scores, because the point is to choose on purpose. More > **What you chose** shows the notes.
 
-All of this is worked out on the device, by rules you can read in `page/index.html`. No AI is involved unless you switch on **More > External tools** and tap **Ask my robo-friend**, which hands your answers to the AI you like and takes its task lines back.
+All of this is worked out on the device, by rules you can read in `page/index.html`. No AI is involved unless you switch on **More > External tools** and send something there yourself.
 
 ## The house
 
@@ -74,7 +74,7 @@ The tab has four rooms. None of them sells anything.
   - **How much cooking?** Survival, Lazy Girl, Functional Adult or Domestic Goddess, for the week or for one day. Your kitchen and the things you never want to do come first, then the mode's limits. The Lazy Girl Index, 0 to 100 for low effort, only sorts what is left. Time nothing needs you costs nothing; stirring you can't leave costs extra. On a full day, or when you say you're tired, the app may offer a lighter dish once. A harder dish earns nothing extra.
   - The effort figures are estimates from the recipes, not measurements.
 - **Things** asks six questions about something you're thinking of buying, then says what it looks like: a need, a good want to save for, or not yet. "Not yet" waits thirty days and asks once more. You have the last word. It can also start from what bothers you at home, with the answer that costs nothing first.
-- **Out** is a conversation. You say what you'd like, in your own words. A few multiple-choice questions come back, each with room for another answer, and then up to three plans for this week or next, each on a day when the place is open. It chooses from free and cheap things in the city, looked up on a date the page names, and from places you add. If that isn't enough, one tap turns the question and your answers into a prompt for the AI you like, and its lines come back into the plan. On the PC page, a Gemini key of your own lets an AI write the questions and choose, from the same places only.
+- **Out** is a conversation. You say what you'd like, in your own words. A few multiple-choice questions come back, each with room for another answer, and then up to three plans for this week or next, each on a day when the place is open. It chooses from free and cheap things in the city, looked up on a date the page names, and from places you add. For fresh events, More > External tools can turn your answers into a prompt for the AI you like and take its lines back; on the PC page a Gemini key of your own can choose from the same places.
 - **Money** is below.
 
 ## The map
@@ -107,6 +107,18 @@ The rooftops are Saigon tube houses, with their water tanks, tangled cables and 
 
 The creature on the ledge is a *thạch sùng*, the house gecko that lives on nearly every wall in Vietnam. It marks the time by walking from morning to night. It doesn't need feeding.
 
+## Going out
+
+Under Shopping, Out. Ask for what you'd like; a few questions come back, then up to three places with a short reason for each.
+
+- **Limits first.** Budget (a price equal to it is in), dates, known opening hours, a free stretch in the calendar, walking or parking where known, and places you've said no to.
+- **Then order.** What it's for and who's coming, what you've liked before in that setting, your visits, distance, value, newness. Choose somewhere you know, somewhere new, or both.
+- **Unknown stays unknown.** A missing price or hour is said, never guessed. Distances are straight lines; travel time is left to Maps.
+- **Your places.** Add them, rate them, say what they're like. Imports don't write over your changes.
+- **Money.** An outing is one entry. If you already wrote it in Money, tap it instead of typing it again.
+- **Location.** A saved home point, or the phone's position when you tap for it (app 1.7). The position isn't stored.
+- **Fresh events and new places** need a search: Maps links, pasted lines, or an AI under More > External tools.
+
 ## What to get next
 
 Under Shopping, Things. The six questions still sort one purchase. Below them, things that compete for the same money are put in order.
@@ -123,7 +135,7 @@ Under Food, Things and Out, each finished meal, purchase or outing can be given 
 
 ## Privacy
 
-Tasks, lists, spending and habits stay on the device. There is no tracking and no server of its own. A prompt leaves only when you send it, to the app you choose. If you give the PC page a Gemini key, Google gets your question about going out, your answers, your area and the list of places in that tab, and nothing else. The key stays in that browser, outside the backup and the sync file. The app goes online to read this repository and see whether there's an update. When you add a Google Maps link that doesn't say where it leads, the app opens that link at Google, without an account. The code is in [`Follow.java`](src/main/java/vn/nhip/ngay/Follow.java).
+Tasks, lists, spending and habits stay on the device. There is no tracking and no server of its own. A prompt leaves only when you send it, to the app you choose. If you give the PC page a Gemini key, Google gets your question about going out, your answers, your area and a list of places, only when you ask it to choose. The key stays in that browser, outside the backup and the sync file. The app goes online to read this repository and see whether there's an update. When you add a Google Maps link that doesn't say where it leads, the app opens that link at Google, without an account. The code is in [`Follow.java`](src/main/java/vn/nhip/ngay/Follow.java).
 
 Sync is off until you turn it on. It then keeps one file in a private GitHub repository that belongs to you, and refuses a public one. The file isn't encrypted, so anyone you let into that repository can read it. If you allow it, the phone adds the titles and times of the next seven days of your calendar, so that the PC can plan around them. Calendar entries themselves travel through the phone's own calendar account, as they always do.
 

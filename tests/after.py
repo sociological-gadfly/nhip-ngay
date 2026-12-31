@@ -107,16 +107,16 @@ async def main():
 
     # tags: rename, merge
     await ph.click("#n-more");await ph.click("#dTags summary");tid=keys(await store(ph),"tags/")[0][5:]
-    await ph.click(f"#tg-{tid}");await ph.fill("#tgN","Shade");await ph.press("#tgN","Enter");await tick(ph)
+    await ph.click(f"#tg-{tid}");await ph.fill("#tgN","Dappled");await ph.press("#tgN","Enter");await tick(ph)
     ok("renamed, old name kept as an alias",(await store(ph))["tags/"+tid]["al"]==["shady"])
-    await ph.fill("#tagQ","shady");await tick(ph,300);ok("search finds the alias",await ph.locator("#tagL li",has_text="Shade").count()==1);await ph.fill("#tagQ","")
+    await ph.fill("#tagQ","shady");await tick(ph,300);ok("search finds the alias",await ph.locator("#tagL li",has_text="Dappled").count()==1);await ph.fill("#tagQ","")
     if await ph.locator("#tgM").count()==0: await ph.click(f"#tg-{tid}")
     await ph.select_option("#tgM","quiet");await tick(ph);await wait();s=await store(pc)
-    ok("merge reaches the other device",s["tags/"+tid]["to"]=="quiet" and "Shade" in s["tags/quiet"]["al"])
+    ok("merge reaches the other device",s["tags/"+tid]["to"]=="quiet" and "Dappled" in s["tags/quiet"]["al"])
 
     # external tools are off until she says so
     n0=len(asked);await room(pc,"out");await pc.fill("#outI","a quiet place this weekend");await pc.click("#outF button");await tick(pc,2000)
-    ok("AI parts hidden",not await pc.is_visible("#goals") and not await pc.is_visible("#dGem") and await pc.locator("#oH").count()==0)
+    ok("AI parts hidden",not await pc.is_visible("#goals") and not await pc.is_visible("#dGem") and not await pc.is_visible("#oH"))
     ok("no request to an AI, even with a saved key",len(asked)==n0==0)
     await pc.click("#n-more");await pc.click("#dExt summary");await pc.click("[data-x=ext]");await tick(pc);ok("and on when she wants them",await pc.is_visible("#dAI summary") and await pc.is_visible("#dGem summary"))
     ok("no sideways scroll",await ph.evaluate("document.documentElement.scrollWidth-innerWidth")<=0)

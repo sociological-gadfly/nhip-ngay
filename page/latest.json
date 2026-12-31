@@ -1,7 +1,7 @@
 {
-  "build": 22,
-  "note": "Things now ranks what to get next from one household envelope, lets one trouble have several ways out, and asks how a purchase turned out after a month. Putting money aside no longer counts as spending.",
-  "app": 7,
-  "appNote": "It opens links, and it takes places you share from Google Maps.",
+  "build": 23,
+  "note": "Out keeps your places, asks how you'll get there, learns what you like for what, and says why it suggests something. Outside AI is now under More.",
+  "app": 8,
+  "appNote": "It can use the phone's location for distances, only when you tap for it.",
   "needs": 4
 }

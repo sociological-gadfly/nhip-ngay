@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="vn.nhip.ngay" android:versionCode="7" android:versionName="1.6">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="vn.nhip.ngay" android:versionCode="8" android:versionName="1.7">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="33" />
     <!-- INTERNET is for Fresh.java, which looks for updates, Sync.java, if the person turns sync on, and Follow.java, which opens the Google Maps links that the person adds. Calendar entries travel by the phone's own calendar account. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.READ_CALENDAR" />
     <uses-permission android:name="android.permission.WRITE_CALENDAR" />
