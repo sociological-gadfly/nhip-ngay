@@ -23,7 +23,7 @@ async def main():
       await I(g,"FINDS.length=0")
       for q in("#askNo","#cashNo"):
         await g.evaluate(f"document.querySelector('{q}')?.click()");await tick(g,300)
-      await g.click("#n-shop");await g.click("#r-out");await tick(g);return g
+      await g.evaluate("__go('shop')");await g.evaluate("__go('tra')");await tick(g);return g
     async def pick(g,a,skip=()): return await I(g,f"outWk=weekOf(key()),outPick({json.dumps(a)},{json.dumps(list(skip))}).map(o=>({{n:o.id?venue(o.id).n:o.t,w:o.w,d:o.d}}))")
     async def rank(g,a): return await I(g,f"(()=>{{const r=ranked({json.dumps(a)},weekOf(key()));return{{l:r.l.map(o=>o.x.n),out:Object.fromEntries(r.dropped.map(o=>[o.x.n,o.out]))}}}})()")
     A=lambda **k:{"q":"",**{key:{"v":v} for key,v in k.items()}}

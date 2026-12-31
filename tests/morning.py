@@ -15,7 +15,7 @@ async def main():
       await g.add_init_script(NAT);await g.goto("file://"+PAGE);await g.clock.run_for(1200);await g.evaluate("""document.querySelector('#dExt').open=true;{const c=document.querySelector('[data-x=ext]');c.checked||c.click()}""");await g.clock.run_for(300);return g
     vis=lambda g,s:g.is_visible(s);titles=lambda g:I(g,"S.ask.s.filter(x=>!x.k).map(x=>x.t)")
     # first day, nothing known
-    g=await dev("2026-12-30T08:50:00");ok("asks on the first opening",await vis(g,"#ask") and not await vis(g,"#now") and not await vis(g,"#cash"));await g.click("#q-0");await g.click("#q-2");await g.click("#q-3");await g.click("#q-3");ok("Next can be read",await g.evaluate("(()=>{const s=getComputedStyle(document.querySelector('#askNext'));return s.color!=s.backgroundColor})()"));await g.click("#askNext");await g.click("#q-0")
+    g=await dev("2026-12-30T08:50:00");ok("asks on the first opening",await vis(g,"#ask") and not await vis(g,"#now") and not await vis(g,"#cash"));await g.click("#q0-0");await g.click("#q1-2");await g.click("#q1-3");await g.click("#q1-3");ok("Next can be read",await g.evaluate("(()=>{const s=getComputedStyle(document.querySelector('#askNext'));return s.color!=s.backgroundColor})()"));await g.click("#q2-0");await g.click("#askNext")
     s=await I(g,"S.ask.s");ok(f"tired, an hour, body: {[(x['t'],x['e']) for x in s]}",len(s)==3 and all(x["a"]==2 and x["e"]<=60 and x["low"] for x in s) and len({x["kd"] for x in s})==3);a=await titles(g)
     await g.click("#askMore");c=await titles(g);ok("others are others",c and not set(a)&set(c))
     await g.locator("#ask .y").first.click();ok("added for today",await I(g,"todays().length")==1);await g.click("#undo");ok("undo",await I(g,"todays().length")==0 and await I(g,"Object.values(S.goals.get(key())).filter(Boolean).length")==0)
@@ -23,7 +23,7 @@ async def main():
     while await vis(g,"#ask"): await g.locator("#ask .y").first.click()
     ok("closes when all are answered, and says what for: "+(await g.inner_text("#askL")).replace("\n"," "),"body" in await g.inner_text("#askL") and await vis(g,"#now"))
     g=await dev("2026-12-30T09:10:00",json.loads(json.loads(await g.evaluate("sessionStorage.s"))["store"]));ok("asks once a day",not await vis(g,"#ask"))
-    await g.click("#askGo");await g.click("#q-o");await g.fill("#askT","mệt");await g.click("#askF button");await g.click("#q-o");await g.fill("#askT","Call the landlord 10m #home");await g.press("#askT","Enter");await g.click("#q-o");await g.fill("#askT","2h");await g.click("#askF button")
+    await g.click("#askGo");await g.click("#q0-o");await g.fill("#askT","mệt");await g.click("#askF button");await g.click("#q1-o");await g.fill("#askT","Call the landlord 10m #home");await g.press("#askT","Enter");await g.click("#q2-o");await g.fill("#askT","2h");await g.click("#askF button");await g.click("#askNext")
     s=await I(g,"S.ask.s");ok(f"own words lead: {[(x['t'],x['e'],x.get('tag')) for x in s]}",s[0]["t"]=="Call the landlord" and s[0]["e"]==10)
     await g.click("#askAI");t=await g.evaluate("__s.shared");ok("prompt carries the answers","mệt" in t and "Call the landlord" in t and "{" not in t);await g.screenshot(path="/tmp/h1.png",full_page=True);await g.fill("#ansA","nothing useful");await g.click("#ansB");ok("odd reply stopped, box stays",await vis(g,"#ansA"));n=await I(g,"S.tasks.size");await g.fill("#ansA","Sure!\nRead one paper 30m today #research\nStretch 10m today #health");await g.click("#ansB");ok("two tasks back, card closed",await I(g,"S.tasks.size")==n+2 and not await vis(g,"#ask"))
     # evening, or work in hand: no questions
@@ -34,13 +34,13 @@ async def main():
     sd["goals/2026-12-29"]={"d":"2026-12-29","i":{"g1":{"t":"Read the archive","a":0,"e":30,"o":"z29","at":1},"g2":{"t":"Draft the abstract","a":0,"e":60,"o":"n1","at":1},"g5":{"t":"Tidy one surface","a":3,"x":1,"at":1}}}
     sd["goals/2026-12-31"]={"d":"2026-12-31","i":{"g3":{"t":"Draft the abstract","a":0,"e":60,"o":"n1","at":1}}}
     g=await dev("2027-01-04T08:00:00",sd);t=await g.inner_text("#ask");ok("Monday looks back: "+t.split("\n")[2],"finished 1" in t and "1 stayed open" in t and "Read the archive" in t)
-    await g.click("#q-2");await g.click("#q-0");await g.click("#q-3");await g.click("#askNext");await g.click("#q-2");s=await I(g,"S.ask.s");print("  ",[(x["t"],x["e"],x["w"]) for x in s]);n=[x["t"] for x in s]
+    await g.click("#q0-2");await g.click("#q1-0");await g.click("#q1-3");await g.click("#q2-2");await g.click("#askNext");s=await I(g,"S.ask.s");print("  ",[(x["t"],x["e"],x["w"]) for x in s]);n=[x["t"] for x in s]
     ok("the twice-left one first, and smaller",n[0]=="Draft the abstract" and s[0]["e"]==30);ok("what keeps coming back, what waits, not what was refused","Read the archive" in n and "Buy a lamp" in n and "Tidy one surface" not in n)
     await g.locator("#ask [data-n]").first.click();ok("No to a leftover moves it to Later, not away",await I(g,"S.tasks.get('n1').due")==None and await I(g,"S.tasks.has('n1')"));await g.locator("#ask .y").first.click();x=await I(g,"todays()[0].title");await g.click("#askDone");await g.locator("#today .ck").first.click()
-    await g.click("#n-more");await g.click("#dGoals summary");t=await g.inner_text("#goalL");print("  ",t.replace("\n"," | ")[:420]);ok("notes finished, open, refused, repeated",x in t.split("Last week")[0] and "Still open: Draft the abstract" in t and "Said no to: Draft the abstract" in t and "Kept coming back: Read the archive" in t)
+    await g.evaluate("__go('khac')");await g.click("#dGoals summary");t=await g.inner_text("#goalL");print("  ",t.replace("\n"," | ")[:420]);ok("notes finished, open, refused, repeated",x in t.split("Last week")[0] and "Still open: Draft the abstract" in t and "Said no to: Draft the abstract" in t and "Kept coming back: Read the archive" in t)
     ok("no sideways scroll",await g.evaluate("document.documentElement.scrollWidth-innerWidth")==0)
     # a running session reaches both widgets' data
-    await g.click("#n-focus");await g.click("#pomGo");await g.clock.run_for(900);w=await g.evaluate("JSON.parse(__s.widget).slice(0,3).map(x=>x.k+' '+x.t)");ok(f"widgets are told: {w}",w[0].startswith("Focus Until") and w[1].startswith("Break") and await g.evaluate("JSON.parse(__s.pom).at>0"))
+    await g.evaluate("__go('uom')");await g.click("#pomGo");await g.clock.run_for(900);w=await g.evaluate("JSON.parse(__s.widget).slice(0,3).map(x=>x.k+' '+x.t)");ok(f"widgets are told: {w}",w[0].startswith("Focus Until") and w[1].startswith("Break") and await g.evaluate("JSON.parse(__s.pom).at>0"))
     await g.evaluate("__pause()");ok("and again on leaving",await g.evaluate("!!JSON.parse(__s.pom).seen"))
     await b.close()
 asyncio.run(main())

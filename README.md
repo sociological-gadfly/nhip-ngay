@@ -16,11 +16,11 @@ It was made for one person and one phone. It isn't for sale and it isn't trying 
 - **One line is enough.** Type `Plan lesson 1h tomorrow 9am #teaching` or `Walk 20m every day`. It understands some Vietnamese too, such as `ngày mai`, `lúc 9h` and `30p`.
 - **One suggestion, with its reason.** After about ten finished tasks it learns which hours suit which work, and when your guesses about time run short.
 - **Routines, one at a time.** It offers them from what you say matters and from what you already repeat.
-- **Focus, with a gate.** A timer with your own lengths. If you allow it, a screen slides over the apps you find distracting until the session ends.
-- **Water.** A count of today's glasses, with a gentle reminder.
+- **Focus, with a gate.** A seed grows in an incubator while you work, for as long as you choose, and becomes a blossom in the Quiet Garden. If you allow it, a screen slides over the apps you find distracting until the session ends.
+- **Water.** A tea tray with exactly as many cups as you mean to drink, with a gentle reminder.
 - **Shopping, before the shop.** A week of meals for a budget, questions that tell a need from a want, free and cheap things to do, and a look at where the money went.
 - **Robo friends.** Ready-written prompts for whichever AI you use.
-- **Widgets.** The focus timer and the water counter work from the Home screen.
+- **Widgets.** The incubator and the tea tray work from the Home screen.
 
 A timeline, charts and a calendar tidy-up are there too, switched off. More > **Extras** brings them back.
 
@@ -38,9 +38,9 @@ All of this is worked out on the device, by rules you can read in `page/index.ht
 
 ## The house
 
-![The house after a month, on a PC](docs/home.png)
+![The rooms, the control room, the study and the Quiet Garden](docs/home.png)
 
-It is a Vietnamese tropical modernist house: a deep concrete roof, a wall of breeze blocks, teak louvres, and a garden that wants to come inside. It starts empty.
+It is a Vietnamese tropical modernist house: a deep concrete roof, a wall of breeze blocks, teak louvres, and a garden that wants to come inside. The front starts empty, and there are rooms behind the door.
 
 Every few finished things, you choose one of three pieces. A finished thing is a task, a focus session, or a day on which you drank as much water as you meant to. The first pieces take three each, later ones up to five.
 
@@ -49,6 +49,29 @@ Every few finished things, you choose one of three pieces. A finished thing is a
 - Plants grow a little with every focus session.
 - Now and then something turns up that you didn't choose. This page won't say what, or when. It follows from what has added up over time, so a bad week costs nothing and a frantic day gains nothing.
 - Whatever has arrived stays. There are no coins, no streaks, nothing to buy, and nobody to compare with.
+
+## The rooms
+
+Three tabs: House, Control room and More. In the house, every room is a door to something.
+
+- **Control room.** Today: what's next, your list, the incubator, the tea tray, and four monitors for body, heart, mind and money. They show what you wrote down, and say "not recorded" where you didn't. No scores.
+- **Study.** Three places in one room. The desk is for work, where someone else is waiting. The research table is for your own questions. The armchair is for languages, novels and curiosity, and nothing on it is ever late. A focus session can start at any of them, and its blossom remembers where. Work has an hour at which it ends: after that, it isn't suggested.
+- **Kitchen.** Meals, the pantry and the food to buy.
+- **Tea room.** Going out, and keepsakes from the days that were good.
+- **Hall.** Everything to buy or solve, for the whole house.
+- **Bedroom.** A short list for winding down, which you choose yourself, and ideas for rest by day. Clothes live here.
+- **Dressing room.** One makeover at a time, in small steps that start from what you own, an outfit from your own wardrobe, and morning and evening care. Nothing about weight.
+- **Terrace.** Below.
+
+Rooms can also hold a list of what you own: books, clothes, skincare and so on, with where it is and when it runs out. It is only worth doing for things you look for.
+
+## The Quiet Garden
+
+Each kind of seed has one tree a year. Every finished session adds a flower or a fruit, whatever its length, and at twelve the tree is full grown; after that come more flowers and young ones beside it. On 1 January the tree stays for good and a new one begins. Stop early and the seedling rests. Nothing wilts.
+
+## The Sunday tapes
+
+On Sunday evening the week is recorded on a small cassette. Side A is what happened, taken from your own entries. Side B is for your words, if you have any. You can leave things out, find an old one by a phrase, copy it, or delete it.
 
 ## The terrace
 
@@ -60,16 +83,16 @@ Now and then somebody stands outside the house. Each visitor stands for a side o
 
 ## The seasons
 
-![Late December, Tết, May, a July afternoon, mid-autumn, and the terrace when everything has grown](docs/seasons.png)
+![Late December, Lunar New Year, May, a July afternoon, mid-autumn, and the terrace on its first day](docs/seasons.png)
 
-The house stands in southern Vietnam, and so does its year. The grass yellows in the hot months, flame trees flower in May, and from May to November it rains on some afternoons. Before Tết there is a kumquat and a yellow mai tree, and before mid-autumn there are star lanterns. The lunar calendar is reckoned for Vietnam's own time zone, by Hồ Ngọc Đức's method, so Tết falls on the right day even in the years when China's falls on another. The moon has its true phase. The weather follows the calendar, not a forecast.
+The house stands in southern Vietnam, and so does its year. The grass yellows in the hot months, flame trees flower in May, and from May to November it rains on some afternoons. Before Tết, the Lunar New Year, there is a kumquat and a yellow mai tree, and before mid-autumn there are star lanterns. The lunar calendar is reckoned for Vietnam's own time zone, by Hồ Ngọc Đức's method, so Tết falls on the right day even in the years when China's falls on another. The moon has its true phase. The weather follows the calendar, not a forecast.
 
 ## Shopping
 
-The tab has four rooms. None of them sells anything.
+Shopping has four parts, each in its own room: Food in the Kitchen, Things in the Hall, Out in the Tea room, and Money in the Control room. None of them sells anything.
 
 - **Food** plans a week of one-pot and steamed Vietnamese dishes for a budget. You say how many meals, how many people, what's already at home and what to leave out. Each dish covers two meals, ingredients are shared so that little is thrown away, and what the plan doesn't need stays in your pocket. There are 34 dishes. Each is labelled traditional, simplified or fusion, with optional flavour steps kept apart, and ten of them have a fuller recipe card: quantities, what done looks like, common mistakes, swaps and storage. A second portion that keeps two days or more is marked “cook once, eat later”. Times are estimates. Prices are from Saigon in late December 2026, a ~ marks a guess, and a price you correct on the list is used the next time. It plans by budget and variety, and counts no calories.
-- **What you have**, under Food: paste or type your pantry, with use-by dates if you like. It suggests dishes, says why and what's missing, and the shopping list leaves out what you own. After cooking, tap Love it, Fine or Not again. Labels such as vegetarian are read from ingredients, so check them.
+- **What you have**, under Food: paste or type your pantry, with use-by dates if you like. Food you tick off the shopping list goes in by itself. It suggests dishes, says why and what's missing, and the shopping list leaves out what you own. After cooking, tap Love it, Fine or Not again. Labels such as vegetarian are read from ingredients, so check them.
 - **Your dishes**, under Food: paste a recipe and plain rules on your device sort it into ingredients and steps. You check it, keep it, change the servings and put the ingredients on your shopping list. With hands-on minutes filled in, the week of meals can pick your dish too. The week also has six Western dishes. Their prices are rough, and several are guesses.
   - **How much cooking?** Survival, Lazy Girl, Functional Adult or Domestic Goddess, for the week or for one day. Your kitchen and the things you never want to do come first, then the mode's limits. The Lazy Girl Index, 0 to 100 for low effort, only sorts what is left. Time nothing needs you costs nothing; stirring you can't leave costs extra. On a full day, or when you say you're tired, the app may offer a lighter dish once. A harder dish earns nothing extra.
   - The effort figures are estimates from the recipes, not measurements.
@@ -118,7 +141,7 @@ The creature on the ledge is a *thạch sùng*, the house gecko that lives on ne
 
 ## Going out
 
-Under Shopping, Out. Ask for what you'd like; a few questions come back, then up to three places with a short reason for each.
+In the Tea room. Ask for what you'd like; a few questions come back, then up to three places with a short reason for each.
 
 - **Limits first.** Budget (a price equal to it is in), dates, known opening hours, a free stretch in the calendar, walking or parking where known, and places you've said no to.
 - **Then order.** What it's for and who's coming, what you've liked before in that setting, your visits, distance, value, newness. Choose somewhere you know, somewhere new, or both.
@@ -130,7 +153,7 @@ Under Shopping, Out. Ask for what you'd like; a few questions come back, then up
 
 ## What to get next
 
-Under Shopping, Things. The six questions still sort one purchase. Below them, things that compete for the same money are put in order.
+In the Hall. The six questions still sort one purchase. Below them, things that compete for the same money are put in order.
 
 - **Order.** Practical use 25, less frustration 25, urgency 20, long-term value 20, looks 10. You can change these; looks always stay below use. Each item shows how its number was reached, mostly from answers already given.
 - **Limits.** Money, space, safety and what has to come first are kept out of the number. Safety goes first; what can't go ahead goes last.
@@ -173,7 +196,7 @@ The page syncs while it's open. If both devices change things while offline, bot
 | `page/` | Everything you see: one HTML file, its signature, and a note on the latest version |
 | `index.html`, `sw.js`, `manifest.webmanifest` | The website, made from the page by `sign.sh` |
 | `src/main/` | The Android side: reminders, the gate, widgets, calendar, updates, sync, Maps links |
-| `tests/` | A simulated day, a morning's questions, a week with its money, visitors and seasons, the shopping rooms, places on a map, the surprises (spoilers), stand-ins for Google, a growing house, and two devices out of touch, run in Chrome with a stand-in phone |
+| `tests/` | A simulated day, a morning's questions, a week with its money, visitors and seasons, the shopping rooms, places on a map, the surprises (spoilers), stand-ins for Google, a growing house and its rooms, and two devices out of touch, run in Chrome with a stand-in phone |
 | `build.sh` | Builds the app with plain tools, without Gradle or Android Studio |
 | `sign.sh` | Signs a new page and refreshes the website |
 

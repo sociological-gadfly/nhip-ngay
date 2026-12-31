@@ -24,7 +24,7 @@ async def main():
       else:
         if seed: await g.add_init_script("if(!sessionStorage.s)sessionStorage.s="+json.dumps(json.dumps({"store":json.dumps(seed),"taken":"[]","bell":True,"cal":False})))
         await g.add_init_script(NAT);await g.goto("file://"+PAGE)
-      await g.clock.run_for(1200);await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);await g.evaluate("document.querySelector('#cashNo')?.click()");await g.clock.run_for(300);return g
+      await g.clock.run_for(1200);await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);await g.evaluate("document.querySelector('#cashNo')?.click()");await g.clock.run_for(300);await g.evaluate("__go('front')");await g.clock.run_for(200);return g
     async def ask(g,q): await g.fill("#outI",q);await g.click("#outF button");await g.wait_for_timeout(300)
     async def shot(g,n): await g.clock.run_for(8000);await g.screenshot(path=f"/tmp/{n}.png",full_page=True)
     import datetime as D
@@ -42,7 +42,7 @@ async def main():
     for i in range(10): await I(g,"glass()")
     await I(g,"render()");ok("ten glasses in a day don't count as ten",await F(g)==[]);await g.close()
     g=await dev(seed=past(2));f=await F(g);ok(f"one turns up, not all at once: {f}",len(f)==1);ok("and the house only hints",await vis(g,"#luck") and "different" in await T(g,"#luck") and await I(g,"luckAt([...S.found.keys()][0])[3]") not in await g.inner_text("body"));await shot(g,"l1");await I(g,"render()");ok("still one",len(await F(g))==1)
-    await g.click("#lkGo");ok("looked at",await g.locator("#luck svg [data-f]").count()>=1);await shot(g,"l2");await g.click("#lkOk");await I(g,"render()");ok("not a second on the same day",len(await F(g))==1 and not await vis(g,"#luck"));await g.click("#n-more");ok("kept under More",await vis(g,"#dLuck"));await g.click("#dLuck summary");ok("with its story",len(await T(g,"#luckL"))>30);await g.click("#n-day")
+    await g.click("#lkGo");ok("looked at",await g.locator("#luck svg [data-f]").count()>=1);await shot(g,"l2");await g.click("#lkOk");await I(g,"render()");ok("not a second on the same day",len(await F(g))==1 and not await vis(g,"#luck"));await g.evaluate("__go('khac')");ok("kept under More",await vis(g,"#dLuck"));await g.click("#dLuck summary");ok("with its story",len(await T(g,"#luckL"))>30);await g.evaluate("__go('front')")
     await I(g,"S.days.clear(),S.water.clear(),render()");ok("nothing leaves, whatever happens",len(await F(g))==1);await g.close()
     # totals
     g=await dev(seed=past(30,glasses=30,pom=24,skip=range(10,18)));s=await I(g,"luckSum()");ok(f"a day counts four hours and eight glasses at most: {s}",s["f"]==22*4 and s["w"]==22*8 and s["d"]==22 and s["b"]==22 and s["r"]==1);await g.close()

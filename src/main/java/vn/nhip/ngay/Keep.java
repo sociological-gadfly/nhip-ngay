@@ -196,7 +196,10 @@ final class Keep {
         boolean live = p[0] > 0 && now < p[2];
         JSONObject w = obj(c, "water");
         try {
-            JSONObject o = new JSONObject().put("at", live ? 0 : now).put("f", w.optLong("f", 25)).put("b", w.optLong("b", 5));
+            JSONObject was = obj(c, "pom"), o = new JSONObject().put("at", live ? 0 : now).put("f", w.optLong("f", 25)).put("b", w.optLong("b", 5));
+            String seed = w.optString("seed", "mai");
+            /* stopped early, the seedling rests; started again, it is the same one */
+            if (live && now < p[1]) o.put("r", was.optString("s", seed)); else if (!live) o.put("s", was.optString("r", seed));
             take(c, live ? new JSONObject().put("k", "stop") : new JSONObject().put("k", "pom").put("f", o.getLong("f")).put("b", o.getLong("b")));
             box(c).edit().putString("pom", o.toString()).commit();
         } catch (JSONException e) { Log.w("nhip", e); }
@@ -217,7 +220,10 @@ final class Keep {
         boolean on = p[0] > 0 && now < p[1], rest = !on && p[0] > 0 && now < p[2];
         long end = on ? p[1] : p[2];
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.focus);
-        v.setTextViewText(R.id.k, on ? "Focus" : rest ? "Break" : "Ready to focus");
+        JSONObject o = obj(c, "pom");
+        boolean asleep = !on && !rest && !o.optString("r").isEmpty();
+        String seed = on || rest ? o.optString("s", "mai") : asleep ? o.optString("r") : obj(c, "water").optString("seed", "mai");
+        v.setTextViewText(R.id.k, on ? "Let it grow" : rest ? "Break" : asleep ? "The seed can wait" : "Ready to focus");
         v.setViewVisibility(R.id.t, on || rest ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.n, on || rest ? View.GONE : View.VISIBLE);
         v.setTextViewText(R.id.n, obj(c, "water").optLong("f", 25) + " min");
@@ -225,9 +231,9 @@ final class Keep {
             v.setBoolean(R.id.t, "setCountDown", true);
             v.setChronometer(R.id.t, android.os.SystemClock.elapsedRealtime() + end - now, null, true);
         } else v.setChronometer(R.id.t, android.os.SystemClock.elapsedRealtime(), null, false);
-        int third = on ? (int) Math.min(2, (now - p[0]) * 3 / (p[1] - p[0])) : rest ? 3 : 0;
-        v.setImageViewResource(R.id.i, new int[]{R.drawable.grow0, R.drawable.grow1, R.drawable.grow2, R.drawable.grow3}[third]);
-        v.setTextViewText(R.id.d, on ? "Stop" : rest ? "Skip" : "Start");
+        int third = on ? (int) Math.min(2, (now - p[0]) * 3 / Math.max(1, p[1] - p[0])) : rest ? 3 : 0;
+        v.setImageViewBitmap(R.id.i, Art.pod(seed, asleep ? 2 : third, asleep));
+        v.setTextViewText(R.id.d, on ? "Stop" : rest ? "Skip" : asleep ? "Plant" : "Start");
         v.setOnClickPendingIntent(R.id.d, tap(c, POM, 30));
         v.setOnClickPendingIntent(android.R.id.background, open(c));
         wm.updateAppWidget(who, v);
@@ -240,9 +246,10 @@ final class Keep {
         if (ids == null || ids.length == 0) return;
         long[] w = water(c);
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.water);
-        v.setTextViewText(R.id.t, w[0] + " of " + w[1]);
-        v.setTextViewText(R.id.k, w[0] >= w[1] ? "Water, enough for today" : "Glasses of water");
-        v.setProgressBar(R.id.p, (int) w[1], (int) Math.min(w[0], w[1]), false);
+        v.setTextViewText(R.id.t, w[0] + " / " + w[1]);
+        v.setContentDescription(R.id.t, w[0] + " of " + w[1] + " glasses");
+        v.setTextViewText(R.id.k, w[0] >= w[1] ? "Enough for today" : "Glasses today");
+        v.setImageViewBitmap(R.id.i, Art.tray(w[1], w[0]));
         v.setOnClickPendingIntent(R.id.d, done(c, "~w", 31));
         v.setOnClickPendingIntent(android.R.id.background, open(c));
         wm.updateAppWidget(who, v);

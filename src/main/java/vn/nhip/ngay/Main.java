@@ -122,6 +122,14 @@ public class Main extends Activity {
         if (m != null) m.js("__resume");
     }
 
+    /** Back goes one view back inside the page, and leaves the app only when the page has nowhere to go. */
+    @Override public void onBackPressed() {
+        if (web == null) { finish(); return; }
+        web.evaluateJavascript("!!(window.__back&&window.__back())", new android.webkit.ValueCallback<String>() {
+            @Override public void onReceiveValue(String went) { if (!"true".equals(went)) moveTaskToBack(true); }
+        });
+    }
+
     @Override protected void onResume() { super.onResume(); shown = new WeakReference<Main>(this); web.onResume(); js("__resume"); }
 
     @Override protected void onPause() { js("__pause"); shown.clear(); super.onPause(); }

@@ -1,7 +1,7 @@
 {
-  "build": 25,
-  "note": "Recipes now say what there is to chop, peel and wash, show easier ways, and suggest fiddly dishes less. Set what you'd rather not do under My kitchen and my limits.",
-  "app": 8,
-  "appNote": "It can use the phone's location for distances, only when you tap for it.",
+  "build": 26,
+  "note": "The house has rooms now, with a control room, a quiet garden and the Sunday tapes. Everything you had has moved in with you.",
+  "app": 9,
+  "appNote": "The widgets show the tea tray and the incubator, and Back goes one view back.",
   "needs": 4
 }

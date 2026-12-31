@@ -48,7 +48,7 @@ async def main():
     async def store(g): return json.loads(await g.evaluate("window.Native?Native.load():localStorage.getItem('nhip')") or "{}")
     keys=lambda s,p:sorted(k for k in s if k.startswith(p))
     spends=spends_
-    async def room(g,r): await g.click("#n-shop");await g.click(f"#r-{r}");await tick(g,300)
+    async def room(g,r): await g.evaluate("__go('shop')");await g.evaluate("__go('"+{"food":"bep","things":"sanh","out":"tra","money":"tien"}[r]+"')");await tick(g,300)
     async def openA(g,r,name):
       await room(g,r);h=g.locator(f"#aw-{r} li",has_text=name).first.locator("[data-aw=open]")
       if await h.get_attribute("aria-expanded")!="true": await h.click();await tick(g,300)
@@ -57,13 +57,13 @@ async def main():
     # old data, then one tap
     g=await dev(True,OLD);s=await store(g)
     ok("old records unchanged",all(s.get(k)==v for k,v in OLD.items()));ok("nothing made up",not keys(s,"after/") and not keys(s,"tags/"))
-    await room(g,"food");ok("an old rating shows",await g.locator("#aw-food li",has_text="Thịt kho trứng").count()==1)
-    await g.click("#n-day");await g.locator("#today li",has_text="Cook").locator(".ck").click();await tick(g);s=await store(g)
+    await room(g,"food");ok("an old rating shows",await g.locator("#aw-food li",has_text="Caramel pork and eggs").count()==1)
+    await g.evaluate("__go('may')");await g.locator("#today li",has_text="Cook").locator(".ck").click();await tick(g);s=await store(g)
     ok("one tap completes, no record",not keys(s,"after/") and "tasks/c1" not in s);ok("cooking adds no expense",list(spends(s))==["sabc"])
     await room(g,"food");ok("eggs worked out from the recipe","About 6 left" in await g.inner_text("#panL"))
 
     # filling it in, then changing it a week later
-    n="Trứng sốt cà chua";await openA(g,"food",n)
+    n="Eggs in tomato sauce";await openA(g,"food",n)
     await tap(g,"#aw-food [data-aw=l][data-v='2']");await tap(g,"#aw-food [data-aw=tag][data-v=tasty]")
     await g.fill("#awFind","Cay xè");await g.press("#awFind","Enter");await tick(g)
     await g.fill("#awNote","less salt");await tick(g,2000)
@@ -79,7 +79,7 @@ async def main():
     await openA(g,"things","Desk lamp");await tap(g,"#aw-things [data-aw=s][data-v='4']");await tap(g,"#aw-things [data-aw=again][data-v='0']")
     await g.fill("#awCost","400k");await g.press("#awCost","Tab");await tick(g);s=await store(g)
     ok("price corrected in place",list(spends(s))==["sabc"] and spends(s)["sabc"]["p"]==400000 and "p" not in s["after/t_sabc"])
-    await g.click("#n-day");await g.fill("#box","Go to Tao Đàn Park today");await g.press("#box","Enter");await tick(g);await g.locator("#today li",has_text="Tao Đàn").locator(".ck").click();await tick(g)
+    await g.evaluate("__go('may')");await g.fill("#box","Go to Tao Đàn Park today");await g.press("#box","Enter");await tick(g);await g.locator("#today li",has_text="Tao Đàn").locator(".ck").click();await tick(g)
     await openA(g,"out","Tao Đàn")
     for v in("50k","60k"): await g.fill("#awCost",v);await g.press("#awCost","Tab");await tick(g)
     s=await store(g);m=[k for k in spends(s) if k.startswith("a_")]
@@ -101,7 +101,7 @@ async def main():
     for x,who in((ph,"phone"),(pc,"pc")): v=spends(await store(x));ok(f"ticked again, still counted once ({who})",len(v)==1 and list(v.values())[0]["p"]==180000)
 
     # two devices offline
-    await ph.click("#n-day");await ph.fill("#box","Go to Gia Định Park today");await ph.press("#box","Enter");await ph.fill("#box","Go to Tao Đàn Park today");await ph.press("#box","Enter");await tick(ph)
+    await ph.evaluate("__go('may')");await ph.fill("#box","Go to Gia Định Park today");await ph.press("#box","Enter");await ph.fill("#box","Go to Tao Đàn Park today");await ph.press("#box","Enter");await tick(ph)
     for n in("Gia Định","Tao Đàn"): await ph.locator("#today li",has_text=n).locator(".ck").click();await tick(ph)
     await wait();hub.down={"phone","pc"}
     await openA(ph,"out","Gia Định");await tap(ph,"#aw-out [data-aw=s][data-v='5']");await ph.fill("#awFind","shady");await ph.press("#awFind","Enter");await tick(ph)
@@ -113,7 +113,7 @@ async def main():
     ok("one record for each outing",len(keys(a,"after/"))==2);ok("the same new tag is one tag",len(keys(a,"tags/"))==1)
 
     # tags: rename, merge
-    await ph.click("#n-more");await ph.click("#dTags summary");tid=keys(await store(ph),"tags/")[0][5:]
+    await ph.evaluate("__go('khac')");await ph.click("#dTags summary");tid=keys(await store(ph),"tags/")[0][5:]
     await ph.click(f"#tg-{tid}");await ph.fill("#tgN","Dappled");await ph.press("#tgN","Enter");await tick(ph)
     ok("renamed, old name kept as an alias",(await store(ph))["tags/"+tid]["al"]==["shady"])
     await ph.fill("#tagQ","shady");await tick(ph,300);ok("search finds the alias",await ph.locator("#tagL li",has_text="Dappled").count()==1);await ph.fill("#tagQ","")
@@ -125,8 +125,8 @@ async def main():
     n0=len(asked);await room(pc,"out");await pc.fill("#outI","a quiet place this weekend");await pc.click("#outF button");await tick(pc,2000)
     ok("AI parts hidden",not await pc.is_visible("#goals") and not await pc.is_visible("#dGem") and not await pc.is_visible("#oH"))
     ok("no request to an AI, even with a saved key",len(asked)==n0==0)
-    await pc.click("#n-more");await pc.click("#dExt summary");await pc.click("[data-x=ext]");await tick(pc);ok("and on when she wants them",await pc.is_visible("#dAI summary") and await pc.is_visible("#dGem summary"))
+    await pc.evaluate("__go('khac')");await pc.click("#dExt summary");await pc.click("[data-x=ext]");await tick(pc);ok("and on when she wants them",await pc.is_visible("#dAI summary") and await pc.is_visible("#dGem summary"))
     ok("no sideways scroll",await ph.evaluate("document.documentElement.scrollWidth-innerWidth")<=0)
-    await openA(g,"food","Trứng sốt cà chua");await g.locator("#aw-food").screenshot(path="/tmp/after.png")
+    await openA(g,"food","Eggs in tomato sauce");await g.locator("#aw-food").screenshot(path="/tmp/after.png")
     await b.close()
 asyncio.run(main())

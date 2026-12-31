@@ -11,7 +11,7 @@ async def main():
     await g.add_init_script(NAT);await g.goto("file://"+PAGE);await g.wait_for_timeout(1200)
     for q in ("#askNo","#cashNo"): await g.evaluate(f"document.querySelector('{q}')?.click()")
     J=lambda x:g.evaluate("x=>window.__t(x)",x)
-    await g.click("#n-shop");await g.click("#r-food")
+    await g.evaluate("__go('shop')");await g.evaluate("__go('bep')")
     await g.fill("#panIn","🥚 eggs 6, tofu tomorrow\n- 1/2 onion\n300g pork mince by tomorrow; khoai tây 500g\nbơ lạt hsd 1/1/2020");await g.click("#panGo")
     l=await J("pantry().map(p=>[p.q,p.u,p.n,p.x?gap(p.x):null])");print(json.dumps(l,ensure_ascii=False));ok("messy paste",len(l)==6 and l[2]==["1/2","","onion",None] and l[1][3]==1 and l[3][3]==1 and l[3][2]=="pork mince" and l[5][3]<0)
     ok("expired isn't counted",await J("!('bolat' in panHave())"))

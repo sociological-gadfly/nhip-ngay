@@ -28,7 +28,7 @@ async def main():
       c=await b.new_context(viewport={"width":412,"height":892},timezone_id="Asia/Ho_Chi_Minh");g=await c.new_page();g.on("pageerror",lambda e:print("ERR",e));await g.clock.install(time=datetime.datetime.fromisoformat(when+"+07:00"))
       await g.add_init_script("if(!sessionStorage.s)sessionStorage.s="+json.dumps(json.dumps({"store":json.dumps(seed),"taken":"[]","bell":True,"cal":False})))
       await g.add_init_script(NAT);await g.goto("file://"+PAGE);await g.clock.run_for(1200)
-      await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);await g.evaluate("document.querySelector('#cashNo')?.click()");await g.clock.run_for(300);await g.click("#n-shop");await g.click("#r-things");await tick(g);return g
+      await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);await g.evaluate("document.querySelector('#cashNo')?.click()");await g.clock.run_for(300);await g.evaluate("__go('shop')");await g.evaluate("__go('sanh')");await tick(g);return g
     async def tick(g,ms=900): await g.clock.run_for(ms);await g.wait_for_timeout(60)
     async def store(g): return json.loads(await g.evaluate("__s.store"))
     spends=spends_

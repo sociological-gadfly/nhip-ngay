@@ -24,19 +24,19 @@ async def main():
       else:
         if seed: await g.add_init_script("if(!sessionStorage.s)sessionStorage.s="+json.dumps(json.dumps({"store":json.dumps(seed),"taken":"[]","bell":True,"cal":False})))
         await g.add_init_script(NAT);await g.goto("file://"+PAGE)
-      await g.clock.run_for(1200);await g.evaluate("""document.querySelector('#dExt').open=true;{const c=document.querySelector('[data-x=ext]');c.checked||c.click()}""");await g.clock.run_for(300);await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);await g.evaluate("document.querySelector('#cashNo')?.click()");await g.clock.run_for(300);await g.click("#n-shop");await g.click("#r-out");return g
+      await g.clock.run_for(1200);await g.evaluate("""document.querySelector('#dExt').open=true;{const c=document.querySelector('[data-x=ext]');c.checked||c.click()}""");await g.clock.run_for(300);await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);await g.evaluate("document.querySelector('#cashNo')?.click()");await g.clock.run_for(300);await g.evaluate("__go('shop')");await g.evaluate("__go('tra')");return g
     async def ask(g,q): await g.fill("#outI",q);await g.click("#outF button");await g.wait_for_timeout(300)
     async def shot(g,n): await g.clock.run_for(8000);await g.screenshot(path=f"/tmp/{n}.png",full_page=True)
     # the app's own questions, on the phone
     g=await dev();ok("one question box, the rest folded away",await vis(g,"#outI") and not await vis(g,"#outL") and not await vis(g,"#mpP") and not await vis(g,"#dGem"));await shot(g,"o1")
-    await ask(g,"Somewhere with a friend, not too dear");ok("doesn't ask who: "+await T(g,"#outC h2"),"do you good" in (await T(g,"#outC h2")).lower());await g.click("#outC [data-v=cafe]");await g.click("#outC [data-v=art]");await shot(g,"o2");await g.click("#oN");ok("then what it's for","FOR" in (await T(g,"#outC h2")).upper());await g.click("#outC [data-v=any]")
+    await ask(g,"Somewhere with a friend, not too dear");ok("doesn't ask who: "+await T(g,"#outC h2"),"in the mood for" in (await T(g,"#outC h2")).lower());await g.click("#outC [data-v=cafe]");await g.click("#outC [data-v=art]");await shot(g,"o2");await g.click("#oN");ok("then what it's for","FOR" in (await T(g,"#outC h2")).upper());await g.click("#outC [data-v=any]")
     ok("then when",'WHEN' in (await T(g,"#outC h2")).upper() and "Who" not in await T(g,"#outC"));await g.click("#outC [data-v='0']");await g.click("#outC [data-v='1']");await g.click("#oN");await g.click("#oO");await g.fill("#oT","about 60k");await g.click("#oF button");ok("then how she'll get there","GET THERE" in (await T(g,"#outC h2")).upper());await g.click("#outC [data-v=moto]");await g.click("#outC [data-v='0']");ok("asks where home is, once",await vis(g,"#oT") and not await vis(g,"#oO"));await g.fill("#oT","Quận 3");await g.press("#oT","Enter")
     s=await I(g,"ow().s");print("  ",[(x["id"] or x["t"],x["d"],x["w"]) for x in s]);ok("a plan of two or three",2<=len(s)<=3);ok("weekend days only",all(x["d"] in("2027-01-02","2027-01-03") for x in s));ok("within 60k, and art",all((x["p"] or 0)<=60 and "art" in x["g"] for x in await I(g,"ow().s.filter(x=>x.id).map(s=>{const x=outs().find(o=>o.id==s.id);return {p:x.p,g:tagsOf(x)}})")))
     ok("a café to look for, near home",any(not x["id"] and x["l"]=="quán cà phê Quận 3" for x in s));await shot(g,"o3")
     n=await g.locator("#outC [data-a=yes]").count();await g.locator("#outC [data-a=yes]").first.click();await g.locator("#outC [data-a=no]").first.click();q=await I(g,"[...S.tasks.values()].map(t=>[t.title,t.due])");ok(f"one added on its day: {q}",len(q)==1 and q[0][1] in("2027-01-02","2027-01-03") and "On your list" in await T(g,"#outC"))
     await g.click("#oM");s2=await I(g,"ow().s");ok("others are others, what was added stays",s2[0]["k"]==1 and not {x["id"] for x in s2 if x.get("k")!=1 and x["id"]}&{x["id"] for x in s if x["id"]})
     await g.click("#ow-N");ok("next week starts empty",await T(g,"#outC")=="" and await vis(g,"#oe-0"));await g.click("#oe-1");ok("‘free this weekend’ doesn't ask when or the cost","of 4" in await T(g,"#outC"));await g.click("#outC [data-v=any]");await g.click("#outC [data-v=any]");await g.click("#outC [data-v='2']");await g.click("#outC [data-v='3']");await g.click("#outC [data-v=flex]");s=await I(g,"ow().s.map(x=>[x.id,x.d,x.id&&outs().find(o=>o.id==x.id).p])");ok(f"free, next weekend: {s}",s and all(x[1] in("2027-01-09","2027-01-10") and not x[2] for x in s))
-    await g.click("#ow-T");ok("this week is still there","On your list" in await T(g,"#outC"));await g.locator("#outC [data-web]").first.click();ok("a search can be sent on",(await g.evaluate("__s.shared")).startswith("https://www.google.com/maps/search/"));t0=await I(g,"S.tasks.size");await ask(g,"what should I cook");ok("cooking goes to Food: "+await T(g,"#tmsg"),"Food" in await T(g,"#tmsg") and await vis(g,"#mealGo"));await g.click("#r-out")
+    await g.click("#ow-T");ok("this week is still there","On your list" in await T(g,"#outC"));await g.locator("#outC [data-web]").first.click();ok("a search can be sent on",(await g.evaluate("__s.shared")).startswith("https://www.google.com/maps/search/"));t0=await I(g,"S.tasks.size");await ask(g,"what should I cook");ok("cooking goes to Food: "+await T(g,"#tmsg"),"Food" in await T(g,"#tmsg") and await vis(g,"#mealGo"));await g.evaluate("__go('tra')")
     ok("no sideways scroll",await g.evaluate("document.documentElement.scrollWidth-innerWidth")==0)
     # every mix of answers gives a plan that keeps to them
     r=await I(g,"""(()=>{let bad=0,none=0,n=0;const K=OKIND.map(k=>[k[0]]).concat([["any"],["cafe","green"]]);for(const w of [weekOf(key()),wkAdd(weekOf(key()),1),wkAdd(weekOf(key()),4)]){outWk=w;for(const kind of K)for(const when of [[0],[1],[2],[3],[0,1]])for(const pay of [0,1,2,3]){n++;const s=outPick({kind:{v:kind},when:{v:when},pay:{v:pay},who:{v:0},far:{v:1}});if(!s.length)none++;if(s.length>3)bad++;for(const x of s){const d=dt(x.d).getDay();if(!winDays(w).includes(x.d)||!when.some(i=>i==0?d==6:i==1?d==0:d>0&&d<6))bad++;const o=x.id&&outs().find(y=>y.id==x.id);if(o&&((o.p||0)>[0,50,150,1e9][pay]||o.x?.includes(d)||o.t&&x.d>o.t||o.f&&x.d<o.f))bad++;if(pay==0&&!x.id&&/café/.test(x.t))bad++}}}outWk=weekOf(key());return [n,bad,none]})()""");ok(f"answers tried, broken, empty: {r}",r[1]==0)
@@ -48,22 +48,22 @@ async def main():
       if "Reply with the word" in t: return 200,"yes"
       ids=[x["id"] for x in json.loads(t[t.index("as JSON:")+8:t.index("Choose at most")])];return 200,{"picks":[{"id":ids[0],"day":"2027-01-02","why":"Slow, and indoors."},{"id":"b-invented","day":"2027-01-02","why":"x"},{"id":ids[1],"day":"2030-01-01","why":"y"}],"ideas":[{"title":"Look for a café with a garden","day":"2027-01-03","why":"z","search":"cà phê sân vườn Quận 3"}]}
     async def setup(f):
-      g=await dev(google=f,w=1000);await g.click("#n-more");await g.click("#dGem summary");await g.fill("#gemK",KEY);await g.click("#gemF button");await g.wait_for_timeout(400);return g
+      g=await dev(google=f,w=1000);await g.evaluate("__go('khac')");await g.click("#dGem summary");await g.fill("#gemK",KEY);await g.click("#gemF button");await g.wait_for_timeout(400);return g
     async def plan(g,q):
-      await g.click("#n-shop");await ask(g,q)
+      await g.evaluate("__go('shop')");await ask(g,q)
       for i in range(12):
         if await I(g,"ow().st")!="q": break
         await g.clock.run_for(300);await g.locator("#outC .ch button[data-v]").last.click()
         if await g.locator("#oN").count(): await g.click("#oN")
     async def choose(g):
-      await g.click("#n-more")
+      await g.evaluate("__go('khac')")
       if not await vis(g,"#gemGo"): await g.click("#dGem summary")
-      await g.click("#gemGo");await g.wait_for_timeout(500);await g.click("#n-shop")
-    g=await dev(google=good,w=1000);await g.click("#n-more");await g.click("#dGem summary");await g.fill("#gemK","short");await g.click("#gemF button");ok("odd key stopped",not g.calls);await g.fill("#gemK",KEY);await g.click("#gemF button");await g.wait_for_timeout(400);ok("key kept after one plain request",len(g.calls)==1 and await I2(g,KEY))
+      await g.click("#gemGo");await g.wait_for_timeout(500);await g.evaluate("__go('shop')")
+    g=await dev(google=good,w=1000);await g.evaluate("__go('khac')");await g.click("#dGem summary");await g.fill("#gemK","short");await g.click("#gemF button");ok("odd key stopped",not g.calls);await g.fill("#gemK",KEY);await g.click("#gemF button");await g.wait_for_timeout(400);ok("key kept after one plain request",len(g.calls)==1 and await I2(g,KEY))
     await plan(g,"something slow this week");ok("asking going out sends nothing to an AI",len(g.calls)==1)
     await choose(g);t=await T(g,"#outC");ok("only real places, on open days, and an idea named as one",await g.locator("#outC li").count()==3 and "b-invented" not in t and "an idea, not a checked place" in t and "2030" not in t);await shot(g,"o5")
     ok("no search tool, key in the header only",not any(x[3] for x in g.calls) and all(x[1]==KEY and KEY not in x[0]+x[2] for x in g.calls));ok("links open Google Maps, and no social media",await g.locator("#outC a[href^='https://www.google.com/maps/']").count()>=1 and await g.locator("#outC a[href*=tiktok],#outC a[href*=threads]").count()==0)
-    s=await g.evaluate("localStorage.getItem('nhip')");ok("the key isn't in the lists",KEY not in s and KEY not in await g.content());await g.click("#n-more")
+    s=await g.evaluate("localStorage.getItem('nhip')");ok("the key isn't in the lists",KEY not in s and KEY not in await g.content());await g.evaluate("__go('khac')")
     if not await vis(g,"#gemX"): await g.click("#dGem summary")
     await g.click("#gemX");ok("and can be forgotten",await g.evaluate("localStorage.getItem('nhip-gem')")==None)
     # when the AI fails, the plan stays as it was

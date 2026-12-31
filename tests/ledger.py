@@ -19,7 +19,7 @@ async def main():
       await g.add_init_script(NAT);await g.goto("file://"+PAGE);await tick(g,1200)
       for q in("#askNo","#cashNo"):
         await g.evaluate(f"document.querySelector('{q}')?.click()");await tick(g,300)
-      await g.click("#n-shop");await g.click("#r-money");await tick(g);return g
+      await g.evaluate("__go('shop')");await g.evaluate("__go('tien')");await tick(g);return g
     async def store(g): return json.loads(await g.evaluate("__s.store"))
     spent=lambda g:I(g,"bookMemo=null,sumBy([...book().values()].flatMap(o=>Object.values(o))).n")
     bal=lambda g:I(g,"bookMemo=null,Object.fromEntries([...balances()].map(([k,v])=>[S.acct.get(k).n,v]))")

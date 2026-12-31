@@ -3,7 +3,7 @@ import os,shutil
 HERE=os.path.dirname(os.path.abspath(__file__));PAGE=os.path.join(HERE,"..","page","index.html");CHROME=shutil.which("google-chrome") or shutil.which("chromium")
 import asyncio,json,datetime
 from playwright.async_api import async_playwright
-NAT='''(()=>{const st=window.__s=JSON.parse(sessionStorage.s||'{"store":"{}","taken":"[]","bell":false,"cal":false}');const k=()=>sessionStorage.s=JSON.stringify(st);
+NAT='''(()=>{try{localStorage['nhip-view']??='may'}catch{}const st=window.__s=JSON.parse(sessionStorage.s||'{"store":"{}","taken":"[]","bell":false,"cal":false}');const k=()=>sessionStorage.s=JSON.stringify(st);
 window.Native={load:()=>st.store,save:t=>{st.store=t;k()},remind:t=>{st.remind=t;k()},widget:t=>{st.widget=t;k()},taken:()=>{const v=st.taken;st.taken="[]";k();return v},state:()=>JSON.stringify({bell:st.bell,cal:st.cal}),askBell(){st.bell=true;k();__perm()},askCal(){st.cal=true;k();__perm()},copy:t=>{st.clip=t;k()},addWidget:()=>true,bar(){},alive(){st.alive=(st.alive||0)+1;k()},check(now){st.checks=(st.checks||0)+1;setTimeout(()=>__update(JSON.stringify(st.fresh||{state:"none"})),50)},update(){st.updated=true;k()},downloads(){},shop(){},calendars:()=>"[]",
 calendar:(a,b)=>JSON.stringify(st.cal?[{id:"9-1",status:"confirmed",summary:"Sample call",start:{dateTime:"2026-12-30T10:00:00+07:00"},end:{dateTime:"2026-12-30T11:30:00+07:00"}},{id:"9-2",status:"confirmed",summary:"All day thing",start:{date:"2026-12-30"},end:{date:"2026-12-31"}}]:[])}})()'''
 async def main():

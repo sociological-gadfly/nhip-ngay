@@ -22,7 +22,7 @@ async def main():
     ok("a fiddly dish loses more than a simple one",await I("prepCost('chagio',meal())>prepCost('canhrong',meal())+15"))
     t=await I("prepBox('gahapsa')+prepBox('tomhap')");ok("shortcuts say the cost and keep the safety lines","may cost more" in t and "done when" in t and "wash the scissors" in t and "Don't rinse raw" in t)
     ok("done-when lines are all still there",await I("DISH.filter(d=>CARD[d[0]]?.d).length")>=25)
-    await g.click("#n-shop");await g.clock.run_for(900)
+    await g.evaluate("__go('shop')");await g.clock.run_for(900)
     await g.evaluate("window.__t(\"room='food',putM('meal',{...meal(),d:['canhchua','nammhap']}),openD='canhchua',render()\")");await g.clock.run_for(900)
     await g.evaluate("for(const i of['rP-canhchua','dEff']){const e=document.getElementById(i);if(e)e.open=true}");await g.clock.run_for(300)
     ok("the recipe shows it",await g.locator("#rP-canhchua").count()==1 and "chop 3" in await g.inner_text("#rP-canhchua"))
