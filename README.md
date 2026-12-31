@@ -107,6 +107,16 @@ The rooftops are Saigon tube houses, with their water tanks, tangled cables and 
 
 The creature on the ledge is a *thạch sùng*, the house gecko that lives on nearly every wall in Vietnam. It marks the time by walking from morning to night. It doesn't need feeding.
 
+## What to get next
+
+Under Shopping, Things. The six questions still sort one purchase. Below them, things that compete for the same money are put in order.
+
+- **Order.** Practical use 25, less frustration 25, urgency 20, long-term value 20, looks 10. You can change these; looks always stay below use. Each item shows how its number was reached, mostly from answers already given.
+- **Limits.** Money, space, safety and what has to come first are kept out of the number. Safety goes first; what can't go ahead goes last.
+- **Envelope.** You put money in and may save some for one thing. Money put aside isn't spending. It is counted once, when the thing is bought and you write what you paid.
+- **Troubles.** Write your own, with several ways out: tidy, reuse, borrow, repair, second-hand or new.
+- **A month later.** One line asks whether it has been useful, satisfying, sturdy and worth it. Two or more answers about one kind of thing nudge that kind a little; nothing is ruled out.
+
 ## Afterwards
 
 Under Food, Things and Out, each finished meal, purchase or outing can be given a verdict, tags and a note. Nothing asks for it, and one tap still finishes a task. Money stays in one place: cooking from the pantry is shown as an estimate, never as a second expense.
