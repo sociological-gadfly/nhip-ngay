@@ -1,6 +1,6 @@
 {
-  "build": 24,
-  "note": "Money now has a ledger: accounts, income, transfers, refunds, splits and editing. Old Put aside entries no longer count as spending. Update the phone and the PC together.",
+  "build": 25,
+  "note": "Recipes now say what there is to chop, peel and wash, show easier ways, and suggest fiddly dishes less. Set what you'd rather not do under My kitchen and my limits.",
   "app": 8,
   "appNote": "It can use the phone's location for distances, only when you tap for it.",
   "needs": 4

@@ -83,6 +83,10 @@ Paste Google Maps links into **Out**, or share a place from Google Maps to the a
 
 There is no map service and no API behind it. The full address of a place in Google Maps contains its position, and the page reads it there. Short links have to be opened first. The phone app does that, by asking Google where the link leads, and the PC gets the answer through sync. If a link gives only an address, the place is put in the middle of its district and drawn with a dashed line. The map uses the district names from before the changes of 2025, because most people still do.
 
+## Preparation
+
+Recipes say what there is to chop, peel and wash, and show easier ways, such as scissors, ready-cut or minced, with a note when that may cost more. Dishes with more work before the heat are suggested less. Under My kitchen and my limits you choose which jobs count. The lists are estimates from the recipes, not timed.
+
 ## Money
 
 Once a week the app asks what you'd like to spend on and roughly how much. It shares the budget out, partly by what the last four weeks went on, leaves a tenth free, and suggests something for each part, from your shopping list where it can. You keep or drop each one.
