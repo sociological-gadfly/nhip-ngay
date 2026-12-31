@@ -1,6 +1,13 @@
 # Several useful things, one envelope: is the order explainable, are the limits kept, and is money counted once?
 import os,shutil,asyncio,json,datetime,re
 from playwright.async_api import async_playwright
+def spends_(s):
+    o={k:v for d in s if d.startswith("spend/") for k,v in s[d]["i"].items() if v}
+    for d,v in s.items():
+        if not d.startswith("tx/"): continue
+        o.pop(d[3:],None)
+        if not v.get("del") and v.get("k") in("out","save"): o[d[3:]]={**v,"p":v["a"]}
+    return o
 HERE=os.path.dirname(os.path.abspath(__file__));PAGE=os.path.join(HERE,"..","page","index.html");CHROME=shutil.which("google-chrome") or shutil.which("chromium")
 NAT=re.search(r"NAT='''(.*?)'''",open(os.path.join(HERE,"basics.py")).read(),re.S).group(1)
 def ok(n,c): print(("ok  " if c else "BAD ")+n)
@@ -24,7 +31,7 @@ async def main():
       await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);await g.evaluate("document.querySelector('#cashNo')?.click()");await g.clock.run_for(300);await g.click("#n-shop");await g.click("#r-things");await tick(g);return g
     async def tick(g,ms=900): await g.clock.run_for(ms);await g.wait_for_timeout(60)
     async def store(g): return json.loads(await g.evaluate("__s.store"))
-    spends=lambda s:{k:v for d in s if d.startswith("spend/") for k,v in s[d]["i"].items() if v}
+    spends=spends_
     names=lambda g:g.locator("#queueL li[style] > button b").all_inner_texts()
     async def open_(g,i,pre="q"):
       h=g.locator(f"#ho-{pre}-{i}")

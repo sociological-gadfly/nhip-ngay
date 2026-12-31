@@ -1,6 +1,6 @@
 {
-  "build": 23,
-  "note": "Out keeps your places, asks how you'll get there, learns what you like for what, and says why it suggests something. Outside AI is now under More.",
+  "build": 24,
+  "note": "Money now has a ledger: accounts, income, transfers, refunds, splits and editing. Old Put aside entries no longer count as spending. Update the phone and the PC together.",
   "app": 8,
   "appNote": "It can use the phone's location for distances, only when you tap for it.",
   "needs": 4

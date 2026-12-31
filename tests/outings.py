@@ -92,7 +92,7 @@ async def main():
 
     # money, once
     money={**BASE,**dict([place("x1","Tea Room",40),("spend/2027-01",{"i":{"m1":{"n":"Tea","p":45000,"c":"cafe","at":at("2027-01-03",15)}}}),visit("o_t1_2027-01-03","x1","2027-01-03",task="t1")])}
-    g=await dev(money);spent=lambda: I(g,"[...S.spend.values()].flatMap(o=>Object.values(o)).filter(Boolean).length")
+    g=await dev(money);spent=lambda: I(g,"[...book().values()].flatMap(o=>Object.values(o)).length")
     await g.click("#aw-out [data-aw=open]");await tick(g);await g.click("#aw-out [data-link=m1]");await tick(g)
     ok("linked to what was already written",await I(g,"S.after.get('o_t1_2027-01-03').ref.spend")=="m1" and await spent()==1)
     await g.fill("#awPpl","2");await g.press("#awPpl","Tab");await tick(g);await g.fill("#awCost","90k");await g.press("#awCost","Tab");await tick(g)

@@ -1,6 +1,13 @@
 # Afterwards: one tap still completes, one record for each activity, money counted once, old data untouched
 import os,shutil,asyncio,json,datetime,re,base64,hashlib,threading,http.server
 from playwright.async_api import async_playwright
+def spends_(s):
+    o={k:v for d in s if d.startswith("spend/") for k,v in s[d]["i"].items() if v}
+    for d,v in s.items():
+        if not d.startswith("tx/"): continue
+        o.pop(d[3:],None)
+        if not v.get("del") and v.get("k") in("out","save"): o[d[3:]]={**v,"p":v["a"]}
+    return o
 HERE=os.path.dirname(os.path.abspath(__file__));TOP=os.path.join(HERE,"..");PAGE=os.path.join(TOP,"page","index.html")
 src=open(os.path.join(HERE,"sync.py")).read()
 CHROME=shutil.which("google-chrome") or shutil.which("chromium")
@@ -40,7 +47,7 @@ async def main():
     async def tick(g,ms=1200): await g.clock.run_for(ms);await g.wait_for_timeout(80)
     async def store(g): return json.loads(await g.evaluate("window.Native?Native.load():localStorage.getItem('nhip')") or "{}")
     keys=lambda s,p:sorted(k for k in s if k.startswith(p))
-    spends=lambda s:{k:v for d in keys(s,"spend/") for k,v in s[d]["i"].items() if v}
+    spends=spends_
     async def room(g,r): await g.click("#n-shop");await g.click(f"#r-{r}");await tick(g,300)
     async def openA(g,r,name):
       await room(g,r);h=g.locator(f"#aw-{r} li",has_text=name).first.locator("[data-aw=open]")

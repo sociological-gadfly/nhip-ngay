@@ -89,6 +89,11 @@ Once a week the app asks what you'd like to spend on and roughly how much. It sh
 
 Write down what you pay for in one line, such as `Coffee with a friend 45k`. It is sorted by its words, and `#name` sorts it yourself or makes a new category. A priced thing ticked off the shopping list counts as spent. Each month then has a look back: where the money went, and how much of the plan went where you meant it to. It gives no advice about saving or investing, and going past the plan is stated, not scolded.
 
+- **Accounts.** Add cash, bank accounts or e-wallets with what is in them today. `taxi 80k @bank` says what you paid with; otherwise the usual account is used. Nothing connects to a bank.
+- **Ledger.** Every month's income, spending, transfers and refunds. Tap an entry to change its amount, date, account or category, to split it, to refund it or to delete it.
+- **What isn't spending.** Moving money between accounts and putting it aside. A transfer fee is.
+- **Ticked items.** Their list price is marked as an estimate until you correct it.
+
 ## The gate
 
 A timer that you can ignore is only a clock. While you focus, the gate covers games, social media, video and shopping apps, and you can change that list. Its screen offers two ways on: back to work, or end the session, in which case nothing grows and nothing is taken away. Breaks are free. Calls, messages and everything else stay open.
