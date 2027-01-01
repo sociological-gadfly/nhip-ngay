@@ -95,7 +95,7 @@ async def main():
       for _ in range(3):
         for x in(ph,pc): await x.clock.run_for(32000);await x.wait_for_timeout(150)
     async def connect(x):
-      await x.click("#dSync summary");await x.fill("#ghRepo","https://github.com/me/box");await x.fill("#ghKey","github_pat_right_right_right");await x.click("#syncOn");await x.wait_for_timeout(300);await x.clock.run_for(500)
+      await x.click("#dSync > summary");await x.click("#syncSet summary");await x.fill("#ghRepo","https://github.com/me/box");await x.fill("#ghKey","github_pat_right_right_right");await x.click("#syncOn");await x.wait_for_timeout(300);await x.clock.run_for(500)
     await room(ph,"money");await ph.fill("#shopBox","Lamp 180k");await ph.click("#shopAdd button");await tick(ph);await connect(ph);await connect(pc);await wait()
     got=ph.locator("#shopS li",has_text="Lamp").locator("[data-s=got]")
     await got.click();await wait();await got.click();await wait();await got.click();await wait();await wait()

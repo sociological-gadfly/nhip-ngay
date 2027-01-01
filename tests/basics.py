@@ -30,7 +30,7 @@ async def main():
     print(len(f[0]),[ (hh(x["at"]),x["ch"],x["title"]) for x in f[0][:7]]);print("\n".join(f'{hh(x["at"])} {x["k"]}: {x["t"]} / {x["y"]} [{ (x.get("alt") or {}).get("t")}]' for x in f[1]))
     rid=f[1][0]["id"];await g.evaluate(f"(()=>{{const q=__s;q.taken=JSON.stringify([{{id:'{rid}',at:Date.now()-60000}}]);__resume()}})()");await g.clock.run_for(600);print("taken ->",await g.inner_text("#tmsg"),"|",await g.inner_text("#doneN"),"|",await g.inner_text("#nt"))
     await g.locator("#today .tt:has-text('Reply to trainer')").first.click();await g.click("#today [data-do=start]");await g.clock.run_for(1000);print("rest rem:",await g.evaluate("JSON.parse(__s.remind).filter(x=>x.ch=='rest').length"),await g.evaluate("JSON.parse(__s.widget).map(x=>x.k+':'+x.y)"))
-    await g.click("#dSafe summary");await g.click("#copy");bk=await g.evaluate("__s.clip");n=await g.locator("#today .tt").count()
+    await g.click("#dSync > summary");await g.click("#dSafe summary");await g.click("#copy");bk=await g.evaluate("__s.clip");n=await g.locator("#today .tt").count()
     await g.fill("#mess",bk);await g.click("#restore");print("restore",await g.inner_text("#tmsg"),n==await g.locator("#today .tt").count());await g.fill("#mess","nope");await g.click("#restore");print(await g.inner_text("#tmsg"))
     await g.reload();await g.add_style_tag(content="".join(f"body:not(#z):not(#z) .{c}:not([hidden]){{display:revert!important}}" for c in("day","home","shop","more"))+"#nav{display:none}");await g.clock.run_for(1200);print("reload",n==await g.locator("#today .tt").count(), await g.evaluate("document.documentElement.scrollWidth-innerWidth"))
     # updates

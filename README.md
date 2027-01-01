@@ -187,7 +187,7 @@ To share one list between phone and PC:
 
 1. Create a **private** repository, for example `nhip-ngay-data`.
 2. Create a [fine-grained access token](https://github.com/settings/personal-access-tokens/new) for that repository only, with **Contents: Read and write** and nothing else.
-3. On each device, open More > **Sync between phone and PC** and enter both.
+3. On each device, open More > **Data and devices** > **Set up sync** and enter both.
 
 The page syncs while it's open. If both devices change things while offline, both sets of changes are kept. If they change the same entry, the later one wins.
 

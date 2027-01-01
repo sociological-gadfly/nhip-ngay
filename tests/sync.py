@@ -40,7 +40,8 @@ async def main():
       for _ in range(3):
         for g in gs: await g.clock.run_for(32000);await g.wait_for_timeout(150)
     async def connect(g,key="github_pat_right_right_right"):
-      if not await g.locator("#dSync").evaluate("e=>e.open"): await g.click("#dSync summary")
+      if not await g.locator("#dSync").evaluate("e=>e.open"): await g.click("#dSync > summary")
+      if not await g.locator("#syncSet").evaluate("e=>e.open"): await g.click("#syncSet summary")
       await g.fill("#ghRepo","https://github.com/me/box");await g.fill("#ghKey",key);await g.click("#syncOn");await g.wait_for_timeout(300);await g.clock.run_for(500);return await g.inner_text("#syncSay")
     add=lambda g,l:g.fill("#box",l)
     async def put(g,*ls):
@@ -57,6 +58,6 @@ async def main():
     n=hub.puts;await wait(ph,pc);print("idle writes:",hub.puts-n)
     await pc.locator("#today li:has-text('From the PC') .tt").click();await pc.click("#today [data-do=start]");await wait(pc,ph);await ph.evaluate("document.querySelector('#dNext').open=true");print("timer on phone:",(await ph.inner_text("#now")).split("\n")[0:3:2])
     await pc.reload();await pc.add_style_tag(content="".join(f"body:not(#z):not(#z) .{c}:not([hidden]){{display:revert!important}}" for c in("day","home","shop","more"))+"#nav{display:none}");await pc.clock.run_for(1500);print("pc reload same:",await tasks(pc)==c,"| key in store:", "github_pat" in await pc.evaluate("localStorage.nhip"),"| key in file:","github_pat" in hub.file)
-    await pc.click("#dSync summary");await pc.click("#syncOff");print("off:",await pc.inner_text("#syncSay"),len(await tasks(pc)));await pc.evaluate("scrollTo(0,0)");await pc.screenshot(path="/tmp/pc.png");print("overflow",await pc.evaluate("document.documentElement.scrollWidth-innerWidth"))
+    await pc.click("#dSync > summary");await pc.click("#syncOff");print("off:",await pc.inner_text("#syncSay"),len(await tasks(pc)));await pc.evaluate("scrollTo(0,0)");await pc.screenshot(path="/tmp/pc.png");print("overflow",await pc.evaluate("document.documentElement.scrollWidth-innerWidth"))
     await b.close()
 asyncio.run(main())
