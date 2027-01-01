@@ -40,7 +40,7 @@ async def main(name,TMP):
     await g.click("#lenC [data-v='10']");await tk(g);ok("first short seed",await I(g,"seedNow()")=="lai");await g.click("#sds [data-k=gio]")
     await g.click("#lenC [data-v='45']");await tk(g);ok("long seed remembered",await I(g,"seedNow()")=="lang")
     await g.click("#lenC [data-v='15']");await tk(g);ok("short seed remembered",await I(g,"seedNow()")=="gio")
-    await g.reload();await up(g);ok("and after a reload",await I(g,"[seedNow(10),seedNow(25),seedNow(60)]")==["gio","su","lang"])
+    kept=json.loads(await g.evaluate("JSON.parse(sessionStorage.s).store"));await g.context.close();g=await dev(kept);ok("and when opened again",await I(g,"[seedNow(10),seedNow(25),seedNow(60)]")==["gio","su","lang"])
     # a seedling at rest
     await view(g,"uom");await g.click("#pomGo");await tk(g,5000);await g.click("#pomGo");await tk(g);ok("rests",await I(g,"S.pom.r")=="gio")
     await length(g,10);ok("still rests at a length that suits it",await I(g,"S.pom.r")=="gio")
