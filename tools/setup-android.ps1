@@ -21,6 +21,19 @@ function Read-ZipEntry([string]$name) {
 try {
     $keyData = Read-ZipEntry "key.jks"
     $passData = Read-ZipEntry "key.pass"
+    $endpoint = "repos/$repo/environments/$envName"
+    $existing = gh api "repos/$repo/environments" --paginate --jq '.environments[].name'
+    if ($LASTEXITCODE -ne 0) { throw "Cannot read repository environments." }
+    if (@($existing) -notcontains $envName) {
+        '{"deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true}}' | gh api --method PUT $endpoint --input - --silent
+        if ($LASTEXITCODE -ne 0) { throw "Cannot create the signing environment." }
+        gh api --method POST "$endpoint/deployment-branch-policies" -f name=main -f type=branch --silent
+        if ($LASTEXITCODE -ne 0) { throw "Cannot restrict signing to main." }
+    }
+    $policies = gh api "$endpoint/deployment-branch-policies" --jq '.branch_policies[] | [.type,.name] | join("/")'
+    if ($LASTEXITCODE -ne 0 -or @($policies).Count -ne 1 -or $policies -ne "branch/main") {
+        throw "Restrict the android-release environment to the main branch before saving secrets."
+    }
     $keyData | gh secret set NHIP_KEY_B64 --repo $repo --env $envName
     if ($LASTEXITCODE -ne 0) { throw "Check the android-release environment and permissions." }
     $passData | gh secret set NHIP_PASS_B64 --repo $repo --env $envName
