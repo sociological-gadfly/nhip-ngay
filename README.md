@@ -1,6 +1,6 @@
 # Nhịp ngày
 
-*Nhịp ngày* is Vietnamese for "the day's rhythm". It is a small planner for Android and the PC in which finished tasks build and furnish a house. It tells you one thing at a time: what to do next, or that it's time to rest.
+*Nhịp ngày* is Vietnamese for "the day's rhythm". It is a small planner for Android and the PC in which finished tasks build and furnish a house. It opens to your task list and daily dashboard.
 
 ![The house in the morning and in the evening](docs/day-and-night.png)
 
@@ -12,21 +12,21 @@ It was made for one person and one phone. It isn't for sale and it isn't trying 
 
 ## What it does
 
-- **Three questions in the morning.** How you're arriving, what the day should make room for, how much of it is yours. Then a few suggestions to add or turn down.
-- **One line is enough.** Type `Plan lesson 1h tomorrow 9am #teaching` or `Walk 20m every day`. It understands some Vietnamese too, such as `ngày mai`, `lúc 9h` and `30p`.
+- **Optional daily planning.** Open “Plan my day” for three questions and routine suggestions.
+- **Quick capture.** Enter a task on Today; it is due today unless you specify another date or add “later”. Type `Plan lesson 1h tomorrow 9am #teaching` or `Walk 20m every day`. It understands some Vietnamese too, such as `ngày mai`, `lúc 9h` and `30p`.
 - **One suggestion, with its reason.** After about ten finished tasks it learns which hours suit which work, and when your guesses about time run short.
 - **Routines, one at a time.** It offers them from what you say matters and from what you already repeat.
 - **Focus, with a gate.** A seed grows in an incubator while you work, for as long as you choose, and becomes a blossom in the Quiet Garden. If you allow it, a screen slides over the apps you find distracting until the session ends.
 - **Water.** A tea tray with exactly as many cups as you mean to drink, with a gentle reminder.
 - **Shopping, before the shop.** A week of meals for a budget, questions that tell a need from a want, free and cheap things to do, and a look at where the money went.
-- **Robo friends.** Ready-written prompts for whichever AI you use.
+- **AI prompts.** Optional prompts for an external AI assistant.
 - **Widgets.** The incubator and the tea tray work from the Home screen.
 
 A timeline, charts and a calendar tidy-up are there too, switched off. More > **Extras** brings them back.
 
 ## The morning questions
 
-The first time you open the app on a day, it asks three short questions, each with choices and an **Other** for your own words. Suggestions follow at once. **Not today** closes them, and they stay away in the evening and while you're working.
+Open **Plan my day (optional)** below the dashboard for three short questions, each with choices and an **Other** option. Suggestions follow. **Not today** closes the questionnaire.
 
 The second question offers nine sides of life: research and writing, teaching and work, body, home and money, languages and learning, people, making and culture, nature, and quiet. The spread is borrowed from the nine domains of Bhutan's Gross National Happiness, as a compass and not as a creed. There is no index here, and nobody is measured. If one side has had no room for two weeks, one suggestion may come from it.
 
@@ -52,9 +52,9 @@ Every few finished things, you choose one of three pieces. A finished thing is a
 
 ## The rooms
 
-Three tabs: House, Control room and More. In the house, every room is a door to something.
+Three tabs: Today, House and More. Today opens directly to the task list, and House opens the room cutaway.
 
-- **Control room.** Today: what's next, your list, the incubator, the tea tray, and four monitors for body, heart, mind and money. They show what you wrote down, and say "not recorded" where you didn't. No scores.
+- **Control room (Today).** Today’s tasks, Later and completed lists, the incubator, the tea tray, and four monitors for body, heart, mind and money. They show what you wrote down, and say "not recorded" where you didn't. No scores.
 - **Study.** Three places in one room. The desk is for work, where someone else is waiting. The research table is for your own questions. The armchair is for languages, novels and curiosity, and nothing on it is ever late. A focus session can start at any of them, and its blossom remembers where. Work has an hour at which it ends: after that, it isn't suggested.
 - **Kitchen.** Meals, the pantry and the food to buy.
 - **Tea room.** Going out, and keepsakes from the days that were good.
@@ -89,7 +89,7 @@ The house stands in southern Vietnam, and so does its year. The grass yellows in
 
 ## Shopping
 
-Shopping has four parts, each in its own room: Food in the Kitchen, Things in the Hall, Out in the Tea room, and Money in the Control room. None of them sells anything.
+Shopping has four parts, each in its own room: Food in the Kitchen, Things in the Hall, Out in the Tea room, and Money in its own room reached from the dashboard. None of them sells anything.
 
 - **Food** plans a week of one-pot and steamed Vietnamese dishes for a budget. You say how many meals, how many people, what's already at home and what to leave out. Each dish covers two meals, ingredients are shared so that little is thrown away, and what the plan doesn't need stays in your pocket. There are 34 dishes. Each is labelled traditional, simplified or fusion, with optional flavour steps kept apart, and ten of them have a fuller recipe card: quantities, what done looks like, common mistakes, swaps and storage. A second portion that keeps two days or more is marked “cook once, eat later”. Times are estimates. Prices are from Saigon in late December 2026, a ~ marks a guess, and a price you correct on the list is used the next time. It plans by budget and variety, and counts no calories.
 - **What you have**, under Food: paste or type your pantry, with use-by dates if you like. Food you tick off the shopping list goes in by itself. It suggests dishes, says why and what's missing, and the shopping list leaves out what you own. After cooking, tap Love it, Fine or Not again. Labels such as vegetarian are read from ingredients, so check them.
@@ -127,7 +127,7 @@ A timer that you can ignore is only a clock. While you focus, the gate covers ga
 
 It needs two permissions that Android makes you switch on by hand, to see which app is open and to draw over it. It looks only while a session runs, and neither stores nor sends what it sees. The code is in [`Gate.java`](src/main/java/vn/nhip/ngay/Gate.java).
 
-## Robo friends
+## AI prompts
 
 These are the AI assistants you already talk to. The app has no chat of its own and no key to one. It keeps nineteen prompts under More: three for the day, the week and the month's spending, and four each for research and writing, teaching and work, the body, and home, errands and money. Pick one, fill in the brackets, and send it to the AI you like. Most of them ask for the answer as task lines, which you can paste back.
 
