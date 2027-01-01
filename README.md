@@ -67,7 +67,7 @@ Room belongings are optional and collapsed by default. Existing books, clothes, 
 
 ## The Quiet Garden
 
-Each kind of seed has one tree a year. Every finished session adds a flower or a fruit, whatever its length, and at twelve the tree is full grown; after that come more flowers and young ones beside it. On 1 January the tree stays for good and a new one begins. Stop early and the seedling rests. Nothing wilts.
+The length of a session decides which seeds you can choose: jasmine or moss rose up to 15 minutes, golden apricot, kumquat or frangipani up to 44, and flame tree or crape myrtle from 45. The last two stand tallest. Each kind of seed has one tree a year. Every finished session adds a flower or a fruit, whatever its length, and at twelve the tree is full grown; after that come more flowers and young ones beside it. On 1 January the tree stays for good and a new one begins. Stop early and the seedling rests. Nothing wilts.
 
 ## The Sunday tapes
 
