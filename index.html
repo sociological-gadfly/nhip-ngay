@@ -798,11 +798,45 @@ function pausePom(){
 }
 $("pausePom").onclick=pausePom;
 $("allowPom").onclick=async()=>{try{await Notification.requestPermission();pomTick()}catch{toast("Check notification permissions in your browser.")}};
-$("floatPom").onclick=async()=>{
- if(miniPom&&!miniPom.closed)return miniPom.focus();
- armChime();
+// Keep controls available even if the browser declines or stalls the PiP request.
+const dock=document.createElement("aside");
+dock.hidden=true;
+dock.setAttribute("aria-label","Mini timer");
+dock.style.cssText="position:fixed;bottom:18px;right:18px;width:min(340px,90vw);z-index:10000;padding:16px;border:2px solid #edc554;border-radius:12px;background:#102f2b;color:#fff5dc;box-shadow:0 8px 32px #0005";
+dock.innerHTML=`<button class="txt" style="float:right;color:inherit" aria-label="Close mini timer">✕</button>
+<strong style="display:block;color:#ffda72;font-size:36px;font-variant-numeric:tabular-nums"></strong>
+<p style="margin:0;overflow-wrap:anywhere"></p>
+<div style="display:flex;gap:8px;margin:10px 0"><button class="btn"></button><button class="btn"></button></div>
+<small role="status" style="display:block;color:inherit"></small>
+<button class="txt" style="color:inherit;text-decoration:underline">Open separate window ↗</button>`;
+document.body.append(dock);
+const [hideDock,holdDock,runDock,popDock]=dock.querySelectorAll("button");
+let floatAttempt=0;
+function closeMini(){
+ const w=miniPom;miniPom=null;
+ try{if(w&&!w.closed)w.close()}catch{}
+}
+hideDock.onclick=()=>{floatAttempt++;dock.hidden=true};
+holdDock.onclick=pausePom;
+runDock.onclick=()=>$("pomGo").click();
+const dockNote=t=>dock.querySelector("small").textContent=t;
+async function openTimer(popup=false){
+ const attempt=++floatAttempt;
+ closeMini();
+ dock.hidden=false;
+ dockNote("Timer pinned to this page. Trying always-on-top mode…");
+ let w;
  try{
-  const w=await window.documentPictureInPicture.requestWindow({width:346,height:188});
+  if(popup){
+   w=window.open("","_blank","popup,width=360,height=210");
+   if(!w){dockNote("Pop-up blocked. Allow pop-ups for this site and try again.");return}
+  }else{
+   if(!window.documentPictureInPicture?.requestWindow||window!==window.top){
+    dockNote("Always-on-top mode is unavailable here. This timer stays on this page.");return
+   }
+   w=await window.documentPictureInPicture.requestWindow({width:346,height:188});
+   if(attempt!==floatAttempt){w.close();return}
+  }
   const d=w.document;
   d.body.innerHTML=`<style>
   body{background:#102f2b;color:#fff5dc;font:16px system-ui;margin:12px 18px}
@@ -814,20 +848,36 @@ $("floatPom").onclick=async()=>{
   </style><header><strong></strong><b></b></header><p></p><progress max="1" aria-label="Session progress"></progress><div><button></button> <button></button></div>`;
   const [pause,action]=d.querySelectorAll("button");
   pause.onclick=pausePom;action.onclick=()=>$("pomGo").click();
-  miniPom=w;w.addEventListener("pagehide",()=>{if(miniPom===w)miniPom=null});pomTick()
- }catch{toast("Couldn’t open the floating timer. Keep this tab open for the countdown.")}
-};
-$("smallFloat").onclick=$("floatPom").onclick;
+  d.title="Nhịp Ngày · Incubator";
+  miniPom=w;
+  const refresh=w.setInterval(()=>{if(document.hidden&&miniPom===w)pomTick()},1000);
+  w.addEventListener("pagehide",()=>{w.clearInterval(refresh);if(miniPom===w)miniPom=null});
+  pomTick();dock.hidden=true
+ }catch{
+  if(attempt===floatAttempt){
+   if(w)try{w.close()}catch{}
+   miniPom=null;
+   dockNote("The browser couldn’t open the window. The timer is pinned here.")
+  }
+ }
+}
+function launchTimer(popup){
+ const opening=openTimer(popup);
+ armChime();pomTick();return opening
+}
+popDock.onclick=()=>launchTimer(true);
+$("smallFloat").onclick=$("floatPom").onclick=()=>launchTimer(false);
+window.addEventListener("pagehide",closeMini);
 function desktopTick(p){
  const pc=pcPom(),mini=miniPom&&!miniPom.closed;
  $("deskTools").hidden=!pc&&!p.paused;
- $("smallFloat").hidden=!pc||!window.documentPictureInPicture?.requestWindow;
+ $("smallFloat").hidden=!pc;
  $("floatPom").hidden=$("smallFloat").hidden;
  $("allowPom").hidden=!pc||window.Notification?.permission!=="default";
  $("pausePom").hidden=!p.on;
  $("pausePom").textContent=p.paused?"Resume":"Pause";
  if(p.paused)$("pomS").textContent="Paused. Resume when ready.";
- if(!pc&&!mini){if(document.title!==baseTitle)document.title=baseTitle;return}
+ if(!pc&&!mini&&dock.hidden){if(document.title!==baseTitle)document.title=baseTitle;return}
  const clock=$("pomT").textContent,phase=p.paused?"Paused":p.rest?"Break":p.on?"Focus":"Ready";
  if(p.rest)lastBreak=p.end;
  if(p.on||!S.pom.at){lastBreak=0;bloomUntil=0}
@@ -841,8 +891,15 @@ function desktopTick(p){
  $("pomProgress").value=ratio;
 
 
+ if(!dock.hidden){
+  dock.querySelector("strong").textContent=clock;
+  dock.querySelector("p").textContent=phase+(p.end&&S.pom.w?" · "+S.pom.w:"");
+  holdDock.hidden=!p.on;holdDock.textContent=$("pausePom").textContent;
+  runDock.textContent=p.on?"Stop":p.rest?"Skip break":"Start focus"
+ }
  if(mini){
   const d=miniPom.document,[pause,action]=d.querySelectorAll("button");
+  if(!pause||!action){miniPom=null;return}
   d.querySelector("strong").textContent=clock;
   d.querySelector("strong").style.color=p.rest?"#aee4d3":"#ffda72";
   d.querySelector("b").textContent=(p.rest?"🍵 ":"🌱 ")+phase;
