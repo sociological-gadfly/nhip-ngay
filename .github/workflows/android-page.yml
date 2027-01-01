@@ -1,11 +1,15 @@
 name: Release Android page
 on:
+  push:
+    branches: [main]
+    paths:
+      - page/index.html
   workflow_dispatch:
     inputs:
       note:
         description: What changed on the phone?
         required: true
-        default: Pin the Incubator timer, pause and resume focus, and explore personalized ideas.
+        default: Nhịp Ngày has been updated.
 permissions:
   contents: write
 concurrency: android-page
@@ -17,10 +21,11 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          ref: main
           fetch-depth: 0
       - name: Prepare the next page
         env:
-          NOTE: ${{ inputs.note }}
+          NOTE: ${{ inputs.note || 'Nhịp Ngày has been updated.' }}
         run: |
           python3 - <<'PY'
           import json, os, pathlib, re
@@ -59,4 +64,5 @@ jobs:
         run: |
           git add page/index.html page/latest.json page/index.html.sig
           git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Release signed Android page"
+          git pull --rebase origin main
           git push origin HEAD:main
