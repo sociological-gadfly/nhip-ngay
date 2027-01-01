@@ -1,0 +1,52 @@
+name: Sign Android APK
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  apk:
+    if: github.ref == 'refs/heads/main' && github.repository == 'sociological-gadfly/nhip-ngay'
+    environment: android-release
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build from main
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/build-tools/35.0.0:$PATH"
+          J="$ANDROID_HOME/platforms/android-35/android.jar"
+          mkdir -p out/gen out/cls src/main/assets
+          cp page/index.html src/main/assets/index.html
+          aapt package -f -m -J out/gen -M src/main/AndroidManifest.xml -S src/main/res -I "$J"
+          javac -nowarn -source 8 -target 8 -encoding UTF-8 -bootclasspath "$J" -d out/cls out/gen/vn/nhip/ngay/R.java src/main/java/vn/nhip/ngay/*.java
+          jar cf out/classes.jar -C out/cls .
+          d8 --min-api 26 --lib "$J" --output out out/classes.jar
+          aapt package -f -0 arsc -M src/main/AndroidManifest.xml -S src/main/res -A src/main/assets -I "$J" -F out/raw.apk
+          (cd out && aapt add raw.apk classes.dex)
+          zipalign -f -p 4 out/raw.apk out/aligned.apk
+      - name: Sign and verify original identity
+        env:
+          KEY_B64: ${{ secrets.NHIP_KEY_B64 }}
+          PASS_B64: ${{ secrets.NHIP_PASS_B64 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          export PATH="$ANDROID_HOME/build-tools/35.0.0:$PATH"
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          printf %s "$KEY_B64" | base64 -d > "$tmp/store"
+          printf %s "$PASS_B64" | base64 -d > "$tmp/pass"
+          unset KEY_B64 PASS_B64
+          apksigner sign --ks "$tmp/store" --ks-pass file:"$tmp/pass" --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true --out out/Nhip-ngay.apk out/aligned.apk
+          apksigner verify --verbose --print-certs out/Nhip-ngay.apk | tee "$tmp/report"
+          grep -Fx 'Signer #1 certificate SHA-256 digest: 4e4cf77acdcad5f96370cd227aceab54e311d480da33688b108d0c7c8eca044a' "$tmp/report"
+          zipalign -c -p 4 out/Nhip-ngay.apk
+          aapt dump badging out/Nhip-ngay.apk | grep "^package: name='vn.nhip.ngay'"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Nhip-ngay-signed
+          path: out/Nhip-ngay.apk
+          if-no-files-found: error
