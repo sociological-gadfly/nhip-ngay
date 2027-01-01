@@ -1,6 +1,6 @@
 {
-  "build": 26,
-  "note": "The house has rooms now, with a control room, a quiet garden and the Sunday tapes. Everything you had has moved in with you.",
+  "build": 27,
+  "note": "Session length now decides which seeds you can choose, and trees from long sessions stand taller in the Quiet Garden. Today has a new layout, and the incubator can be paused.",
   "app": 9,
   "appNote": "The widgets show the tea tray and the incubator, and Back goes one view back.",
   "needs": 4
