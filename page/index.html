@@ -28,7 +28,25 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .wrap{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}small,.sm{font-size:14px;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
+<style>
+#pomPhase,#pomProgress{display:none}
+#deskTools:not([hidden]){display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+@media(min-width:800px) and (pointer:fine){
+ #uomS .pdL{grid-template-columns:minmax(200px,36%) minmax(0,1fr);gap:4%;max-width:960px}
+ #uomS .pdL>div+div{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+ #pomPhase{display:block;font-weight:700;margin-top:12px}
+ #pomT{font-size:clamp(72px,7vw,96px)!important;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.04em;margin:4px 0 10px}
+ #pomT.hours{font-size:clamp(52px,6vw,80px)!important}
+ #pomProgress{display:block;width:100%;max-width:410px;height:12px;accent-color:#bc8120;margin-bottom:10px}
+ .coolPom #pomProgress{accent-color:#52a690}
+ .coolPom #pomT{color:color-mix(in srgb,currentColor 68%,#42be9b)}
+ #pomW{order:-1;font-weight:bold;overflow-wrap:anywhere;max-width:100%}
+ #pomW p{font-size:20px;margin-bottom:6px!important}
+ #pomN{display:none}
+ .dv:has(#pomGo2) .podA{width:100%;max-width:310px;margin:auto}
+ #deskSmall:not([hidden]){display:block;font-size:clamp(42px,5vw,76px);font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+}
+</style></head>
 <body>
 <svg id="qdef" aria-hidden="true"><defs><pattern id="qbb" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#efe8d6"/><path d="M11 2C15 6 15 8 11 11 7 8 7 6 11 2ZM11 20C15 16 15 14 11 11 7 14 7 16 11 20ZM2 11C6 7 8 7 11 11 8 15 6 15 2 11ZM20 11C16 7 14 7 11 11 14 15 16 15 20 11Z" fill="#5b8f7c"/><path d="M0 0H22V22" fill="none" stroke="#cdc3aa"/></pattern>
 <pattern id="qct" width="32" height="26" patternUnits="userSpaceOnUse"><rect width="32" height="26" fill="#f2ead4"/><path d="M16 0 32 13 16 26 0 13Z" fill="#14594f"/><path d="M16 7 23 13 16 19 9 13Z" fill="#e0a92e"/></pattern>
@@ -77,7 +95,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <section id="gift" class="day"></section><p id="prog" class="day"></p>
 <header id="mayH" class="day"><h1>Today</h1><p id="mayDate" class="sm"></p></header><div id="rmH" class="rmh"></div><section id="list" style="margin-top:14px"></section>
 <p id="bk" style="margin:12px 0 -8px"><button class="txt" data-go="may">Back to Today</button></p>
-<section id="uomS" class="focus"><div class="rmh"><h1>Incubator</h1></div><div class="pdL"><div class="podA"></div><div><p style="margin:0"><b class="podW"></b> <span class="sm" id="pomN"></span></p><p class="big" id="pomT" style="font-size:44px">25:00</p><p class="sm" id="pomS" style="margin:2px 0 12px"></p><button class="go1 podG" id="pomGo">Start focus</button><div id="pomW"></div><p style="margin:8px 0 0"><button class="txt" data-go="vuon">Quiet Garden</button></p></div></div>
+<section id="uomS" class="focus"><div class="rmh"><h1>Incubator</h1></div><div class="pdL"><div class="podA"></div><div><p style="margin:0"><b class="podW"></b> <span class="sm" id="pomN"></span></p><div id="pomPhase"></div><p class="big" id="pomT" style="font-size:44px">25:00</p><progress id="pomProgress" max="1" aria-label="Session progress"></progress><p class="sm" id="pomS" style="margin:2px 0 12px"></p><button class="go1 podG" id="pomGo">Start focus</button><div id="deskTools" hidden><button class="btn" id="pausePom">Pause</button><button class="txt" id="floatPom">↗ Float timer</button><button class="txt" id="allowPom">Enable notifications</button></div><div id="pomW"></div><p style="margin:8px 0 0"><button class="txt" data-go="vuon">Quiet Garden</button></p></div></div>
 <label class="lng" style="margin-top:14px">Task (optional)<select id="pomFor" class="fd"></select></label>
 <h2 id="sdH" style="margin-top:20px">Choose a seed</h2><div class="sds" id="sds"></div><h2 style="margin-top:18px">Session length</h2><div class="chs" id="lenC"></div><div class="len"><label for="pomF">Custom length</label><input id="pomF" type="number" inputmode="numeric" min="1" max="180"><span>minutes,</span><label for="pomB">break</label><input id="pomB" type="number" inputmode="numeric" min="1" max="60"><span>minutes</span></div><p class="sm">Each completed session adds a blossom to the Quiet Garden. Stopping early keeps the seedling.</p></section>
 <section id="gateS2" class="focus"><div id="gate" hidden><div class="hd" style="margin-top:22px"><h2>The gate</h2></div><p id="gateS" style="max-width:62ch"></p><div class="acts2" id="gateP"></div><label class="chk"><input type="checkbox" id="gateOn">Block distracting apps during focus sessions</label><details id="dApps"><summary>Choose apps to block</summary><div id="appL"></div></details></div></section>
@@ -112,7 +130,7 @@ textarea{width:100%;min-height:120px;border:2px solid var(--ink);border-radius:4
   <details id="dDone"><summary><span id="doneN">Completed today</span></summary><ul class="l" id="done"></ul></details>
   <details id="dNext"><summary id="nextN">Suggested next task</summary><section id="now" class="day" aria-live="polite"><p class="k" id="nk">Loading</p><h2 id="nt"></h2><p id="ny"></p><div class="acts" id="na"></div></section><ul id="facts" class="day"></ul></details>
 </section>
-<div id="dailyTools"><div class="two2"><section class="dv"><h2>Incubator</h2><button data-go="uom" class="podA" aria-label="Focus settings"></button><p class="podW"></p><button class="go2 podG" id="pomGo2">Start focus</button></section><section class="dv"><h2>Tea tray</h2><button data-go="than" id="trA" aria-label="Water log and settings"></button><p class="trN"></p><button class="go2 trG" id="waGo2">Log water</button></section></div>
+<div id="dailyTools"><div class="two2"><section class="dv"><h2>Incubator</h2><button data-go="uom" class="podA" aria-label="Focus settings"></button><p class="podW"></p><span id="deskSmall" hidden></span><button class="go2 podG" id="pomGo2">Start focus</button><button class="txt" id="smallFloat" hidden>↗ Float timer</button></section><section class="dv"><h2>Tea tray</h2><button data-go="than" id="trA" aria-label="Water log and settings"></button><p class="trN"></p><button class="go2 trG" id="waGo2">Log water</button></section></div>
 <div class="two2" id="mon" style="margin-top:12px"></div><section class="tps" id="tapS"></section></div>
 </div>
 <details id="planArea" class="day"><summary>Plan my day (optional)</summary><p id="askL" class="day" hidden></p><section id="ask" class="day askc" hidden aria-label="Daily planning questions"></section><section id="brw" class="day" hidden></section><section id="idea" class="day" hidden><div class="hd"><h2>Routine suggestions</h2></div><div id="ideaBox"></div></section><div id="starters" hidden></div></details>
@@ -779,16 +797,112 @@ function drawLuck(h){const p=[...S.found].find(([k,v])=>!v.seen&&luckAt(k)),x=p&
 function moveIn(){if(S.h2.b||S.h2.g||S.home.size||!steps())return;const reps=new Set([...S.tasks.values()].filter(t=>t.rep).map(t=>norm(t.title))),n={r:0,f:0,w:0};for(const o of S.days.values())for(const x of Object.values(o||{}))if(x?.at){if(x.p)n.f++;else if(x.r||reps.has(norm(x.t||"")))n.r++}for(const o of S.water.values())n.w+=Math.min(12,Object.values(o||{}).filter(Boolean).length);
   const l=["r","f","w"].flatMap(k=>HOME[k].filter(x=>n[k]>=x[0]).map(x=>x[1]));if(!l.length)return;l.forEach(k=>putH(k,{at:nw()}));putM("h2",{g:l.length,b:steps()})}
 /* focus: the phase follows from the start and the clock, so it needs no one watching */
-const pomNow=(p=S.pom,t=Date.now())=>{const a=p.at||0,e=a+p.f*6e4,z=e+p.b*6e4;return a&&t>=a&&t<e?{on:1,end:e}:a&&t>=e&&t<z?{rest:1,end:z}:{end:0}};
+const pomNow=(p=S.pom,t=Date.now())=>{const a=p.at||0,e=a+p.f*6e4,z=e+p.b*6e4;return p.held?{on:1,paused:true,end:t+p.held}:a&&t>=a&&t<e?{on:1,end:e}:a&&t>=e&&t<z?{rest:1,end:z}:{end:0}};
 function credit(p,until){if(!p.at||until<p.at+p.f*6e4)return"";const e=p.at+p.f*6e4,d=key(new Date(e)),id="pom"+p.at;if(S.days.get(d)?.[id]!==undefined)return"";const had=gifts().ready;log(id,{t:"Focus",p:1,g:"",e:p.f,a:p.f,at:e,...(p.s?{s:p.s}:{}),...(p.w?{w:p.w,wg:p.wg||""}:{}),...(p.sp?{sp:p.sp}:{})},d);return news(had)||". Break"}
 const setPom=p=>{putM("pom",p);N?.pom?.(JSON.stringify(p))},lens=()=>({f:Math.max(1,Math.min(180,+S.set.pomF||25)),b:Math.max(1,Math.min(60,+S.set.pomB||5))});
 const seedNow=()=>ART.SP[S.set.seed]&&S.set.seed!="cu"?S.set.seed:"mai";
 /* the seed and the task are fixed when a session starts. Stopped early, the seedling rests and can be planted again */
-function pomTap(id="",sp=""){credit(S.pom,Date.now());const p=pomNow(),t=id=="-"?null:S.tasks.get(id||S.now.task);setPom(p.end?{...lens(),at:0,...(p.on?{r:S.pom.s||seedNow()}:{})}:{...lens(),at:Date.now(),s:S.pom.r||seedNow(),...(t?{t:t.id,w:t.title,wg:t.tag||""}:{}),...((t?spOf(t):sp)?{sp:t?spOf(t):sp}:{})});render()}
+const widePom=matchMedia("(min-width: 800px) and (pointer: fine)"),baseTitle=document.title;
+let miniPom=null, chimeCtx, bloomUntil=0, lastBreak=0;
+const pcPom=()=>!N&&widePom.matches;
+function armChime(){
+ if(!pcPom()||!window.AudioContext)return;
+ try{chimeCtx??=new AudioContext();chimeCtx.resume().catch(()=>{})}catch{}
+}
+function blossom(){
+ if(!pcPom())return;
+ bloomUntil=Date.now()+5000;
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  for(const pod of document.querySelectorAll(".podA")){
+   if(!pod.offsetWidth)continue;
+   const box=pod.getBoundingClientRect();
+   for(const [x,y] of [[.38,.42],[.61,.46],[.5,.31]]){
+    const flower=document.createElement("span");
+    flower.textContent="🌸";flower.setAttribute("aria-hidden","true");
+    flower.style.cssText="position:absolute;pointer-events:none;z-index:5;font-size:26px;left:"+(scrollX+box.left+x*box.width-13)+"px;top:"+(scrollY+box.top+y*box.height-13)+"px";
+    document.body.append(flower);
+    flower.animate([{transform:"scale(0)"},{transform:"scale(1.1)",offset:.35},{opacity:0,transform:"translateY(-38px)"}],{duration:2100,delay:x*700,fill:"both"}).onfinish=()=>flower.remove();
+   }
+  }
+ }
+ if(chimeCtx?.state==="running"){
+  const c=chimeCtx,o=c.createOscillator(),g=c.createGain(),t=c.currentTime;
+  o.frequency.value=740;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);
+  o.connect(g).connect(c.destination);o.start();o.stop(t+1.65)
+ }
+}
+function pausePom(){
+ const p=pomNow(),now=Date.now();
+ if(!p.on||p.end<=now)return;
+ armChime();
+ const {held,...session}=S.pom;
+ setPom(held?{...session,at:now+held-session.f*60000}:{...session,at:0,held:p.end-now});
+ render()
+}
+$("pausePom").onclick=pausePom;
+$("allowPom").onclick=async()=>{try{await Notification.requestPermission();pomTick()}catch{toast("Check notification permissions in your browser.")}};
+$("floatPom").onclick=async()=>{
+ if(miniPom&&!miniPom.closed)return miniPom.focus();
+ armChime();
+ try{
+  const w=await window.documentPictureInPicture.requestWindow({width:346,height:188});
+  const d=w.document;
+  d.body.innerHTML=`<style>
+  body{background:#102f2b;color:#fff5dc;font:16px system-ui;margin:12px 18px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  strong{color:#ffda72;font:700 clamp(30px,13vw,54px)/1.2 system-ui;font-variant-numeric:tabular-nums}
+  p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:5px 0}
+  progress{width:100%;accent-color:#efbd49;height:10px;margin-bottom:8px}
+  button{background:#fff5dc;color:#102f2b;border:0;border-radius:6px;font:bold 15px system-ui;padding:7px 14px}
+  </style><header><strong></strong><b></b></header><p></p><progress max="1" aria-label="Session progress"></progress><div><button></button> <button></button></div>`;
+  const [pause,action]=d.querySelectorAll("button");
+  pause.onclick=pausePom;action.onclick=()=>$("pomGo").click();
+  miniPom=w;w.addEventListener("pagehide",()=>{if(miniPom===w)miniPom=null});pomTick()
+ }catch{toast("Couldn’t open the floating timer. Keep this tab open for the countdown.")}
+};
+$("smallFloat").onclick=$("floatPom").onclick;
+function desktopTick(p){
+ const pc=pcPom(),mini=miniPom&&!miniPom.closed;
+ $("deskTools").hidden=!pc&&!p.paused;
+ $("smallFloat").hidden=!pc||!window.documentPictureInPicture?.requestWindow;
+ $("floatPom").hidden=$("smallFloat").hidden;
+ $("allowPom").hidden=!pc||window.Notification?.permission!=="default";
+ $("pausePom").hidden=!p.on;
+ $("pausePom").textContent=p.paused?"Resume":"Pause";
+ if(p.paused)$("pomS").textContent="Paused. Resume when ready.";
+ if(!pc&&!mini){if(document.title!==baseTitle)document.title=baseTitle;return}
+ const clock=$("pomT").textContent,phase=p.paused?"Paused":p.rest?"Break":p.on?"Focus":"Ready";
+ if(p.rest)lastBreak=p.end;
+ if(p.on||!S.pom.at){lastBreak=0;bloomUntil=0}
+ const title=Date.now()<bloomUntil?"🌸 Session complete":p.end?(p.rest?"🍵 ":p.paused?"⏸ ":"🌱 ")+clock+" · "+phase:lastBreak?"🌸 Break complete":baseTitle;
+ if(document.title!==title)document.title=title;
+ const ratio=p.end?Math.max(0,Math.min(1,1-(p.end-Date.now())/((p.rest?S.pom.b:S.pom.f)*60000))):0;
+ const done=Object.values(S.days.get(key())||{}).filter(x=>x?.p).length;
+ const session=phase+" · Session "+Math.max(1,done+(p.rest?0:1));
+ $("uomS").classList.toggle("coolPom",!!p.rest);
+ $("pomPhase").textContent=session;
+ $("pomProgress").value=ratio;
+
+
+ if(mini){
+  const d=miniPom.document,[pause,action]=d.querySelectorAll("button");
+  d.querySelector("strong").textContent=clock;
+  d.querySelector("strong").style.color=p.rest?"#aee4d3":"#ffda72";
+  d.querySelector("b").textContent=(p.rest?"🍵 ":"🌱 ")+phase;
+  const line=d.querySelector("p");line.title=line.textContent=p.end&&S.pom.w||session;
+  d.querySelector("progress").value=ratio;
+  pause.hidden=!p.on;pause.textContent=$("pausePom").textContent;
+  action.textContent=p.on?"Stop":p.rest?"Skip break":"Start focus"
+ }
+}
+function pomTap(id="",sp=""){armChime();credit(S.pom,Date.now());const p=pomNow(),t=id=="-"?null:S.tasks.get(id||S.now.task);setPom(p.end?{...lens(),at:0,...(p.on?{r:S.pom.s||seedNow()}:{})}:{...lens(),at:Date.now(),s:S.pom.r||seedNow(),...(t?{t:t.id,w:t.title,wg:t.tag||""}:{}),...((t?spOf(t):sp)?{sp:t?spOf(t):sp}:{})});render()}
 const glasses=(d=key())=>Object.values(S.water.get(d)||{}).filter(Boolean).length;
 function glass(at){const id=uid(),d=key(new Date(at||nw())),had=gifts().ready;log(id,at||nw(),d,"water");if(S.aim.get(d)?.n!=goalN())putX("aim",d,{n:goalN()});return[()=>log(id,null,d,"water"),news(had)]}
-function pomTick(){if(!ready)return;const g=credit(S.pom,Date.now());if(g){toast("Focus finished"+g);if(!N&&window.Notification?.permission=="granted")new Notification("Focus finished",{body:"Take a short break.",icon:"icon-192.png"});render()}const p=pomNow(),s=p.end?Math.max(0,Math.ceil((p.end-Date.now())/1e3)):lens().f*60;$("pomT").textContent=(s>=3600?Math.floor(s/3600)+":":"")+pad(Math.floor(s/60)%60)+":"+pad(s%60);
-  const e=new Date(p.end);$("pomS").textContent=p.on?`Focus session until ${pad(e.getHours())}:${pad(e.getMinutes())}. `:p.rest?"Break in progress.":S.pom.r?"Session stopped.":"Ready to focus.";if(vw=="uom"||vw=="may"||vw=="thu")HS.pods();const L=lens().f*6e4,at=p.on?1-(p.end-Date.now())/(S.pom.f*6e4):p.rest?1:0;if($("gecko"))$("gecko").style.left=`calc(62px + (100% - 62px)*${at.toFixed(4)})`}
+function pomTick(){if(!ready)return;const g=credit(S.pom,Date.now());if(g){toast("Focus finished"+g);if(Date.now()-S.pom.at-S.pom.f*60000<60000){blossom();try{if(!N&&window.Notification?.permission=="granted")new Notification("Focus finished",{body:"Take a short break.",icon:"icon-192.png"})}catch{}}render()}const p=pomNow(),s=p.end?Math.max(0,Math.ceil((p.end-Date.now())/1e3)):lens().f*60;$("pomT").textContent=(s>=3600?Math.floor(s/3600)+":":"")+pad(Math.floor(s/60)%60)+":"+pad(s%60);
+  const e=new Date(p.end);$("pomS").textContent=p.on?`Focus session until ${pad(e.getHours())}:${pad(e.getMinutes())}. `:p.rest?"Break in progress.":S.pom.r?"Session stopped.":"Ready to focus.";if(vw=="uom"||vw=="may"||vw=="thu")HS.pods();const L=lens().f*6e4,at=p.on?1-(p.end-Date.now())/(S.pom.f*6e4):p.rest?1:0;$("pomT").classList.toggle("hours",s>=3600);
+ $("deskSmall").hidden=!pcPom();if(pcPom())$("deskSmall").textContent=$("pomT").textContent;
+ desktopTick(p);
+ if($("gecko"))$("gecko").style.left=`calc(62px + (100% - 62px)*${at.toFixed(4)})`}
 /* where everything is shown. A view belongs to one of three tabs; the second word is what the older parts call it */
 const VIEWS={front:["nha","day"],inside:["nha","home"],bep:["nha","shop","food"],tra:["nha","shop","out"],thu:["nha","room"],ngu:["nha","room"],soan:["nha","room"],sanh:["nha","shop","things"],san:["nha","day"],vuon:["nha","room"],may:["may","day"],uom:["may","focus"],tien:["may","shop","money"],than:["may","room"],tam:["may","room"],tri:["may","room"],bang:["may","room"],khac:["khac","more"]};
 const SHOW={house:"front san",sky:"khac",ledge:"uom",strip:"may",planArea:"may",rmH:"bep tra thu ngu soan sanh san",list:"inside",bk:"uom tien than tam tri bang",tienX:"tien",mayH:"may",uomS:"uom",gateS2:"uom",gift:"front",prog:"front",roof:"san",luck:"front",gst:"front",lite:"bep",cash:"tien",mayG:"may",tonight:"bep",foodS:"bep",shopS:"bep sanh",thingS:"sanh",outS:"tra",keepS:"tra",impS:"bep tra thu ngu soan san",thS:"thu",slS:"ngu",mkS:"soan",ownS:"bep tra thu ngu soan san sanh",domS:"than tam tri",groveS:"vuon",tapeS:"bang",moneyS:"tien",mBack:"tien",rhy:"khac"};
