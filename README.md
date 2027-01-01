@@ -63,7 +63,7 @@ Three tabs: Today, House and More. Today opens directly to the task list, and Ho
 - **Dressing room.** One makeover at a time, in small steps that start from what you own, an outfit from your own wardrobe, and morning and evening care. Nothing about weight.
 - **Terrace.** Below.
 
-Rooms can also hold a list of what you own: books, clothes, skincare and so on, with where it is and when it runs out. It is only worth doing for things you look for.
+Room belongings are optional and collapsed by default. Existing books, clothes, skincare and other records remain available under Belongings. Dressing Room opens to the morning and evening routines; makeover and outfit tools are optional.
 
 ## The Quiet Garden
 
@@ -89,7 +89,9 @@ The house stands in southern Vietnam, and so does its year. The grass yellows in
 
 ## Shopping
 
-Shopping has four parts, each in its own room: Food in the Kitchen, Things in the Hall, Out in the Tea room, and Money in its own room reached from the dashboard. None of them sells anything.
+Shopping has one shared list. Hall shows all pending items; Kitchen shows groceries from that same list. Purchased items and scheduling are collapsed. Type a name and optional price. Tap the row to choose where the purchase should go. Known groceries go to the pantry; clearly identifiable durable items can go to an appropriate room. Routine consumables and unclassified items do not automatically create belongings. An estimated expense is recorded once for a priced purchase; correct the actual amount in Money. Undo removes untouched purchase-created entries, but preserves manually edited inventory and confirmed transactions. Existing records are not reclassified.
+
+Other shopping tools remain optional in their original rooms: Food in the Kitchen, Things in the Hall, Out in the Tea room, and Money in its own room reached from the dashboard. None of them sells anything.
 
 - **Food** plans a week of one-pot and steamed Vietnamese dishes for a budget. You say how many meals, how many people, what's already at home and what to leave out. Each dish covers two meals, ingredients are shared so that little is thrown away, and what the plan doesn't need stays in your pocket. There are 34 dishes. Each is labelled traditional, simplified or fusion, with optional flavour steps kept apart, and ten of them have a fuller recipe card: quantities, what done looks like, common mistakes, swaps and storage. A second portion that keeps two days or more is marked “cook once, eat later”. Times are estimates. Prices are from Saigon in late December 2026, a ~ marks a guess, and a price you correct on the list is used the next time. It plans by budget and variety, and counts no calories.
 - **What you have**, under Food: paste or type your pantry, with use-by dates if you like. Food you tick off the shopping list goes in by itself. It suggests dishes, says why and what's missing, and the shopping list leaves out what you own. After cooking, tap Love it, Fine or Not again. Labels such as vegetarian are read from ingredients, so check them.
@@ -141,7 +143,7 @@ The creature on the ledge is a *thạch sùng*, the house gecko that lives on ne
 
 ## Going out
 
-In the Tea room. Ask for what you'd like; a few questions come back, then up to three places with a short reason for each.
+In the Tea room. My places is open by default. Find outing ideas is optional; map planning and archived suggestions are collapsed.
 
 - **Limits first.** Budget (a price equal to it is in), dates, known opening hours, a free stretch in the calendar, walking or parking where known, and places you've said no to.
 - **Then order.** What it's for and who's coming, what you've liked before in that setting, your visits, distance, value, newness. Choose somewhere you know, somewhere new, or both.
@@ -153,7 +155,7 @@ In the Tea room. Ask for what you'd like; a few questions come back, then up to 
 
 ## What to get next
 
-In the Hall. The six questions still sort one purchase. Below them, things that compete for the same money are put in order.
+In the Hall, open Purchase decisions and history for the previous optional six-question assessment, ranking and household envelope. Ordinary shopping no longer requires entering this section.
 
 - **Order.** Practical use 25, less frustration 25, urgency 20, long-term value 20, looks 10. You can change these; looks always stay below use. Each item shows how its number was reached, mostly from answers already given.
 - **Limits.** Money, space, safety and what has to come first are kept out of the number. Safety goes first; what can't go ahead goes last.
@@ -163,7 +165,7 @@ In the Hall. The six questions still sort one purchase. Below them, things that 
 
 ## Afterwards
 
-Under Food, Things and Out, each finished meal, purchase or outing can be given a verdict, tags and a note. Nothing asks for it, and one tap still finishes a task. Money stays in one place: cooking from the pantry is shown as an estimate, never as a second expense.
+Under the optional meal history, purchase history and outing history sections, each finished meal, purchase or outing can be given a verdict, tags and a note. Nothing asks for it, and one tap still finishes a task. Money stays in one place: cooking from the pantry is shown as an estimate, never as a second expense.
 
 ## Privacy
 
