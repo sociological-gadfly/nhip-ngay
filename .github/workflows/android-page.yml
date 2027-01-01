@@ -1,0 +1,62 @@
+name: Release Android page
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: What changed on the phone?
+        required: true
+        default: Pin the Incubator timer, pause and resume focus, and explore personalized ideas.
+permissions:
+  contents: write
+concurrency: android-page
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && github.repository == 'sociological-gadfly/nhip-ngay'
+    runs-on: ubuntu-latest
+    environment: android-release
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Prepare the next page
+        env:
+          NOTE: ${{ inputs.note }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re
+          root = pathlib.Path('page')
+          meta = root/'latest.json'
+          page = root/'index.html'
+          info = json.loads(meta.read_text())
+          info['build'] += 1
+          info['note'] = os.environ['NOTE']
+          html, count = re.subn(r'(<meta name="nhip" content=")\d+', lambda m:m[1]+str(info['build']), page.read_text())
+          assert count == 1 and 'data-needs="'+str(info['needs'])+'"' in html
+          page.write_text(html)
+          meta.write_text(json.dumps(info,ensure_ascii=False,indent=2)+'\n')
+          PY
+          git show 4cec0ed845b51c33f4131b077d59a7519c170455:page/index.html > "$RUNNER_TEMP/original"
+          git show 4cec0ed845b51c33f4131b077d59a7519c170455:page/index.html.sig | base64 -d > "$RUNNER_TEMP/original.sig"
+      - name: Verify the original signer and sign only the Android page
+        env:
+          KEY_B64: ${{ secrets.NHIP_KEY_B64 }}
+          PASS_B64: ${{ secrets.NHIP_PASS_B64 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          printf %s "${KEY_B64:?Missing signing key}" | base64 -d > "$tmp/store"
+          printf %s "${PASS_B64:?Missing password}" | base64 -d > "$tmp/pass"
+          openssl pkcs12 -in "$tmp/store" -passin file:"$tmp/pass" -nocerts -nodes -out "$tmp/key"
+          openssl pkey -in "$tmp/key" -pubout -out "$tmp/public"
+          openssl dgst -sha256 -verify "$tmp/public" -signature "$RUNNER_TEMP/original.sig" "$RUNNER_TEMP/original"
+          openssl dgst -sha256 -sign "$tmp/key" -out "$tmp/sig" page/index.html
+          openssl dgst -sha256 -verify "$tmp/public" -signature "$tmp/sig" page/index.html
+          base64 -w0 "$tmp/sig" > page/index.html.sig
+      - name: Publish together
+        run: |
+          git add page/index.html page/latest.json page/index.html.sig
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Release signed Android page"
+          git push origin HEAD:main
