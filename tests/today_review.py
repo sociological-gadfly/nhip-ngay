@@ -130,7 +130,7 @@ async def main():
             await g.click("#n-may")
             # Morning questions available only by choice; list stays visible.
             await g.click("#planArea summary")
-            await g.clock.run_for(250)
+            await g.wait_for_selector("#ask",state="visible",timeout=10000) # a fold says it has opened a moment later
             assert await g.is_visible("#ask") and await g.is_visible("#today")
             await g.click("#askNo"); await g.clock.run_for(250)
             assert not await g.is_visible("#ask")

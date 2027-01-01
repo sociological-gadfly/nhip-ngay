@@ -1,6 +1,7 @@
 # Preparation: more jobs never score higher, turning it off changes nothing, every dish is listed, shortcuts keep their safety lines.
 import os,shutil,asyncio,json,datetime,re,tempfile
 from playwright.async_api import async_playwright
+from unfold import UNFOLD
 HERE=os.path.dirname(os.path.abspath(__file__));CHROME=shutil.which("google-chrome") or shutil.which("chromium")
 NAT=re.search(r"NAT='''(.*?)'''",open(os.path.join(HERE,"basics.py")).read(),re.S).group(1)
 _s=open(os.path.join(HERE,"..","page","index.html"),encoding="utf-8").read().replace("script-src 'unsafe-inline'","script-src 'unsafe-inline' 'unsafe-eval'");_i=_s.rindex("}\n</script>");PAGE=os.path.join(tempfile.mkdtemp(),"index.html");open(PAGE,"w",encoding="utf-8").write(_s[:_i]+";window.__t=x=>eval(x)\n"+_s[_i:])
@@ -11,7 +12,7 @@ async def main():
     b=await p.chromium.launch(executable_path=CHROME,args=["--no-sandbox"])
     c=await b.new_context(viewport={"width":412,"height":892},timezone_id="Asia/Ho_Chi_Minh");g=await c.new_page();g.on("pageerror",lambda e:print("ERR",e));await g.clock.install(time=datetime.datetime.fromisoformat("2026-12-31T09:00:00+07:00"))
     await g.add_init_script("if(!sessionStorage.s)sessionStorage.s="+json.dumps(json.dumps({"store":json.dumps({"meta/set":{"wake":"06:00","wind":"22:00","brk":50,"care":[],"no":[],"cal":False}}),"taken":"[]","bell":True,"cal":False})))
-    await g.add_init_script(NAT);await g.goto("file://"+PAGE);await g.clock.run_for(1200)
+    await g.add_init_script(NAT+UNFOLD);await g.goto("file://"+PAGE);await g.clock.run_for(1200)
     I=lambda x:g.evaluate("x=>window.__t(x)",x);off="{...meal(),av:{c:0,p:0,w:0,r:0,x:0,a:0}}"
     ok("every dish has its jobs listed",await I("DISH.every(d=>PREP[d[0]])&&Object.keys(PREP).length==DISH.length"))
     bad=await I("Object.entries(PREP).flatMap(([k,p])=>['c','p','w','r'].flatMap(j=>jobList(k,j).filter(i=>!(i in dishOf(k)[6])).map(i=>k+':'+i)))");ok(f"each job names an ingredient of that dish {bad}",not bad)

@@ -1,6 +1,7 @@
 # Going out: exact budgets, unknown prices, a full calendar, taste by context, favourites, and money counted once. Invented places only.
 import os,shutil,asyncio,json,datetime,re,tempfile
 from playwright.async_api import async_playwright
+from unfold import UNFOLD
 HERE=os.path.dirname(os.path.abspath(__file__));CHROME=shutil.which("google-chrome") or shutil.which("chromium")
 NAT=re.search(r"NAT='''(.*?)'''",open(os.path.join(HERE,"basics.py")).read(),re.S).group(1)
 _s=open(os.path.join(HERE,"..","page","index.html"),encoding="utf-8").read().replace("script-src 'unsafe-inline'","script-src 'unsafe-inline' 'unsafe-eval'");_i=_s.rindex("}\n</script>");PAGE=os.path.join(tempfile.mkdtemp(),"index.html");open(PAGE,"w",encoding="utf-8").write(_s[:_i]+";window.__t=x=>eval(x)\n"+_s[_i:])
@@ -18,7 +19,7 @@ async def main():
     async def dev(seed,open_=True):
       c=await b.new_context(viewport={"width":412,"height":892},timezone_id="Asia/Ho_Chi_Minh");g=await c.new_page();g.on("pageerror",lambda e:print("ERR",e));await g.clock.install(time=datetime.datetime.fromisoformat(NOW+"+07:00"))
       await g.add_init_script("if(!sessionStorage.s)sessionStorage.s="+json.dumps(json.dumps({"store":json.dumps(seed),"taken":"[]","bell":True,"cal":False})))
-      await g.add_init_script(NAT+";window.Native&&(Native.locate=()=>setTimeout(()=>window.__here(JSON.stringify({la:10.7755,ln:106.7044})),50))");await g.goto("file://"+PAGE);await tick(g,1200)
+      await g.add_init_script(NAT+UNFOLD+";window.Native&&(Native.locate=()=>setTimeout(()=>window.__here(JSON.stringify({la:10.7755,ln:106.7044})),50))");await g.goto("file://"+PAGE);await tick(g,1200)
       # the app's own list would crowd the invented one out
       await I(g,"FINDS.length=0")
       for q in("#askNo","#cashNo"):
@@ -64,7 +65,7 @@ async def main():
 
     # unknown is not no; walking is measured in a straight line only
     g=await dev({**BASE,**dict([place("x1","Near",20,la=10.780,ln=106.700),place("x2","Across Town",20,la=10.850,ln=106.620),place("x3","Nowhere On Map",20),place("x4","No Parking",20,ft={"parking":0})])})
-    await g.click("#dVen > summary");await g.fill("#vf-home","10.781, 106.701");await g.press("#vf-home","Enter");await tick(g)
+    await g.fill("#vf-home","10.781, 106.701");await g.press("#vf-home","Enter");await tick(g)
     r=await rank(g,A(go="walk"));ok("too far to walk",r["out"].get("Across Town")=="walk");ok("an unplaced one isn't ruled out",{"Near","Nowhere On Map"}<=set(r["l"]))
     r=await rank(g,A(go="moto"));ok("only a known lack of parking counts",r["out"]=={"No Parking":"parking"})
     w=(await pick(g,A(go="walk")));ok("straight line, never minutes",any("in a straight line" in x["w"] for x in w) and not any(re.search(r"\bmin(ute)?s?\b",x["w"]) for x in w))

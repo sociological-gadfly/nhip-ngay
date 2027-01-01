@@ -1,6 +1,7 @@
 # Her own dishes: a messy paste is sorted on the device, checked, kept, scaled and sent to shopping.
 import os,re,shutil,asyncio,tempfile,json,datetime
 from playwright.async_api import async_playwright
+from unfold import UNFOLD
 HERE=os.path.dirname(os.path.abspath(__file__));CHROME=shutil.which("google-chrome") or shutil.which("chromium")
 NAT=re.search(r"NAT='''(.*?)'''",open(os.path.join(HERE,"basics.py")).read(),re.S).group(1)
 _s=open(os.path.join(HERE,"..","page","index.html"),encoding="utf-8").read().replace("script-src 'unsafe-inline'","script-src 'unsafe-inline' 'unsafe-eval'");_i=_s.rindex("}\n</script>");PAGE=os.path.join(tempfile.mkdtemp(),"index.html");open(PAGE,"w",encoding="utf-8").write(_s[:_i]+";window.__t=x=>eval(x)\n"+_s[_i:])
@@ -25,7 +26,7 @@ async def main():
   ok=lambda n,c:print("ok " if c else "BAD",n)
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path=CHROME,args=["--no-sandbox"]);c=await b.new_context(viewport={"width":412,"height":892},timezone_id="Asia/Ho_Chi_Minh");g=await c.new_page();g.on("pageerror",lambda e:print("ERR",e))
-    await g.add_init_script(NAT);await g.goto("file://"+PAGE);await g.wait_for_timeout(1200)
+    await g.add_init_script(NAT+UNFOLD);await g.goto("file://"+PAGE);await g.wait_for_timeout(1200)
     for q in ("#askNo","#cashNo"): await g.evaluate(f"document.querySelector('{q}')?.click()")
     J=lambda x:g.evaluate("x=>window.__t(x)",x);P=lambda t:g.evaluate("t=>window.__t('parseDish')(t)",t)
     a=await P(A);print(json.dumps(a,ensure_ascii=False));ok("Vietnamese list",a["n"]=="Thịt kho trứng" and a["s"]==4 and len(a["i"])==6 and len(a["m"])==3 and a["i"][1]==["6","quả","Trứng vịt"])

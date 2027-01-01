@@ -1,6 +1,7 @@
 # Cooking modes and the Lazy Girl Index: limits before scores, one offer at most, and nothing earned by harder cooking.
 import os,tempfile,shutil,asyncio,json,datetime,re
 from playwright.async_api import async_playwright
+from unfold import UNFOLD
 HERE=os.path.dirname(os.path.abspath(__file__));PAGE=os.path.join(HERE,"..","page","index.html");CHROME=shutil.which("google-chrome") or shutil.which("chromium")
 NAT=re.search(r"NAT='''(.*?)'''",open(os.path.join(HERE,"basics.py")).read(),re.S).group(1).replace('"bell":false,"cal":false}','"bell":true,"cal":true}').replace("alive(){","pom(t){st.pom=t;k()},water(t){st.water=t;k()},apps(){return JSON.stringify([{p:'v',n:'Video',on:true},{p:'m',n:'Mail',on:false}])},block(p,o){st.block=p+o;k()},gate(v){st.gate=v;k()},askUse(){st.use=true;k();__perm()},askOver(){st.over=true;k();__perm()},info(){},share(t){st.shared=t;k()},alive(){").replace("cal:st.cal}","cal:st.cal,use:!!st.use,over:!!st.over,gate:st.gate!==false}")
 # a copy of the page that lets the test look inside
@@ -12,7 +13,7 @@ async def main():
     async def dev(when,seed=None):
       c=await b.new_context(viewport={"width":412,"height":892},timezone_id="Asia/Ho_Chi_Minh");g=await c.new_page();g.on("pageerror",lambda e:print("ERR",e));await g.clock.install(time=datetime.datetime.fromisoformat(when+"+07:00"))
       if seed: await g.add_init_script("if(!sessionStorage.s)sessionStorage.s="+json.dumps(json.dumps({"store":json.dumps(seed),"taken":"[]","bell":True,"cal":False})))
-      await g.add_init_script(NAT);await g.goto("file://"+PAGE);await g.clock.run_for(1200)
+      await g.add_init_script(NAT+UNFOLD);await g.goto("file://"+PAGE);await g.clock.run_for(1200)
       await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);await g.evaluate("document.querySelector('#cashNo')?.click()");await g.clock.run_for(300);await g.evaluate("__go('shop')");return g
     T=lambda g,s:g.inner_text(s);vis=lambda g,s:g.is_visible(s);SET={"meta/set":{"wake":"06:00","wind":"22:00","brk":50,"care":[],"no":[],"cal":False}}
     async def shot(g,n): await g.clock.run_for(8000);await g.evaluate("document.activeElement?.blur()");await g.screenshot(path=f"/tmp/{n}.png",full_page=True)
@@ -64,9 +65,9 @@ async def main():
       if ask: s["meta/ask"]={"d":"2026-12-30","st":"done",**ask}
       g=await dev(N,s);return g
     g=await week([("2026-12-30",60)]);J=lambda x:I(g,x);ok("an ordinary day, no offer",await J("lighter()")==None)
-    g=await week([("2026-12-30",120),("2026-12-30",150),("2026-12-30",120)]);J=lambda x:I(g,x);x=await J("lighter()");print("  ",x);await g.evaluate("__go('may')");t=await T(g,"#lite");print("  ",t.replace("\n"," | "));ok("a full day is offered something lighter, and told it may be fine",x and "may be fine" in t and "energy" not in t and await J("meal().d.includes('khoqua')"));await shot(g,"m3")
+    g=await week([("2026-12-30",120),("2026-12-30",150),("2026-12-30",120)]);J=lambda x:I(g,x);x=await J("lighter()");print("  ",x);await g.evaluate("__go('bep')");t=await T(g,"#lite");print("  ",t.replace("\n"," | "));ok("a full day is offered something lighter, and told it may be fine",x and "may be fine" in t and "energy" not in t and await J("meal().d.includes('khoqua')"));await shot(g,"m3")
     await g.click("#lite [data-l=no]");ok("Keep it ends it",not await vis(g,"#lite") and await J("lighter()")==None and await J("meal().d.includes('khoqua')"))
-    g=await week([("2026-12-30",30)],{"e":0});J=lambda x:I(g,x);await g.evaluate("__go('may')");ok("told that she's tired","You said you're tired" in await T(g,"#lite"));await g.click("#lite [data-l=yes]");d=await J("[cookDays(meal()),meal().om]");ok(f"the lighter dish took the day: {d}",d[0][0][1]=="2026-12-30" and d[0][0][0]!="khoqua" and not await vis(g,"#lite"))
+    g=await week([("2026-12-30",30)],{"e":0});J=lambda x:I(g,x);await g.evaluate("__go('bep')");ok("told that she's tired","You said you're tired" in await T(g,"#lite"));await g.click("#lite [data-l=yes]");d=await J("[cookDays(meal()),meal().om]");ok(f"the lighter dish took the day: {d}",d[0][0][1]=="2026-12-30" and d[0][0][0]!="khoqua" and not await vis(g,"#lite"))
     g=await week([("2026-12-30",400)],{"e":0});J=lambda x:I(g,x);await J("putMeal({hint:false})");ok("and the offers can be switched off",await J("lighter()")==None)
     # nothing is earned by harder cooking
     g=await week([]);J=lambda x:I(g,x);r=await J("(()=>{const o=[];for(const k of ['nammhap','thitkho']){const s0=steps();S.days.set('2026-12-2'+o.length,{x:{t:'Cook '+dishOf(k)[1],at:1,e:hands(k),a:hands(k)}});o.push(steps()-s0)}return o})()");ok(f"an easy and a hard dish count the same: {r}",r==[1,1])

@@ -1,6 +1,7 @@
 # Afterwards: one tap still completes, one record for each activity, money counted once, old data untouched
 import os,shutil,asyncio,json,datetime,re,base64,hashlib,threading,http.server
 from playwright.async_api import async_playwright
+from unfold import UNFOLD
 def spends_(s):
     o={k:v for d in s if d.startswith("spend/") for k,v in s[d]["i"].items() if v}
     for d,v in s.items():
@@ -36,13 +37,13 @@ async def main():
       if phone:
         await g.expose_function("pyhttp",lambda k,path,body:hub.call(k,path,body,"phone"))
         if seed: await g.add_init_script("if(!sessionStorage.s)sessionStorage.s="+json.dumps(json.dumps({"store":json.dumps(seed),"taken":"[]","bell":True,"cal":False})))
-        await g.add_init_script(NAT);await g.goto("file://"+PAGE)
+        await g.add_init_script(NAT+UNFOLD);await g.goto("file://"+PAGE)
       else:
         async def route(r):
           if r.request.method=="OPTIONS": return await r.fulfill(status=204,headers={"access-control-allow-origin":"*","access-control-allow-headers":"*","access-control-allow-methods":"*"})
           s,x=hub.call(r.request.headers.get("authorization","")[7:],r.request.url.split("/repos/me/box")[1],r.request.post_data or "","pc")
           await (r.abort() if s==0 else r.fulfill(status=s,body=x,headers={"access-control-allow-origin":"*","content-type":"application/json"}))
-        await c.route("https://api.github.com/**",route);await g.add_init_script("localStorage.getItem('nhip-gem')||localStorage.setItem('nhip-gem',JSON.stringify({k:'AIzaTESTTESTTESTTESTTEST',m:'x'}))");await g.goto(f"http://127.0.0.1:{srv.server_port}/page/index.html")
+        await c.route("https://api.github.com/**",route);await g.add_init_script("localStorage.getItem('nhip-gem')||localStorage.setItem('nhip-gem',JSON.stringify({k:'AIzaTESTTESTTESTTESTTEST',m:'x'}))");await g.add_init_script(UNFOLD);await g.goto(f"http://127.0.0.1:{srv.server_port}/page/index.html")
       await g.add_style_tag(content=css);await g.clock.run_for(1200);await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);await g.evaluate("document.querySelector('#cashNo')?.click()");await g.clock.run_for(300);return g
     async def tick(g,ms=1200): await g.clock.run_for(ms);await g.wait_for_timeout(80)
     async def store(g): return json.loads(await g.evaluate("window.Native?Native.load():localStorage.getItem('nhip')") or "{}")
@@ -86,7 +87,7 @@ async def main():
     ok("one money entry for an outing",len(m)==1 and spends(s)[m[0]]["p"]==60000)
     await tap(g,"#aw-out [data-aw=drop]");ok("removing details leaves the money",m[0] in spends(await store(g)))
     await g.fill("#shopBox","desk lamp 500k") if await g.is_visible("#shopBox") else None
-    if await g.is_visible("#shopBox"): await g.click("#shopAdd button");await tick(g,300);ok("says what she said last time","wouldn't buy it again" in await g.inner_text("#tmsg"))
+    if await g.is_visible("#shopBox"): await g.click("#shopAdd button");await tick(g,300);await room(g,"things");await g.fill("#wishN","desk lamp");await g.press("#wishN","Enter");await tick(g,300);[await g.click(f"#wq-{i}-2") for i in range(6)];ok("says what she said last time, where a purchase is weighed","wouldn't buy it again" in await g.inner_text("#wishQ"))
 
     # untick, tick again, with sync
     ph=await dev(True);pc=await dev(False)
@@ -96,7 +97,7 @@ async def main():
     async def connect(x):
       await x.click("#dSync summary");await x.fill("#ghRepo","https://github.com/me/box");await x.fill("#ghKey","github_pat_right_right_right");await x.click("#syncOn");await x.wait_for_timeout(300);await x.clock.run_for(500)
     await room(ph,"money");await ph.fill("#shopBox","Lamp 180k");await ph.click("#shopAdd button");await tick(ph);await connect(ph);await connect(pc);await wait()
-    got=ph.locator("#shopL li",has_text="Lamp").locator("[data-s=got]")
+    got=ph.locator("#shopS li",has_text="Lamp").locator("[data-s=got]")
     await got.click();await wait();await got.click();await wait();await got.click();await wait();await wait()
     for x,who in((ph,"phone"),(pc,"pc")): v=spends(await store(x));ok(f"ticked again, still counted once ({who})",len(v)==1 and list(v.values())[0]["p"]==180000)
 

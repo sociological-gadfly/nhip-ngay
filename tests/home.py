@@ -1,6 +1,7 @@
 # The house you choose, the focus timer, water, the prompts and the gate's settings.
 import os,tempfile,shutil,asyncio,json,datetime,re
 from playwright.async_api import async_playwright
+from unfold import UNFOLD
 HERE=os.path.dirname(os.path.abspath(__file__));PAGE=os.path.join(HERE,"..","page","index.html");CHROME=shutil.which("google-chrome") or shutil.which("chromium")
 NAT=re.search(r"NAT='''(.*?)'''",open(os.path.join(HERE,"basics.py")).read(),re.S).group(1).replace('"bell":false,"cal":false}','"bell":true,"cal":true}').replace("alive(){","pom(t){st.pom=t;k()},water(t){st.water=t;k()},apps(){return JSON.stringify([{p:'v',n:'Video',on:true},{p:'m',n:'Mail',on:false}])},block(p,o){st.block=p+o;k()},gate(v){st.gate=v;k()},askUse(){st.use=true;k();__perm()},askOver(){st.over=true;k();__perm()},info(){},share(t){st.shared=t;k()},alive(){").replace("cal:st.cal}","cal:st.cal,use:!!st.use,over:!!st.over,gate:st.gate!==false}")
 # a copy of the page that lets the test look inside
@@ -12,7 +13,7 @@ async def main():
     async def dev(seed=None,when=t0,dark=False,w=412):
       c=await b.new_context(viewport={"width":w,"height":892},timezone_id="Asia/Ho_Chi_Minh",color_scheme="dark" if dark else "light");g=await c.new_page();g.on("pageerror",lambda e:print("ERR",e));await g.clock.install(time=when)
       if seed: await g.add_init_script("if(!sessionStorage.s)sessionStorage.s="+json.dumps(json.dumps({"store":json.dumps(seed),"taken":"[]","bell":True,"cal":False})))
-      await g.add_init_script(NAT);await g.goto("file://"+PAGE);await g.clock.run_for(1200);await g.evaluate("""document.querySelector('#dExt').open=true;{const c=document.querySelector('[data-x=ext]');c.checked||c.click()}""");await g.clock.run_for(300);await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);await g.evaluate("document.querySelector('#cashNo')?.click()");await g.clock.run_for(300);return g
+      await g.add_init_script(NAT+UNFOLD);await g.goto("file://"+PAGE);await g.clock.run_for(1200);await g.evaluate("""document.querySelector('#dExt').open=true;{const c=document.querySelector('[data-x=ext]');c.checked||c.click()}""");await g.clock.run_for(300);await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);await g.evaluate("document.querySelector('#cashNo')?.click()");await g.clock.run_for(300);return g
     g=await dev();T=lambda i:g.inner_text(i);ok=lambda n,c:print("ok " if c else "BAD",n)
     async def finish(n):
       for i in range(n): await g.evaluate("__go('may')") if i==0 else None;await g.fill("#box",f"Thing {i} 5m today");await g.press("#box","Enter");await g.locator("#today .ck").first.click()
@@ -25,7 +26,7 @@ async def main():
     await g.evaluate("__go('uom')");ok("focus page",not await g.is_visible("#now") and await g.is_visible("#pomGo"))
     await g.fill("#pomF","2");await g.press("#pomF","Tab");await g.fill("#pomB","1");await g.press("#pomB","Tab");await g.click("#pomGo");await g.clock.run_for(30000);print("run:",await T("#pomT"),await T("#pomGo"),await T("#pomS"),await g.evaluate("__s.pom"))
     await g.clock.run_for(91000);print("end:",await T("#tmsg"),"|",await T("#pomS"),await T("#pomN"));await g.clock.run_for(62000);n0=await I(g,'steps()')
-    await g.click("#pomGo");await g.clock.run_for(20000);await g.evaluate("(()=>{__s.taken=JSON.stringify([{k:'stop',at:Date.now()-1000}]);__resume()})()");await g.clock.run_for(130000);ok("ended at the gate: stopped, nothing grew",await I(g,'steps()')==n0 and await I(g,'S.pom.at')==0 and await T("#pomGo")=="Plant again" and await I(g,"S.pom.r")=="mai")
+    await g.click("#pomGo");await g.clock.run_for(20000);await g.evaluate("(()=>{__s.taken=JSON.stringify([{k:'stop',at:Date.now()-1000}]);__resume()})()");await g.clock.run_for(130000);ok("ended at the gate: stopped, nothing grew",await I(g,'steps()')==n0 and await I(g,'S.pom.at')==0 and await T("#pomGo")=="Resume seedling" and await I(g,"S.pom.r")=="lai")
     ok("gate asks for both",await g.is_visible("#gU") and await g.is_visible("#gO"));await g.click("#gU");await g.click("#gO");ok("gate: "+(await T("#gateS"))[:40],not await g.locator("#gateP button").count() and await g.is_checked("#gateOn"));await g.click("#dApps summary");await g.click("#appL [data-p=m]");ok("app marked",await g.evaluate("__s.block")=="mtrue")
     await g.evaluate("__go('than')");await g.clock.run_for(200);await g.click("#waGo");print("water:",await T("#tmsg"),await T("#waN"));await g.click("#undo");print("undo:",await T("#waN"));n1=await I(g,'steps()')
     for i in range(8): await g.click("#waGo")

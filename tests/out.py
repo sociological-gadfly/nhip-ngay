@@ -1,6 +1,7 @@
 # Going out as a conversation: the app's own questions, and an AI's (against a stand-in for Google).
 import os,tempfile,shutil,asyncio,json,datetime,re,threading,functools,http.server
 from playwright.async_api import async_playwright
+from unfold import UNFOLD
 HERE=os.path.dirname(os.path.abspath(__file__));PAGE=os.path.join(HERE,"..","page","index.html");CHROME=shutil.which("google-chrome") or shutil.which("chromium")
 NAT=re.search(r"NAT='''(.*?)'''",open(os.path.join(HERE,"basics.py")).read(),re.S).group(1).replace('"bell":false,"cal":false}','"bell":true,"cal":true}').replace("alive(){","pom(t){st.pom=t;k()},water(t){st.water=t;k()},apps(){return JSON.stringify([{p:'v',n:'Video',on:true},{p:'m',n:'Mail',on:false}])},block(p,o){st.block=p+o;k()},gate(v){st.gate=v;k()},askUse(){st.use=true;k();__perm()},askOver(){st.over=true;k();__perm()},info(){},share(t){st.shared=t;k()},alive(){").replace("cal:st.cal}","cal:st.cal,use:!!st.use,over:!!st.over,gate:st.gate!==false}")
 # a copy of the page that lets the test look inside
@@ -20,10 +21,10 @@ async def main():
           h={"access-control-allow-origin":"*","access-control-allow-headers":"*","access-control-allow-methods":"*"}
           if r.request.method=="OPTIONS": return await r.fulfill(status=204,headers=h)
           body=json.loads(r.request.post_data);t=body["contents"][0]["parts"][0]["text"];g.calls.append((r.request.url,r.request.headers.get("x-goog-api-key"),t,"tools" in body));s,x=google(t);await r.fulfill(status=s,body=json.dumps(x if s!=200 else {"candidates":[{"content":{"parts":[{"text":x if isinstance(x,str) else json.dumps(x)}]}}]}),headers={**h,"content-type":"application/json"})
-        await c.route("https://generativelanguage.googleapis.com/**",route);await g.goto(f"http://127.0.0.1:{srv.server_port}/index.html")
+        await c.route("https://generativelanguage.googleapis.com/**",route);await g.add_init_script(UNFOLD);await g.goto(f"http://127.0.0.1:{srv.server_port}/index.html")
       else:
         if seed: await g.add_init_script("if(!sessionStorage.s)sessionStorage.s="+json.dumps(json.dumps({"store":json.dumps(seed),"taken":"[]","bell":True,"cal":False})))
-        await g.add_init_script(NAT);await g.goto("file://"+PAGE)
+        await g.add_init_script(NAT+UNFOLD);await g.goto("file://"+PAGE)
       await g.clock.run_for(1200);await g.evaluate("""document.querySelector('#dExt').open=true;{const c=document.querySelector('[data-x=ext]');c.checked||c.click()}""");await g.clock.run_for(300);await g.evaluate("document.querySelector('#askNo')?.click()");await g.clock.run_for(300);await g.evaluate("document.querySelector('#cashNo')?.click()");await g.clock.run_for(300);await g.evaluate("__go('shop')");await g.evaluate("__go('tra')");return g
     async def ask(g,q): await g.fill("#outI",q);await g.click("#outF button");await g.wait_for_timeout(300)
     async def shot(g,n): await g.clock.run_for(8000);await g.screenshot(path=f"/tmp/{n}.png",full_page=True)
