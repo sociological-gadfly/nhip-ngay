@@ -1,6 +1,6 @@
 {
-  "build": 27,
-  "note": "Session length now decides which seeds you can choose, and trees from long sessions stand taller in the Quiet Garden. Today has a new layout, and the incubator can be paused.",
+  "build": 28,
+  "note": "Optional offline music now shuffles five tracks with three-second crossfades.",
   "app": 9,
   "appNote": "The widgets show the tea tray and the incubator, and Back goes one view back.",
   "needs": 4
